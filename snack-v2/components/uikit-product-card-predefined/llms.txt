@@ -190,6 +190,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 - `PolymorphicRef (@cloud-ru/ds-promo-tag)` (alias)
 - `PromoTagOwnProps` (interface)
 - `PromoTagProps` (interface)
+- `PromoTagTruncate` (interface)
 - `RoleAppearance` = `accent | decor`
 - `Size` = `m | s | xs`
 - `VisibilityStrategy` = `always | hover`
@@ -215,6 +216,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 - `PolymorphicRef (@cloud-ru/ds-promo-tag)` (alias)
 - `PromoTagOwnProps` (interface)
 - `PromoTagProps` (interface)
+- `PromoTagTruncate` (interface)
 - `RoleAppearance` = `accent | decor`
 - `Size` = `m | s | xs`
 

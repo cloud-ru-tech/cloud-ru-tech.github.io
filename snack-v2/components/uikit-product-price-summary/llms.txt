@@ -115,6 +115,7 @@ pnpm add @cloud-ru/ds-uikit-product-price-summary
 - `PricePeriod` = `day | hour | minute | month | year`
 - `PromoTagOwnProps` (interface)
 - `PromoTagProps` (interface)
+- `PromoTagTruncate` (interface)
 - `RoleAppearance` = `accent | decor`
 - `Size` = `m | s | xs`
 - `TotalSumType` = `equal | from`

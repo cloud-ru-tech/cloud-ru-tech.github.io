@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{n as t,t as n}from"./testIds-C5iMuq6q.js";var r,i;function a(){return(a=e((()=>{t(),{fn:r}=__STORYBOOK_MODULE_TEST__,i=[{id:`add`,label:`Добавить`,onClick:r(),"data-test-id":n.first},{id:`export`,variant:`outline`,label:`Экспортировать`,onClick:r(),"data-test-id":n.second},{id:`refresh`,variant:`outline`,label:`Обновить`,onClick:r(),"data-test-id":n.third}]})))()}export{i as n,a as t};
+//# sourceMappingURL=items-CbO1T0br.js.map

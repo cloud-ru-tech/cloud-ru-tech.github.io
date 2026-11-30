@@ -350,6 +350,7 @@ pnpm add @cloud-ru/ds-uikit-product-header
 - `PolymorphicRef` (alias)
 - `PromoTagOwnProps` (interface)
 - `PromoTagProps` (interface)
+- `PromoTagTruncate` (interface)
 - `RoleAppearance` = `accent | decor`
 - `Size` = `m | s | xs`
 

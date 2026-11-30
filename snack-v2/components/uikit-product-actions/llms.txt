@@ -1,0 +1,331 @@
+﻿# @cloud-ru/ds-uikit-product-actions
+
+> Адаптивная панель действий с меню переполнения.
+
+Docs: /snack-v2/components/uikit-product-actions/
+
+## Установка
+
+```sh
+pnpm add @cloud-ru/ds-uikit-product-actions
+```
+
+## Когда использовать
+
+Используйте панель, если действия должны переходить в меню при нехватке места. Массив `items` задаёт приоритет: первое действие остаётся видимым дольше остальных и находится ближе к меню. Для переставляемых действий задавайте уникальный `id`. Без `id` ключом служит исходная позиция в `items`, поэтому скрытие соседей не меняет ключ.
+
+## API
+
+### Actions
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `className` | `string` | — | no | Класс контейнера действий. |
+| `collapse` | `boolean` | `true` | no | Только desktop: сворачивать действия при нехватке ширины. |
+| `data-test-id` | `string` | — | no | Тестовый идентификатор панели. |
+| `groupDividers` | `boolean` | `true` | no | Разделять группы пунктов меню. |
+| `items` | `Action[]` | — | yes | Действия в порядке приоритета: первое остаётся видимым дольше остальных. |
+| `maxVisibleItems` | `number` | — | no | Максимальное число видимых действий. Остальные доступны в меню. |
+| `moreButtonProps` | `Pick<ButtonProps, "data-test-id" \| "aria-label">` | — | no | Подпись и тестовый идентификатор кнопки дополнительных действий. |
+
+#### Related types
+- `Action` (alias)
+- `BaseItemWithoutNonGroup` (interface)
+- `ButtonDropdownDroplistConfig` (interface)
+- `ButtonDroplistProps` (interface)
+- `ButtonKebabProps` (interface)
+- `ButtonProps` (interface)
+- `CommonGroupItem` (interface)
+- `CustomAction` (interface)
+- `DroplistAdaptiveProps` (interface)
+- `DroplistListProps` (alias)
+- `DroplistMobileSlots` (interface)
+- `DroplistProps` (interface)
+- `EmptyState` (interface)
+- `Item` (alias)
+- `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
+- `PublicListContextType` (interface)
+- `QuotaWidgetPropsBase` (interface)
+- `ScrollProps` (interface)
+- `SelectionState` (interface)
+- `TooltipProps` (interface)
+
+### ActionView
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `appearance` | `critical \| neutral \| primary` | — | no | Вариант оформления |
+| `as` | `a \| button` | — | no | Элемент или компонент для рендера: 'button' \| 'a' \| ComponentType (например Link из react-router-dom) |
+| `button` | `Omit<ButtonProps, "view" \| "icon" \| "label"> \| (Omit<ButtonProps, "view" \| "appearance"> & { buttonType?: "filled"; }) \| (Omit<...> & { ...; })` | — | no |  |
+| `buttonProps` | `Pick<ButtonProps, "className" \| "view" \| "label" \| "disabled" \| "size" \| "appearance" \| "fullWidth">` | — | no | Свойства кнопки открытия виджета |
+| `canEditQuota` | `boolean` | — | yes | Флаг наличия прав на редактирование квот |
+| `className` | `string` | — | no | Дополнительный класс Класс триггерной кнопки. |
+| `closeDroplistOnItemClick` | `boolean` | `false` | no | Закрывать выпадающий список после клика на базовый айтем.  Работает в режимах selection: 'none' \| 'single' |
+| `closeOnPopstate` | `boolean` | — | no | Закрывать ли поповер при переходе по истории браузера |
+| `commonProps` | `CommonProps` | — | yes |  |
+| `counter` | `Omit<CounterProps, "size">` | — | no | Пропсы для counter. `appearance` можно задать явно (по умолчанию наследуется от appearance кнопки). |
+| `data-test-id` | `string` | — | no |  |
+| `disableSorting` | `boolean` | — | no | Флаг отключения сортировки квот |
+| `disabled` | `boolean` | — | no | Отключена |
+| `error` | `boolean` | — | yes | Флаг ошибки при загрузке квот |
+| `fullWidth` | `boolean` | — | no | На всю ширину |
+| `hidden` | `boolean` | — | no |  |
+| `href` | `string` | — | no |  |
+| `icon` | `ReactNode` | — | no | Иконка |
+| `iconPosition` | `after \| before` | — | no | Позиция иконки относительно текста |
+| `id` | `string` | — | no |  |
+| `innerRef` | `((instance: HTMLButtonElement \| null) => void) \| RefObject<HTMLButtonElement> \| ((instance: HTMLAnchorElement \| null) => void) \| RefObject<...> \| null` | — | no | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
+| `items` | `Item[]` | — | yes | Основные элементы списка |
+| `label` | `string` | — | no | Текст кнопки |
+| `list` | `Pick<DroplistProps, "className" \| "open" \| "onOpenChange" \| "items" \| "closeDroplistOnItemClick">` | — | yes |  |
+| `loading` | `boolean` | — | no | Состояние загрузки Флаг загрузки квот |
+| `minWidth` | `boolean` | — | no | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. `false` — кнопка сжимается по контенту вместо фиксированного минимума. |
+| `onIncreaseQuotaClick` | `(() => void)` | — | no | Колбек нажатия на кнопку увеличения квот |
+| `onOpenChange` | `((open: boolean) => void)` | — | no | Колбэк изменения раскрытия. |
+| `onQuotasUrlClick` | `(() => void)` | — | no | Колбек клика по ссылке на страницу квот по проекту |
+| `onRefresh` | `() => void` | — | yes | Колбек на обновление списка квот при ошибке |
+| `onWidgetOpen` | `(() => void)` | — | no | Колбек открытия виджета квот |
+| `open` | `boolean` | — | no | Контролируемое состояние раскрытия. |
+| `placement` | `bottom \| bottom-end \| bottom-start \| left \| left-end \| left-start \| right \| right-end \| right-start \| top \| top-end \| top-start` | `top` | no | Положение поповера относительно своего триггера (children). |
+| `projectName` | `string` | — | yes | Название проекта, по которому отображаются квоты |
+| `quotas` | `QuotaItem[]` | — | yes | Список квот для отображения |
+| `quotasUrl` | `string` | — | yes | Ссылка на страницу квот по проекту |
+| `render` | `() => { default: ReactNode; asListItem: Item; }` | — | yes | Вызывается при рендеринге; React hooks следует использовать внутри компонента default. |
+| `size` | `l \| m \| s \| xs` | — | no | Размер Размер триггера; для `xs` применяется кнопка `s`. |
+| `skeletonRowCount` | `number` | `4` | no | Количество строк-заглушек, пока идёт загрузка.  Строка — это ряд сетки: в две колонки (desktop-дропдаун) она даёт две карточки, в одну (mobile, аккордеон `QuotaWidgetMini`) — одну. |
+| `target` | `HTMLAttributeAnchorTarget` | — | no |  |
+| `tooltip` | `TooltipProps` | — | no |  |
+| `triggerClassName` | `string` | — | no | CSS-класс триггера |
+| `variant` | `custom \| dropdown \| droplist \| filled \| function \| kebab \| outline \| quota \| simple \| tonal` | — | no |  |
+| `view` | `elevated \| filled \| function \| outline \| simple \| tonal` | — | no | Вариант кнопки (Figma: filled, outline, function, simple, elevated) |
+
+### ButtonDroplist
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `button` | `(Omit<ButtonProps, "view" \| "appearance"> & { buttonType?: "filled" \| undefined; }) \| (Omit<ButtonProps, "view" \| "icon" \| "appearance" \| "iconPosition"> & { ...; })` | — | yes |  |
+| `list` | `Pick<DroplistProps, "className" \| "open" \| "onOpenChange" \| "items" \| "closeDroplistOnItemClick">` | — | yes |  |
+
+#### Related types
+- `Appearance` = `critical | neutral | primary`
+- `BarHideStrategy` = `leave | move | never | scroll`
+- `ButtonProps` (interface)
+- `CounterProps` (interface)
+- `DroplistAdaptiveProps` (interface)
+- `DroplistListProps` (alias)
+- `DroplistMobileSlots` (interface)
+- `DroplistProps` (interface)
+- `EmptyState` (interface)
+- `EmptyStateProps` (interface)
+- `IconPosition` = `after | before`
+- `PolymorphicRef` (alias)
+- `PublicListContextType` (interface)
+- `ScrollProps` (interface)
+- `SelectionMultipleState` (interface)
+- `SelectionSingleState` (interface)
+- `SelectionState` (interface)
+- `Size` = `l | m | s`
+- `Size (@cloud-ru/ds-list)` = `l | m | s`
+- `View` = `elevated | filled | function | outline | simple | tonal`
+
+### ButtonKebab
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `button` | `Omit<ButtonProps, "view" \| "icon" \| "label">` | — | no |  |
+| `list` | `Pick<DroplistProps, "className" \| "open" \| "onOpenChange" \| "items" \| "closeDroplistOnItemClick">` | — | yes |  |
+
+#### Related types
+- `Appearance` = `critical | neutral | primary`
+- `BarHideStrategy` = `leave | move | never | scroll`
+- `ButtonProps` (interface)
+- `CounterProps` (interface)
+- `DroplistAdaptiveProps` (interface)
+- `DroplistListProps` (alias)
+- `DroplistMobileSlots` (interface)
+- `DroplistProps` (interface)
+- `EmptyState` (interface)
+- `EmptyStateProps` (interface)
+- `IconPosition` = `after | before`
+- `PolymorphicRef` (alias)
+- `PublicListContextType` (interface)
+- `ScrollProps` (interface)
+- `SelectionMultipleState` (interface)
+- `SelectionSingleState` (interface)
+- `SelectionState` (interface)
+- `Size` = `l | m | s`
+- `Size (@cloud-ru/ds-list)` = `l | m | s`
+- `View` = `elevated | filled | function | outline | simple | tonal`
+
+### ButtonQuota
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `buttonProps` | `Pick<ButtonProps, "className" \| "view" \| "label" \| "disabled" \| "size" \| "appearance" \| "fullWidth">` | — | no | Свойства кнопки открытия виджета |
+| `canEditQuota` | `boolean` | — | yes | Флаг наличия прав на редактирование квот |
+| `data-test-id` | `string` | — | no |  |
+| `disableSorting` | `boolean` | — | no | Флаг отключения сортировки квот |
+| `error` | `boolean` | — | yes | Флаг ошибки при загрузке квот |
+| `loading` | `boolean` | — | yes | Флаг загрузки квот |
+| `onIncreaseQuotaClick` | `(() => void)` | — | no | Колбек нажатия на кнопку увеличения квот |
+| `onQuotasUrlClick` | `(() => void)` | — | no | Колбек клика по ссылке на страницу квот по проекту |
+| `onRefresh` | `() => void` | — | yes | Колбек на обновление списка квот при ошибке |
+| `onWidgetOpen` | `(() => void)` | — | no | Колбек открытия виджета квот |
+| `projectName` | `string` | — | yes | Название проекта, по которому отображаются квоты |
+| `quotas` | `QuotaItem[]` | — | yes | Список квот для отображения |
+| `quotasUrl` | `string` | — | yes | Ссылка на страницу квот по проекту |
+| `skeletonRowCount` | `number` | `4` | no | Количество строк-заглушек, пока идёт загрузка.  Строка — это ряд сетки: в две колонки (desktop-дропдаун) она даёт две карточки, в одну (mobile, аккордеон `QuotaWidgetMini`) — одну. |
+
+#### Related types
+- `Appearance` = `critical | neutral | primary`
+- `ButtonProps` (interface)
+- `CounterProps` (interface)
+- `IconPosition` = `after | before`
+- `PolymorphicRef` (alias)
+- `QuotaItem` (interface)
+- `Size` = `l | m | s`
+- `View` = `elevated | filled | function | outline | simple | tonal`
+
+### OverflowActions
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `className` | `string` | — | no | Класс контейнера действий. |
+| `collapse` | `boolean` | `true` | no | Только desktop: сворачивать действия при нехватке ширины. |
+| `data-test-id` | `string` | — | no | Тестовый идентификатор панели. |
+| `groupDividers` | `boolean` | `true` | no | Разделять группы пунктов меню. |
+| `items` | `Action[]` | — | yes | Действия в порядке приоритета: первое остаётся видимым дольше остальных. |
+| `maxVisibleItems` | `number` | — | no | Максимальное число видимых действий. Остальные доступны в меню. |
+| `moreButtonProps` | `Pick<ButtonProps, "data-test-id" \| "aria-label">` | — | no | Подпись и тестовый идентификатор кнопки дополнительных действий. |
+
+### QuotaModal
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `onClose` | `() => void` | — | yes |  |
+| `quota` | `QuotaWidgetProps` | — | yes |  |
+
+### StaticActions
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `className` | `string` | — | no | Класс контейнера действий. |
+| `data-test-id` | `string` | — | no | Тестовый идентификатор панели. |
+| `items` | `Action[]` | — | yes | Действия в порядке приоритета: первое остаётся видимым дольше остальных. |
+
+## Примеры
+
+### ActionTypes
+
+```tsx
+import { Button } from '@cloud-ru/ds-button';
+import { Action, Actions } from '@cloud-ru/ds-uikit-product-actions';
+import { useState } from 'react';
+
+import styles from './styles.module.scss';
+
+export function ActionTypes() {
+  const [message, setMessage] = useState('Выберите действие или откройте меню');
+  const handleSelect = (variant: string) => () => setMessage(`Выбрано: ${variant}`);
+  const menuItems = (variant: string) => [{ content: { label: 'Выбрать действие' }, onClick: handleSelect(variant) }];
+  const items: Action[] = [
+    { variant: 'filled', label: 'Создать', onClick: handleSelect('filled') },
+    { variant: 'outline', label: 'Экспортировать', onClick: handleSelect('outline') },
+    { variant: 'tonal', label: 'Обновить', onClick: handleSelect('tonal') },
+    { variant: 'function', label: 'Настроить', onClick: handleSelect('function') },
+    { variant: 'simple', label: 'Подробнее', onClick: handleSelect('simple') },
+    {
+      variant: 'dropdown',
+      label: 'Выбрать',
+      items: menuItems('dropdown'),
+      closeDroplistOnItemClick: true,
+    },
+    {
+      variant: 'droplist',
+      button: { label: 'Действия' },
+      list: { items: menuItems('droplist'), closeDroplistOnItemClick: true },
+    },
+    {
+      variant: 'kebab',
+      button: { 'aria-label': 'Другие действия' },
+      list: { items: menuItems('kebab'), closeDroplistOnItemClick: true },
+    },
+    {
+      variant: 'quota',
+      quotas: [{ name: 'vCPU', limit: 10, usage: 3, remains: 7, unitDisplayName: 'шт.' }],
+      loading: false,
+      error: false,
+      onRefresh: handleSelect('Обновление квот'),
+      onWidgetOpen: handleSelect('quota'),
+      projectName: 'Тестовый проект',
+      quotasUrl: '#quota',
+      canEditQuota: false,
+    },
+    {
+      variant: 'custom',
+      render: () => ({
+        default: <Button label='Проверить' onClick={handleSelect('custom')} />,
+        asListItem: { content: { label: 'Проверить' }, onClick: handleSelect('custom') },
+      }),
+    },
+  ];
+
+  return (
+    <div className={styles.example}>
+      <div className={styles.variants}>
+        {items.map(item => (
+          <div key={item.variant} className={styles.variant} id={item.variant}>
+            <code>{item.variant}</code>
+            <Actions className={styles.actions} collapse={false} items={[item]} />
+          </div>
+        ))}
+      </div>
+      <p role='status'>{message}</p>
+    </div>
+  );
+}
+```
+
+### BasicActions
+
+```tsx
+import { Actions } from '@cloud-ru/ds-uikit-product-actions';
+import { useState } from 'react';
+
+export function BasicActions() {
+  const [message, setMessage] = useState('Выберите действие');
+  const handleAdd = () => setMessage('Выбрано: Добавить');
+  const handleExport = () => setMessage('Выбрано: Экспортировать');
+  return (
+    <div>
+      <Actions
+        items={[
+          { id: 'add', label: 'Добавить', onClick: handleAdd },
+          { id: 'export', label: 'Экспортировать', variant: 'outline', onClick: handleExport },
+        ]}
+      />
+      <p role='status'>{message}</p>
+    </div>
+  );
+}
+```
+
+### LimitedActions
+
+```tsx
+import { Actions } from '@cloud-ru/ds-uikit-product-actions';
+import { useState } from 'react';
+
+export function LimitedActions() {
+  const [message, setMessage] = useState('Откройте меню дополнительных действий');
+  const handleAdd = () => setMessage('Выбрано: Добавить');
+  const handleExport = () => setMessage('Выбрано: Экспортировать');
+  const handleRefresh = () => setMessage('Выбрано: Обновить');
+
+  return (
+    <div>
+      <Actions
+        maxVisibleItems={1}
+        items={[
+          { id: 'add', label: 'Добавить', onClick: handleAdd },
+          { id: 'export', variant: 'outline', label: 'Экспортировать', onClick: handleExport },
+          { id: 'refresh', variant: 'function', label: 'Обновить', onClick: handleRefresh },
+        ]}
+      />
+      <p role='status'>{message}</p>
+    </div>
+  );
+}
+```

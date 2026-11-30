@@ -1,0 +1,1 @@
+import{t as e}from"./AdaptiveProvider.Bew8gdDa.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(t,r){function i(i){return(0,n.jsx)(e,{layoutType:r,children:(0,n.jsx)(t,{...i})})}return i.displayName=`withLayoutType(${t.displayName??t.name}, ${r})`,i}export{r as t};

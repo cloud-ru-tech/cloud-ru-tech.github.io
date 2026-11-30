@@ -34,10 +34,13 @@ pnpm add @cloud-ru/ds-promo-tag
 | `onClick` | `MouseEventHandler<HTMLElement>` | — | no | Колбэк для обработки клика на тег |
 | `roleAppearance` | `accent \| decor` | `accent` | no | Роль, в которой применяется `appearance`: акцентная заливка или декоративная |
 | `size` | `m \| s \| xs` | `s` | no | Размер |
+| `truncate` | `PromoTagTruncate` | — | no | Сокращает подпись до одной строки при нехватке места |
 
 #### Related types
 - `Appearance` = `blue | green | neutral | orange | pink | primary | red | violet | yellow`
+- `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `PolymorphicRef` (alias)
+- `PromoTagTruncate` (interface)
 - `RoleAppearance` = `accent | decor`
 - `Size` = `m | s | xs`
 

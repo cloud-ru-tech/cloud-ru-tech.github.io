@@ -1,0 +1,94 @@
+﻿# @cloud-ru/ds-uikit-product-block-predefined
+
+> Готовые блоки для разделов продуктовой страницы.
+
+Docs: /snack-v2/components/uikit-product-block-predefined/
+
+## Установка
+
+```sh
+pnpm add @cloud-ru/ds-uikit-product-block-predefined
+```
+
+## API
+
+### BlockPredefinedSimple
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `actions` | `Action[]` | `[]` | no | Действия в порядке приоритета. При нехватке ширины скрываются в меню, начиная с конца. |
+| `children` | `ReactNode` | — | no | Содержимое под шапкой. |
+| `data-test-id` | `string` | — | no | Стабильный идентификатор для e2e/tests |
+| `maxVisibleActionsItems` | `number` | `1` | no | Только mobile: максимальное число действий в строке. |
+| `title` | `string` | — | no | Заголовок секции. Переносится на несколько строк без обрезания. |
+
+#### Related types
+- `Action` (alias)
+- `BaseItemWithoutNonGroup` (interface)
+- `ButtonDropdownDroplistConfig` (interface)
+- `ButtonDroplistProps` (interface)
+- `ButtonKebabProps` (interface)
+- `ButtonProps` (interface)
+- `CommonGroupItem` (interface)
+- `CustomAction` (interface)
+- `DroplistAdaptiveProps` (interface)
+- `DroplistListProps` (alias)
+- `DroplistMobileSlots` (interface)
+- `DroplistProps` (interface)
+- `EmptyState` (interface)
+- `Item` (alias)
+- `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
+- `PublicListContextType` (interface)
+- `QuotaWidgetPropsBase` (interface)
+- `ScrollProps` (interface)
+- `SelectionState` (interface)
+- `TooltipProps` (interface)
+
+## Примеры
+
+### CustomExportAction
+
+```tsx
+import { AdaptiveProvider, LAYOUT_TYPE } from '@cloud-ru/ds-adaptive';
+import { Button } from '@cloud-ru/ds-button';
+import { ChildThemeProvider, PLATFORM } from '@cloud-ru/ds-theme';
+import { BlockPredefinedSimple } from '@cloud-ru/ds-uikit-product-block-predefined';
+import { useState } from 'react';
+
+import styles from '../styles.module.scss';
+
+function ExportButton({ onClick }: { onClick(): void }) {
+  return <Button label='Экспортировать' view='outline' appearance='neutral' onClick={onClick} />;
+}
+
+export function CustomExportAction() {
+  const [message, setMessage] = useState('');
+  const exportMembers = () => setMessage('Выбрано действие «Экспортировать»');
+
+  return (
+    <AdaptiveProvider layoutType={LAYOUT_TYPE.Mobile}>
+      <ChildThemeProvider value={{ platform: PLATFORM.WebMobile }}>
+        <div className={styles.preview}>
+          <div className={styles.mobile}>
+            <BlockPredefinedSimple
+              title='Участники проекта'
+              maxVisibleActionsItems={1}
+              actions={[
+                { label: 'Пригласить', onClick: () => setMessage('Выбрано действие «Пригласить»') },
+                {
+                  variant: 'custom',
+                  render: () => ({
+                    default: <ExportButton onClick={exportMembers} />,
+                    asListItem: { content: { label: 'Экспортировать' }, onClick: exportMembers },
+                  }),
+                },
+              ]}
+            >
+              <span role='status'>{message || 'В проекте три участника.'}</span>
+            </BlockPredefinedSimple>
+          </div>
+        </div>
+      </ChildThemeProvider>
+    </AdaptiveProvider>
+  );
+}
+```

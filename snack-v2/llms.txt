@@ -101,6 +101,7 @@
 
 ### Actions
 
+- [@cloud-ru/ds-uikit-product-actions](/snack-v2/components/uikit-product-actions/llms.txt): Адаптивная панель действий с меню переполнения.
 - [@cloud-ru/ds-uikit-product-button-predefined](/snack-v2/components/uikit-product-button-predefined/llms.txt): Function-кнопка с выпадающим списком (desktop) или modal (mobile).
 - [@cloud-ru/ds-uikit-product-copy](/snack-v2/components/uikit-product-copy/llms.txt): Пакет копирования значений в буфер — компоненты CopyButton и CopyLine с единой логикой clipboard и иконкой подтверждения.
 - [@cloud-ru/ds-uikit-product-title-clickable](/snack-v2/components/uikit-product-title-clickable/llms.txt): Кликабельный заголовок-ссылка раздела с иконкой, шевроном и опциональным аватар-блоком — для шапок продуктовых разделов.
@@ -137,6 +138,7 @@
 
 ### Layout & containers
 
+- [@cloud-ru/ds-uikit-product-block-predefined](/snack-v2/components/uikit-product-block-predefined/llms.txt): Готовые блоки для разделов продуктовой страницы.
 - [@cloud-ru/ds-uikit-product-card-predefined](/snack-v2/components/uikit-product-card-predefined/llms.txt): Пресеты карточек Product UI Kit — CardBanner, CardService, CardServiceLight, CardServiceInfo, CardServiceSmall, CardSuggest, CardCustom.
 - [@cloud-ru/ds-uikit-product-flex](/snack-v2/components/uikit-product-flex/llms.txt): Контейнер для flex-раскладки: направление, выравнивание, перенос и отступы между детьми.
 - [@cloud-ru/ds-uikit-product-header](/snack-v2/components/uikit-product-header/llms.txt): Продуктовая шапка консоли — HeaderLayout, MainMenu, UserMenu, Logo, PathBreadcrumbs и PlatformLogo.

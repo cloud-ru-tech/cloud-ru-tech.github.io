@@ -48,6 +48,7 @@ pnpm add @cloud-ru/ds-uikit-product-toggles-predefined
 - `PolymorphicRef` (alias)
 - `PromoTagOwnProps` (interface)
 - `PromoTagProps` (interface)
+- `PromoTagTruncate` (interface)
 - `RoleAppearance` = `accent | decor`
 - `Size` = `l | m | s`
 - `Size (@cloud-ru/ds-promo-tag)` = `m | s | xs`

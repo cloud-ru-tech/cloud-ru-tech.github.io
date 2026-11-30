@@ -1,0 +1,1 @@
+import{t as e}from"./Logo.C0t2nIXL.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{href:`/`,tooltip:{tip:`На главную`},"data-test-id":`header-logo-basic`})}export{r as Basic};
