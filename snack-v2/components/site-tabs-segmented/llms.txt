@@ -1,6 +1,6 @@
 ﻿# @cloud-ru/ds-site-tabs-segmented
 
-> Сегментированные вкладки для сайта — ряд подписей в общей обводке, выбранная вкладка залита.
+> Сегментированные вкладки для сайта — ряд подписей в общей обводке или боковое меню, выбранная вкладка залита.
 
 Docs: /snack-v2/components/site-tabs-segmented/
 
@@ -14,6 +14,8 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 
 - Переключение 2–7 разделов контента на странице сайта.
 - Переключение периода или режима над списком или графиком.
+- Боковое меню рядом с медиа или контентом, где у выбранного пункта нужно описание и ссылка:
+  - `orientation='vertical'`.
 
 Когда **не** нужен:
 
@@ -47,16 +49,36 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 | `className` | `string` | — | no | CSS-класс корня. |
 | `data-test-id` | `string` | — | no |  |
 | `defaultValue` | `string` | — | no | Значение вкладки, выбранной изначально (uncontrolled). По умолчанию — первая вкладка. |
-| `items` | `TabsSegmentedItem[]` | — | yes | Вкладки. |
+| `items` | `TabsSegmentedItem[] \| VerticalTabsSegmentedItem[]` | — | yes | Горизонтальный ряд принимает `TabsSegmentedItem[]`, вертикальный — `VerticalTabsSegmentedItem[]`. |
 | `onChange` | `((value: string) => void)` | — | no | Колбэк выбора вкладки. |
+| `orientation` | `horizontal \| vertical` | `horizontal` | no | Направление вкладок. |
 | `size` | `l \| m \| s` | `m` | no | Размер. |
 | `value` | `string` | — | no | Значение выбранной вкладки (controlled). |
-| `wrap` | `boolean` | `false` | no | Переносить вкладки на новую строку. Без переноса ряд прокручивается по горизонтали. |
+| `wrap` | `boolean` | `false` | no | Переносить горизонтальные вкладки на новую строку. Без переноса ряд прокручивается по горизонтали. |
 
 #### Related types
 - `Appearance` = `default | onAccent`
 - `Size` = `l | m | s`
 - `TabsSegmentedItem` (interface)
+
+### VerticalSegment
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `appearance` | `default \| onAccent` | — | yes |  |
+| `className` | `string` | — | no | CSS-класс вкладки. |
+| `data-test-id` | `string` | — | no |  |
+| `description` | `string` | — | no | Описание под подписью, видно у выбранной вкладки. |
+| `disabled` | `boolean` | — | no | Вкладка недоступна для выбора. |
+| `icon` | `ReactNode` | — | no | Иконка перед подписью. |
+| `label` | `string` | — | yes | Текст вкладки. |
+| `link` | `TabsSegmentedItemLink` | — | no | Ссылка «Подробнее» под описанием, видна у выбранной вкладки. |
+| `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Колбэк клика по вкладке. |
+| `onFocusSegment` | `(value: string) => void` | — | yes |  |
+| `onSelect` | `(value: string) => void` | — | yes |  |
+| `selected` | `boolean` | — | yes |  |
+| `size` | `l \| m \| s` | — | yes |  |
+| `tabbable` | `boolean` | — | yes |  |
+| `value` | `string` | — | yes | Значение вкладки. |
 
 ## Примеры
 
@@ -82,6 +104,41 @@ export function Controlled() {
       <span>Период: {period}</span>
     </div>
   );
+}
+```
+
+### SideMenu
+
+```tsx
+import { PlaceholderSVG } from '@cloud-ru/ds-icons/interface/system';
+import { TabsSegmented } from '@cloud-ru/ds-site-tabs-segmented';
+
+const ITEMS = [
+  {
+    value: 'infrastructure',
+    label: 'Инфраструктура',
+    icon: <PlaceholderSVG />,
+    description: 'Виртуальные машины, сети и хранилища для запуска сервисов.',
+    link: { href: '#infrastructure' },
+  },
+  {
+    value: 'data',
+    label: 'Данные',
+    icon: <PlaceholderSVG />,
+    description: 'Управляемые базы данных и аналитика.',
+    link: { href: '#data' },
+  },
+  {
+    value: 'ai',
+    label: 'Искусственный интеллект',
+    icon: <PlaceholderSVG />,
+    description: 'Модели и инструменты для обучения и инференса.',
+    link: { href: '#ai', label: 'Все сервисы AI' },
+  },
+];
+
+export function SideMenu() {
+  return <TabsSegmented items={ITEMS} orientation='vertical' />;
 }
 ```
 

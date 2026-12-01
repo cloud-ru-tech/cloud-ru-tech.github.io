@@ -33,6 +33,13 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `background` | `SectionContainerBackground` | — | yes | Фон блока. |
 
+### MediaContent
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `media` | `SectionMediaContent` | — | yes | Изображение или видео. |
+| `onError` | `(() => void)` | — | no | Вызывается при ошибке загрузки или воспроизведения видео. |
+| `onPlay` | `(() => void)` | — | no | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+
 ### SectionAccordion
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -92,6 +99,103 @@ pnpm add @cloud-ru/ds-site-section
 - `SelectionState` (interface)
 - `TabsSegmentedItem` (interface)
 - `ThemeAppearance` (interface)
+
+### SectionContent
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `button` | `SectionContentButton` | — | no | Кнопка действия под текстом (Figma `showButton`). |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — | no |  |
+| `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
+| `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `media` | `SectionMediaContent` | — | yes | Изображение или видео 16:9 рядом с текстом. |
+| `mediaPosition` | `left \| right` | `left` | no | Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом. |
+| `onError` | `(() => void)` | — | no | Вызывается при ошибке загрузки или воспроизведения видео. |
+| `onPlay` | `(() => void)` | — | no | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+| `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `h1 \| h2 \| h3 \| h4` | — | no | Тег заголовка. |
+
+#### Related types
+- `MediaPosition` = `left | right`
+- `SectionBackground` (interface)
+- `SectionBackgroundFill` = `blueBackground | decorTransparent | greenBackground | neutralBackground | neutralBackground1Level | orangeBackground | pinkBackground | primaryBackground | redBackground | transparent | violetBackground | yellowBackground`
+- `SectionContainer` = `new | old`
+- `SectionContainerBackground` (alias)
+- `SectionContentButton` (interface)
+- `SectionMediaContent` (alias)
+- `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `ThemeAppearance` (interface)
+- `VideoPlayerProps` (interface)
+
+### SectionContentLayout
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `button` | `SectionContentButton` | — | no | Кнопка под текстом. |
+| `children` | `ReactNode` | — | yes | Текстовый блок. |
+| `media` | `ReactNode` | — | yes | Медиа. |
+| `mediaPosition` | `left \| right` | — | yes | Сторона медиа на desktop. |
+| `type` | `list \| tabs \| titleDescription` | — | yes | Тип текстового блока: от него зависят ширина колонки и ширина кнопки. |
+
+### SectionContentList
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — | no |  |
+| `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `itemTitleTag` | `h1 \| h2 \| h3 \| h4` | `h3` | no | Тег заголовков пунктов списка. По умолчанию `h3`. |
+| `items` | `SectionContentListItem[]` | — | yes | Пункты списка рядом с медиа. |
+| `media` | `SectionMediaContent` | — | yes | Изображение или видео 16:9 рядом с текстом. |
+| `mediaPosition` | `left \| right` | `left` | no | Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом. |
+| `onError` | `(() => void)` | — | no | Вызывается при ошибке загрузки или воспроизведения видео. |
+| `onPlay` | `(() => void)` | — | no | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+
+#### Related types
+- `MediaPosition` = `left | right`
+- `SectionBackground` (interface)
+- `SectionBackgroundFill` = `blueBackground | decorTransparent | greenBackground | neutralBackground | neutralBackground1Level | orangeBackground | pinkBackground | primaryBackground | redBackground | transparent | violetBackground | yellowBackground`
+- `SectionContainer` = `new | old`
+- `SectionContainerBackground` (alias)
+- `SectionContentListItem` (interface)
+- `SectionMediaContent` (alias)
+- `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `ThemeAppearance` (interface)
+- `VideoPlayerProps` (interface)
+
+### SectionContentTabs
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `button` | `SectionContentButton` | — | no | Кнопка действия под текстом (Figma `showButton`). |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — | no |  |
+| `defaultValue` | `string` | — | no | Изначально выбранная вкладка (uncontrolled). По умолчанию — первая доступная. |
+| `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionContentTab[]` | — | yes | Вкладки рядом с медиа. Медиа показывает выбранную вкладку; если `value` нет среди вкладок — первую доступную. Пустой список — секция без вкладок, медиа и кнопки. |
+| `mediaPosition` | `left \| right` | `left` | no | Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом. |
+| `onChange` | `((value: string) => void)` | — | no | Колбэк выбора вкладки: значение `value` выбранного элемента `items`. |
+| `onError` | `(() => void)` | — | no | Вызывается при ошибке загрузки или воспроизведения видео. |
+| `onPlay` | `(() => void)` | — | no | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+| `value` | `string` | — | no | Выбранная вкладка (controlled). |
+
+#### Related types
+- `MediaPosition` = `left | right`
+- `SectionBackground` (interface)
+- `SectionBackgroundFill` = `blueBackground | decorTransparent | greenBackground | neutralBackground | neutralBackground1Level | orangeBackground | pinkBackground | primaryBackground | redBackground | transparent | violetBackground | yellowBackground`
+- `SectionContainer` = `new | old`
+- `SectionContainerBackground` (alias)
+- `SectionContentButton` (interface)
+- `SectionContentTab` (interface)
+- `SectionMediaContent` (alias)
+- `ThemeAppearance` (interface)
+- `VideoPlayerProps` (interface)
 
 ### SectionFilter
 | Prop | Type | Default | Required | Description |
@@ -269,6 +373,127 @@ export function ContainerTheme() {
     >
       <p>Контент секции</p>
     </SectionBasic>
+  );
+}
+```
+
+### ContentListRichText
+
+```tsx
+import { SectionContentList } from '@cloud-ru/ds-site-section';
+
+import { POSTER } from '../mediaFixtures';
+
+export function ContentListRichText() {
+  return (
+    <SectionContentList
+      container='new'
+      items={[
+        { title: 'Виртуальные машины', description: 'Конфигурации под любую нагрузку с <b>оплатой по факту</b>.' },
+        { title: 'Сеть', description: 'Балансировщики, VPN и <a href="#network">частные сети</a>.' },
+        { title: 'Поддержка' },
+      ]}
+      media={{ type: 'image', src: POSTER, alt: 'Панель управления облачной инфраструктурой' }}
+    />
+  );
+}
+```
+
+### ContentTabs
+
+```tsx
+import { SectionContentTabs } from '@cloud-ru/ds-site-section';
+
+import { POSTER, VIDEO } from '../mediaFixtures';
+
+export function ContentTabs() {
+  return (
+    <SectionContentTabs
+      container='new'
+      items={[
+        {
+          value: 'infrastructure',
+          label: 'Создание инфраструктуры',
+          media: { type: 'image', src: POSTER, alt: 'Панель управления инфраструктурой' },
+        },
+        { value: 'data', label: 'Данные', media: { type: 'video', ...VIDEO } },
+        {
+          value: 'ai',
+          label: 'Искусственный интеллект',
+          media: { type: 'image', src: POSTER, alt: 'Сервисы искусственного интеллекта' },
+        },
+      ]}
+      button={{ label: 'Подробнее', href: '#details' }}
+    />
+  );
+}
+```
+
+### ContentTabsControlled
+
+```tsx
+import { SectionContentTabs } from '@cloud-ru/ds-site-section';
+import { useState } from 'react';
+
+import { POSTER, VIDEO } from '../mediaFixtures';
+
+export function ContentTabsControlled() {
+  const [tab, setTab] = useState('data');
+
+  return (
+    <SectionContentTabs
+      container='new'
+      items={[
+        {
+          value: 'infrastructure',
+          label: 'Создание инфраструктуры',
+          media: { type: 'image', src: POSTER, alt: 'Панель управления инфраструктурой' },
+        },
+        { value: 'data', label: 'Данные', media: { type: 'video', ...VIDEO } },
+      ]}
+      value={tab}
+      onChange={setTab}
+    />
+  );
+}
+```
+
+### ContentVideoRight
+
+```tsx
+import { SectionContent } from '@cloud-ru/ds-site-section';
+
+import { VIDEO } from '../mediaFixtures';
+
+export function ContentVideoRight() {
+  return (
+    <SectionContent
+      container='new'
+      title='Как устроено облако'
+      description='Двухминутный обзор сервисов платформы.'
+      media={{ type: 'video', ...VIDEO }}
+      mediaPosition='right'
+    />
+  );
+}
+```
+
+### ContentWithButton
+
+```tsx
+import { SectionContent } from '@cloud-ru/ds-site-section';
+
+import { POSTER } from '../mediaFixtures';
+
+export function ContentWithButton() {
+  return (
+    <SectionContent
+      container='new'
+      title='Облачная инфраструктура'
+      description='Виртуальные машины, сети и хранилища. Запуск сервисов за несколько минут.'
+      media={{ type: 'image', src: POSTER, alt: 'Панель управления облачной инфраструктурой' }}
+      button={{ label: 'Подробнее', href: '#details' }}
+    />
   );
 }
 ```
