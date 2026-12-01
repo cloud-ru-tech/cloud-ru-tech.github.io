@@ -1,0 +1,73 @@
+﻿# @cloud-ru/ds-ai-pager
+
+> Переключатель шагов и версий содержимого.
+
+Docs: /snack-v2/components/ai-pager/
+
+## Установка
+
+```sh
+pnpm add @cloud-ru/ds-ai-pager
+```
+
+## Когда использовать
+
+Используйте для последовательного перехода между вопросами или версиями ответа. Для выбора произвольной страницы используйте Pagination.
+
+Потребитель хранит текущий элемент и передаёт `currentItem`, `itemsCount` и `onChange`. Pager рассчитывает подпись и доступность переходов. При нажатии доступной стрелки `onChange` получает номер соседнего элемента; потребитель сохраняет его и передаёт обновлённый `currentItem`.
+
+## API
+
+### AiPager
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `currentItem` | `number` | — | yes | Текущий элемент, начиная с 1. Значение хранит и обновляет потребитель. |
+| `data-test-id` | `string` | — | no |  |
+| `innerRef` | `Ref<HTMLDivElement>` | — | no | Ссылка на корневой элемент. |
+| `itemsCount` | `number` | — | yes | Количество элементов. Целое число не меньше 1. |
+| `nextAction` | `AiPagerAction` | — | no | Настройки кнопки перехода вперёд. |
+| `onChange` | `(currentItem: number) => void` | — | yes | Вызывается с номером соседнего элемента при нажатии доступной стрелки. |
+| `previousAction` | `AiPagerAction` | — | no | Настройки кнопки перехода назад. |
+| `separator` | `string` | — | no | Разделитель чисел в подписи. По умолчанию — локализованное «из». |
+
+#### Related types
+- `AiPagerAction` (interface)
+
+### PagerButton
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `data-test-id` | `string` | — | no |  |
+| `disabled` | `boolean` | `false` | no | Дополнительно блокирует переход независимо от текущего номера. |
+| `icon` | `ReactElement<any, string \| JSXElementConstructor<any>>` | — | yes |  |
+| `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Сообщает о нажатии доступной стрелки после onChange. |
+| `tooltip` | `ReactNode` | — | no | Подсказка при наведении и фокусе. Без значения подсказки нет. |
+| `tooltipTestId` | `string` | — | yes |  |
+
+## Примеры
+
+### Controlled
+
+```tsx
+import { AiPager } from '@cloud-ru/ds-ai-pager';
+import { useState } from 'react';
+
+type ControlledProps = {
+  /** Количество сущностей, например длина массива вопросов. */
+  itemsCount?: number;
+};
+
+export function Controlled({ itemsCount = 15 }: ControlledProps) {
+  const [currentItem, setCurrentItem] = useState(3);
+
+  return (
+    <AiPager
+      currentItem={currentItem}
+      itemsCount={itemsCount}
+      separator='из'
+      onChange={setCurrentItem}
+      previousAction={{ tooltip: 'Текст' }}
+      nextAction={{ tooltip: 'Текст' }}
+    />
+  );
+}
+```
