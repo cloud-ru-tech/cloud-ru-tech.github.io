@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";var t,n,r,i,a,o,s,c,l;function u(){return(u=e((()=>{t=`_matrix_n7t5o_4`,n=`_matrixTable_n7t5o_9`,r=`_desktopCell_n7t5o_13`,i=`_cell_n7t5o_14`,a=`_tabletCell_n7t5o_18`,o=`_mobileCell_n7t5o_23`,s=`_wideCell_n7t5o_28`,c=`_contentPlaceholder_n7t5o_53`,l={matrix:t,matrixTable:n,desktopCell:r,cell:i,tabletCell:a,mobileCell:o,wideCell:s,contentPlaceholder:c}})))()}export{l as n,u as t};
+//# sourceMappingURL=styles.module-BJPfO0EJ.js.map

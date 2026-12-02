@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{m as t,p as n}from"./SectionBasic-B_zHbLiA.js";var r;function i(){return(i=e((()=>{t(),r={root:`section-accordion`,item0:`${n.item}-0`,item1:`${n.item}-1`}})))()}export{i as n,r as t};
+//# sourceMappingURL=testIds-DpuGndZY.js.map
