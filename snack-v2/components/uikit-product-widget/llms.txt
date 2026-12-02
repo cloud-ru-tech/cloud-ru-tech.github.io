@@ -65,12 +65,13 @@ pnpm add @cloud-ru/ds-uikit-product-widget
 | `icon` | `ReactNode` | — | no | Иконка |
 | `iconPosition` | `after \| before` | — | no | Позиция иконки относительно текста |
 | `innerRef` | `((instance: HTMLButtonElement \| null) => void) \| RefObject<HTMLButtonElement> \| null` | — | no | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
-| `label` | `string` | — | no | Текст кнопки |
+| `label` | `string` | — | no | Текст кнопки. |
 | `list` | `WidgetActionListProps` | — | yes |  |
 | `loading` | `boolean` | — | no | Состояние загрузки |
-| `minWidth` | `boolean` | — | no | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. `false` — кнопка сжимается по контенту вместо фиксированного минимума. |
+| `minWidth` | `boolean` | — | no | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. `false` — кнопка сжимается по контенту вместо фиксированного минимума. При truncate минимальная ширина не применяется. |
 | `size` | `l \| m \| s` | — | no | Размер |
 | `tooltip` | `TooltipProps` | — | no | Tooltip вокруг кнопки действия. |
+| `truncate` | `ButtonTruncate` | — | no | Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится. |
 | `variant` | `droplist \| filled \| function \| kebab \| outline \| simple \| tonal` | — | no |  |
 
 ### ButtonDroplist

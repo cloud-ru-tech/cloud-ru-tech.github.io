@@ -83,6 +83,7 @@ pnpm add @cloud-ru/ds-uikit-product-quota
 #### Related types
 - `Appearance` = `critical | neutral | primary`
 - `ButtonProps` (interface)
+- `ButtonTruncate` (interface)
 - `CounterProps` (interface)
 - `IconPosition` = `after | before`
 - `PolymorphicRef` (alias)

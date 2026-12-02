@@ -171,13 +171,15 @@ pnpm add @cloud-ru/ds-uikit-product-header
 | `iconPosition` | `any` | — | no | Позиция иконки относительно текста |
 | `innerRef` | `any` | — | no | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `isMobile` | `boolean` | — | no | Мобильная раскладка — тултип не показывается (на mobile нет hover). |
-| `label` | `any` | — | no | Текст кнопки |
+| `label` | `any` | — | no | Текст кнопки. |
 | `loading` | `any` | — | no | Состояние загрузки |
-| `minWidth` | `any` | — | no | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. `false` — кнопка сжимается по контенту вместо фиксированного минимума. |
+| `minWidth` | `any` | — | no | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. `false` — кнопка сжимается по контенту вместо фиксированного минимума. При truncate минимальная ширина не применяется. |
 | `tooltip` | `Omit<TooltipProps, "placement">` | — | no | Настройки тултипа. `placement` и `disableSpanWrapper` зафиксированы под анатомию хедера |
+| `truncate` | `any` | — | no | Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится. |
 
 #### Related types
 - `Appearance` = `blue | green | neutral | orange | pink | primary | red | violet | yellow`
+- `ButtonTruncate` (interface)
 - `ChildrenFunction` (alias)
 - `CounterProps` (interface)
 - `IconPosition` = `after | before`
@@ -187,6 +189,7 @@ pnpm add @cloud-ru/ds-uikit-product-header
 - `Size` = `s | xs`
 - `TooltipProps` (interface)
 - `Trigger` = `click | clickAndFocusVisible | focus | focusVisible | hover | hoverAndFocus | hoverAndFocusVisible`
+- `TruncateVariant` = `end | middle`
 - `Variant` = `count | count-k | count-plus`
 
 ### HeaderLayout

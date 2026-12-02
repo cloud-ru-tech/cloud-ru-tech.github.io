@@ -33,12 +33,93 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `background` | `SectionContainerBackground` | — | yes | Фон блока. |
 
+### CatalogAction
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `className` | `string` | — | no | CSS-класс корневого элемента. |
+| `count` | `number` | — | no | Число в скобках после текста. Остаётся видимым, даже если длинный текст обрезается. |
+| `data-test-id` | `string` | — | no |  |
+| `href` | `string` | — | no | Адрес ссылки. Без него отображается кнопка. |
+| `label` | `string` | — | yes | Текст ссылки или кнопки. |
+| `onClick` | `((event: MouseEvent<HTMLElement, MouseEvent>) => void)` | — | no | Вызывается при клике по ссылке или кнопке. |
+| `onClickForClose` | `(() => void)` | — | no | Вызывается при выборе ссылки или кнопки. Например, чтобы закрыть меню. |
+| `shortLabel` | `string` | — | no | Короткая подпись только для mobile. Если не задана, на всех экранах используется label. Счётчик добавляется отдельно. |
+| `target` | `string` | — | no | Где открыть ссылку. Например, _blank — в новой вкладке. |
+
+### CatalogCard
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `item` | `CategoryElementItem` | — | yes | Данные продукта или сервиса для карточки каталога. |
+| `onClickForClose` | `(() => void)` | — | no | Вызывается при выборе карточки. Например, чтобы закрыть меню. |
+
+### CatalogGroup
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `group` | `CategoryElement` | — | yes | Карточки группы, её заголовок, ограничение количества и ссылка или кнопка «Ещё». |
+| `onClickForClose` | `(() => void)` | — | no | Вызывается при выборе карточки или дополнительной ссылки. Например, чтобы закрыть меню. |
+| `renderItem` | `((item: CategoryElementItem) => ReactNode)` | — | no | Отображает карточку вместо стандартной. Получает данные элемента каталога. |
+| `titleTag` | `h2 \| h3 \| h4 \| h5 \| h6` | — | yes | HTML-тег заголовка группы. |
+
 ### MediaContent
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `media` | `SectionMediaContent` | — | yes | Изображение или видео. |
 | `onError` | `(() => void)` | — | no | Вызывается при ошибке загрузки или воспроизведения видео. |
 | `onPlay` | `(() => void)` | — | no | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+
+### ProductCard
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `className` | `string` | — | no | CSS-класс карточки. |
+| `data-test-id` | `string` | — | no |  |
+| `description` | `string` | — | no | Описание продукта. На компьютере у кликабельной карточки раскрывается при наведении или фокусе. |
+| `disabled` | `boolean` | — | no | Запрещает переход по ссылке и вызов onClick. |
+| `href` | `string` | — | no | Адрес страницы продукта. |
+| `icon` | `SectionProductIcon` | — | no | Иконка или изображение продукта, например `<CloudSVG />`. Должна принимать className и size. |
+| `id` | `string` | — | yes | Уникальный идентификатор продукта. |
+| `onClick` | `((event: MouseEvent<HTMLElement, MouseEvent>) => void)` | — | no | Вызывается при клике по карточке продукта. |
+| `target` | `string` | — | no | Где открыть ссылку. Например, _blank — в новой вкладке. |
+| `title` | `string` | — | yes | Название продукта. |
+
+### ProductFeaturedCard
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `className` | `string` | — | no | CSS-класс карточки. |
+| `content` | `ReactNode` | — | no | Содержимое под описанием продукта: например, тарифы, форма или таблица. |
+| `contentTitle` | `ReactNode` | — | no | Подпись над content, например «Доступные тарифы». Показывается только вместе с content. |
+| `data-test-id` | `string` | — | no |  |
+| `description` | `string` | — | no | Описание под названием продукта на большой карточке. |
+| `href` | `string` | — | no | Адрес страницы продукта. Ссылкой становится только его название. |
+| `icon` | `SectionProductIcon` | — | no | Иконка или изображение продукта, например `<CloudSVG />`. Должна принимать className и size. |
+| `target` | `string` | — | no | Где открыть ссылку. Например, _blank — в новой вкладке. |
+| `title` | `string` | — | yes | Название продукта на большой карточке. |
+| `titleTag` | `h2 \| h3 \| h4 \| h5 \| h6` | `h3` | no | HTML-тег заголовка продукта. По умолчанию h3. |
+
+### ProductIcon
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `icon` | `SectionProductIcon` | — | yes | Иконка или изображение продукта. Компонент передаёт ей className и size. |
+
+### ProductResourceScale
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `label` | `string` | — | yes | Название и объём ресурса над шкалой, например «4 GB RAM». |
+| `segments` | `number` | `5` | no | Из скольких сегментов состоит шкала: от 1 до 20. По умолчанию 5. Дробное значение округляется вниз. |
+| `value` | `number` | — | yes | Заполнение шкалы в процентах, от 0 до 100. Значения вне диапазона ограничиваются. |
+
+### ProductStatsColumn
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `children` | `ReactNode` | — | no | Содержимое под ресурсами, например кнопка выбора тарифа или пояснение. |
+| `className` | `string` | — | no | CSS-класс карточки тарифа. |
+| `data-test-id` | `string` | — | no |  |
+| `load` | `string` | — | no | Уровень нагрузки, например «Средняя нагрузка». Показывается в нейтральном теге. |
+| `period` | `string` | — | no | Подпись после цены, например «В месяц с НДС». |
+| `price` | `ReactNode` | — | yes | Готовый текст цены или React-элемент. Например, «1 774,81 ₽»; компонент не форматирует значение. |
+| `resources` | `ProductTariffResource[]` | `[]` | no | Ресурсы с подписями и шкалами заполнения. Если список пуст, блок ресурсов не показывается. |
+
+#### Related types
+- `ProductTariffResource` (interface)
 
 ### SectionAccordion
 | Prop | Type | Default | Required | Description |
@@ -99,6 +180,63 @@ pnpm add @cloud-ru/ds-site-section
 - `SelectionState` (interface)
 - `TabsSegmentedItem` (interface)
 - `ThemeAppearance` (interface)
+
+### SectionCatalogBlock
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `bottomContent` | `ReactNode` | — | no | Дополнительное содержимое под группами карточек. |
+| `categories` | `ProductCategory[]` | — | yes | Категории в фильтре, в порядке отображения. |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — | no |  |
+| `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
+| `emptyState` | `ReactNode` | — | no | Содержимое вместо пустого списка. Если не задано, показывается текст «Ничего не найдено» на выбранном языке. |
+| `footer` | `SectionCatalogAction[]` | — | no | Дополнительные ссылки: под фильтром на компьютере и под списком карточек на планшете и телефоне. |
+| `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `onCategorySelect` | `((category: string) => void)` | — | no | Вызывается при выборе категории в фильтре. Получает её id; в ответ передайте новую selectedCategory. |
+| `onClickForClose` | `(() => void)` | — | no | Вызывается при выборе карточки или дополнительной ссылки. Например, чтобы закрыть меню. |
+| `renderItem` | `((item: CategoryElementItem) => ReactNode)` | — | no | Отображает карточку вместо стандартной. Получает данные элемента каталога. |
+| `selectedCategory` | `ProductCategory` | — | no | Категория, содержимое которой нужно показать. Обновляйте её при выборе в фильтре; секция сама выбор не хранит. |
+| `showFilter` | `boolean` | `true` | no | Показывает фильтр категорий. По умолчанию true. |
+| `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `h1 \| h2 \| h3 \| h4` | `h2` | no | Тег заголовка. |
+
+#### Related types
+- `CategoryElement` (interface)
+- `ProductCategory` (interface)
+- `SectionBackground` (interface)
+- `SectionBackgroundFill` = `blueBackground | decorTransparent | greenBackground | neutralBackground | neutralBackground1Level | orangeBackground | pinkBackground | primaryBackground | redBackground | transparent | violetBackground | yellowBackground`
+- `SectionCatalogAction` (interface)
+- `SectionContainer` = `new | old`
+- `SectionContainerBackground` (alias)
+- `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `ThemeAppearance` (interface)
+
+### SectionCatalogFilter
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `appearance` | `default \| onAccent` | — | no | Оформление. |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `data-test-id` | `string` | — | no |  |
+| `defaultValue` | `string` | — | no | Значение вкладки, выбранной изначально (uncontrolled). По умолчанию — первая вкладка. |
+| `items` | `TabsSegmentedItem[] \| VerticalTabsSegmentedItem[]` | — | yes | Горизонтальный ряд принимает `TabsSegmentedItem[]`, вертикальный — `VerticalTabsSegmentedItem[]`. |
+| `onChange` | `((value: string) => void)` | — | no | Колбэк выбора вкладки. |
+| `value` | `string` | — | no | Значение выбранной вкладки (controlled). |
+
+### SectionCatalogList
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `children` | `ReactNode` | — | no | Дополнительное содержимое после групп карточек. |
+| `className` | `string` | — | no | CSS-класс корневого элемента. |
+| `data-test-id` | `string` | — | no |  |
+| `emptyState` | `ReactNode` | — | no | Содержимое вместо списка, если ни в одной группе нет карточек. |
+| `list` | `CategoryElement[]` | — | yes | Группы карточек. Группы без элементов не выводятся. |
+| `onClickForClose` | `(() => void)` | — | no | Вызывается при выборе карточки или дополнительной ссылки. Например, чтобы закрыть меню. |
+| `renderItem` | `((item: CategoryElementItem) => ReactNode)` | — | no | Отображает карточку вместо стандартной. Получает данные элемента каталога. |
+| `title` | `string` | — | no | Заголовок выбранной категории или результатов поиска. |
+| `titleTag` | `h2 \| h3 \| h4 \| h5 \| h6` | `h3` | no | HTML-тег заголовка категории. По умолчанию h3; заголовки групп получают следующий уровень. |
 
 ### SectionContent
 | Prop | Type | Default | Required | Description |
@@ -253,6 +391,57 @@ pnpm add @cloud-ru/ds-site-section
 - `SelectionState` (interface)
 - `TabsSegmentedItem` (interface)
 - `VideoPlayerProps` (interface)
+
+### SectionProducts
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `categories` | `SectionProductsCategory[]` | — | yes | Категории продуктов в порядке отображения вкладок. Каждая категория содержит обычные карточки и может содержать большую. |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — | no |  |
+| `defaultValue` | `string` | — | no | Категория, выбранная при первом показе, если не задан value. По умолчанию выбирается первая доступная категория. |
+| `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
+| `emptyState` | `ReactNode` | — | no | Содержимое вместо пустого списка продуктов. Если не задано, показывается текст «Ничего не найдено» на выбранном языке. |
+| `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `onChange` | `((value: string) => void)` | — | no | Вызывается при выборе другой категории. Получает её value. |
+| `promo` | `SectionProductsPromo` | — | no | Акцентная карточка: рядом с большой карточкой продукта на компьютере и под продуктами на планшете и телефоне. |
+| `showTabs` | `boolean` | `true` | no | Показывает вкладки категорий. По умолчанию true. |
+| `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `h1 \| h2 \| h3 \| h4` | `h2` | no | Тег заголовка. |
+| `value` | `string` | — | no | Значение выбранной категории. Передавайте вместе с onChange, если выбором управляет родительский компонент. |
+
+#### Related types
+- `SectionBackground` (interface)
+- `SectionBackgroundFill` = `blueBackground | decorTransparent | greenBackground | neutralBackground | neutralBackground1Level | orangeBackground | pinkBackground | primaryBackground | redBackground | transparent | violetBackground | yellowBackground`
+- `SectionContainer` = `new | old`
+- `SectionContainerBackground` (alias)
+- `SectionProduct` (interface)
+- `SectionProductsCategory` (interface)
+- `SectionProductsFeatured` (interface)
+- `SectionProductsPromo` (interface)
+- `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `ThemeAppearance` (interface)
+
+### SectionProductsGrid
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `category` | `SectionProductsCategory` | — | no | Категория, карточки которой нужно показать. |
+| `emptyState` | `ReactNode` | — | yes | Содержимое вместо списка, если в категории нет продуктов. |
+| `featuredTitleTag` | `h2 \| h3 \| h4 \| h5 \| h6` | — | yes | HTML-тег заголовка выделенного продукта, следующий за заголовком секции. |
+| `hasTabs` | `boolean` | — | yes | Связывает область карточек с вкладками через роль tabpanel и aria-label. |
+| `panelId` | `string` | — | yes | HTML-идентификатор области с карточками для связи с вкладками. |
+| `promo` | `SectionProductsPromo` | — | no | Акцентная карточка рядом с продуктами. |
+
+### SectionProductsTabs
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `categories` | `SectionProductsCategory[]` | — | yes | Категории в порядке отображения вкладок. |
+| `onChange` | `(value: string) => void` | — | yes | Вызывается при выборе другой категории. Получает её value. |
+| `panelId` | `string` | — | yes | HTML-идентификатор области с карточками, на которую ссылаются вкладки. |
+| `showTabs` | `boolean` | — | yes | Показывает вкладки. При пустом списке категорий вкладки скрыты. |
+| `value` | `string` | — | no | Значение выбранной категории. |
 
 ### SectionTable
 | Prop | Type | Default | Required | Description |
@@ -579,6 +768,124 @@ export function OldContainer() {
 }
 ```
 
+### Products
+
+```tsx
+import { EvolutionComputeSVG, ManagedPostgreSqlSVG } from '@cloud-ru/ds-icons/services';
+import { ProductStatsColumn, SectionProducts, SectionProductsCategory } from '@cloud-ru/ds-site-section';
+
+const CATEGORIES: SectionProductsCategory[] = [
+  {
+    value: 'popular',
+    label: 'Популярное',
+    items: [
+      {
+        id: 'postgresql',
+        title: 'Managed PostgreSQL',
+        description: 'Управляемая база данных',
+        icon: <ManagedPostgreSqlSVG />,
+        href: '/products/managed-postgresql',
+      },
+    ],
+    featured: {
+      title: 'Виртуальные машины',
+      description: 'Вычислительные ресурсы под вашу нагрузку',
+      icon: <EvolutionComputeSVG />,
+      href: '/products/evolution-compute',
+      contentTitle: 'Доступные тарифы:',
+      content: (
+        <ProductStatsColumn
+          price='1 774,81 ₽'
+          period='В месяц с НДС'
+          load='Средняя нагрузка'
+          resources={[
+            { label: '4 GB RAM', value: 60 },
+            { label: '2 vCPU', value: 20 },
+          ]}
+        />
+      ),
+    },
+  },
+];
+
+export function Products() {
+  return (
+    <SectionProducts
+      container='new'
+      title='Продукты Cloud.ru'
+      description='Облачные сервисы для ваших задач'
+      categories={CATEGORIES}
+      promo={{ title: 'Все продукты', compactTitle: 'Все продукты', href: '/products' }}
+    />
+  );
+}
+```
+
+### SectionCatalog
+
+```tsx
+import { MultiCloudSVG } from '@cloud-ru/ds-icons/interface/web';
+import { ProductCategory, SectionCatalogBlock } from '@cloud-ru/ds-site-section';
+import { useState } from 'react';
+
+const GROUPS = [
+  { id: 'products', title: 'Сервисы', label: 'сервисы', count: 8, maxLength: 4 },
+  { id: 'solutions', title: 'Решения', label: 'решения', count: 4, maxLength: 2 },
+  { id: 'marketplace', title: 'Маркетплейс', label: 'продукты маркетплейса', count: 6, maxLength: 2 },
+];
+
+const CATEGORIES: ProductCategory[] = [
+  ['popular', 'Популярное'],
+  ['infrastructure', 'Инфраструктура'],
+  ['network', 'Сети'],
+  ['storage', 'Хранение'],
+  ['containers', 'Контейнеры'],
+  ['data', 'Платформа данных'],
+  ['security', 'Безопасность'],
+].map(([id, label]) => ({
+  id,
+  label,
+  list: GROUPS.map(group => ({
+    id: group.id,
+    title: group.title,
+    label: group.label,
+    maxLength: group.maxLength,
+    moreButton: {
+      label: `Ещё ${group.label}`,
+      shortLabel: group.id === 'marketplace' ? 'Ещё продукты' : undefined,
+      count: group.count - group.maxLength,
+      href: `/products/${id}`,
+    },
+    items: Array.from({ length: group.count }, (_, index) => ({
+      title: ['Виртуальные машины', 'Объектное хранилище', 'Облачные базы данных', 'Сеть и балансировка'][index % 4],
+      description: 'Облачные сервисы для запуска и развития вашего проекта',
+      icon: MultiCloudSVG,
+      href: `/products/${id}/${index}`,
+      tags: index === 0 ? [{ text: 'Бесплатно', appearance: 'primary' as const }] : undefined,
+    })),
+  })),
+}));
+
+export function SectionCatalog() {
+  const [selectedCategory, setSelectedCategory] = useState('popular');
+
+  return (
+    <SectionCatalogBlock
+      container='new'
+      title='Продукты Cloud.ru Evolution'
+      description='Каталог сервисов и решений платформы'
+      categories={CATEGORIES}
+      selectedCategory={CATEGORIES.find(category => category.id === selectedCategory)}
+      onCategorySelect={setSelectedCategory}
+      footer={[
+        { label: 'Все сервисы', href: '/products' },
+        { label: 'Marketplace', href: '/marketplace' },
+      ]}
+    />
+  );
+}
+```
+
 ### TableCaption
 
 ```tsx
@@ -706,6 +1013,30 @@ export function TabsAndFilters() {
     >
       <p>Выбрана категория: {category}</p>
     </SectionBasic>
+  );
+}
+```
+
+### Tariff
+
+```tsx
+import { ProductStatsColumn } from '@cloud-ru/ds-site-section';
+
+export function Tariff() {
+  return (
+    <div style={{ width: '100%', maxWidth: 400 }}>
+      <ProductStatsColumn
+        price='1 774,81 ₽'
+        period='В месяц с НДС'
+        load='Средняя нагрузка'
+        resources={[
+          { label: '4 GB RAM', value: 60 },
+          { label: 'До 10% vCPU', value: 20 },
+          { label: '2 vCPU', value: 20 },
+          { label: '30 GB NVMe', value: 80 },
+        ]}
+      />
+    </div>
   );
 }
 ```

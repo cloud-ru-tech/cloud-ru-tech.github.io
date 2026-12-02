@@ -1,0 +1,1 @@
+import{t as e}from"./CopyLine.CTSUsGdk.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{content:`550e8400-e29b-41d4-a716-446655440000`})}export{r as CopyLineBasic};

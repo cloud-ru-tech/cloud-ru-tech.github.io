@@ -29,17 +29,17 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 ### Segment
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `appearance` | `default \| onAccent` | — | yes |  |
+| `appearance` | `default \| onAccent` | — | yes | Цветовое оформление вкладки. |
 | `className` | `string` | — | no | CSS-класс вкладки. |
 | `data-test-id` | `string` | — | no |  |
 | `disabled` | `boolean` | — | no | Вкладка недоступна для выбора. |
 | `label` | `string` | — | yes | Текст вкладки. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Колбэк клика по вкладке. |
-| `onFocusSegment` | `(value: string) => void` | — | yes |  |
-| `onSelect` | `(value: string) => void` | — | yes |  |
-| `selected` | `boolean` | — | yes |  |
-| `size` | `l \| m \| s` | — | yes |  |
-| `tabbable` | `boolean` | — | yes |  |
+| `onFocusSegment` | `(value: string) => void` | — | yes | Вызывается при получении фокуса и передаёт value вкладки. |
+| `onSelect` | `(value: string) => void` | — | yes | Вызывается при выборе вкладки и передаёт её value. |
+| `selected` | `boolean` | — | yes | Выбрана ли вкладка. |
+| `size` | `l \| m \| s` | — | yes | Размер вкладки. |
+| `tabbable` | `boolean` | — | yes | Позволяет попасть на вкладку клавишей Tab. Остальные вкладки доступны через стрелки. |
 | `value` | `string` | — | yes | Значение вкладки. |
 
 ### TabsSegmented

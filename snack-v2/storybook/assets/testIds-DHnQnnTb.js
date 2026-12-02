@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{c as t,l as n}from"./constants-ChtxtCc2.js";var r;function i(){return(i=e((()=>{n(),r={root:`section-accordion`,item0:`${t.item}-0`,item1:`${t.item}-1`}})))()}export{i as n,r as t};
+//# sourceMappingURL=testIds-DHnQnnTb.js.map

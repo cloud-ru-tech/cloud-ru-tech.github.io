@@ -1,0 +1,1 @@
+import{t as e}from"./Attachment.C0hEz7Br.js";import{t}from"./sample.BEXfVzOI.js";import{t as n}from"./jsx-runtime.C6pM4YaU.js";var r=n();function i(){return(0,r.jsx)(e,{file:t,onDownload:e=>console.info(`download`,e?.name)})}export{i as BasicAttachment};

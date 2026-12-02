@@ -134,6 +134,7 @@ pnpm add @cloud-ru/ds-uikit-product-modal-predefined
 #### Related types
 - `Appearance` = `critical | neutral | primary`
 - `ButtonProps` (interface)
+- `ButtonTruncate` (interface)
 - `CounterProps` (interface)
 - `IconPosition` = `after | before`
 - `NoteItemProps` (interface)

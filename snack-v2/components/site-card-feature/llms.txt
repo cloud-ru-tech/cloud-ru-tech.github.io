@@ -1,0 +1,45 @@
+﻿# @cloud-ru/ds-site-card-feature
+
+> Карточка возможностей и каталога с подложкой или без неё, иконкой или числом.
+
+Docs: /snack-v2/components/site-card-feature/
+
+## Установка
+
+```sh
+pnpm add @cloud-ru/ds-site-card-feature
+```
+
+## API
+
+### CardFeature
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `appearance` | `filled \| plain` | `filled` | no | Фон карточки: filled — заливка в цветах текущей темы, plain — без фона и внутренних отступов. По умолчанию filled. |
+| `className` | `string` | — | no | CSS-класс карточки. |
+| `data-test-id` | `string` | — | no |  |
+| `description` | `string` | — | no | Описание под заголовком. |
+| `disabled` | `boolean` | — | no | Запрещает переход по ссылке и вызов onClick. |
+| `href` | `string` | — | no | Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка. |
+| `icon` | `CardFeatureIcon` | — | no | Иконка над заголовком: React-элемент, компонент иконки, адрес изображения или объект с src и alt. |
+| `leading` | `icon \| none \| number` | `icon` | no | Содержимое над заголовком: icon — иконка, number — число, none — ничего. По умолчанию icon. |
+| `number` | `number` | — | no | Число над заголовком. Обязательно при leading='number'. |
+| `onClick` | `((event: MouseEvent<HTMLDivElement \| HTMLAnchorElement, MouseEvent>) => void)` | — | no | Вызывается при клике по карточке. Переход по ссылке можно отменить через event.preventDefault(). |
+| `showIcon` | `boolean` | `true` | no | Показывает переданную иконку при leading='icon'. По умолчанию true. |
+| `tags` | `CardFeatureTag[]` | — | no | Теги карточки. Отображаются первые два элемента с непустой подписью. |
+| `target` | `string` | — | no | Где открыть ссылку. Например, _blank — в новой вкладке. |
+| `title` | `string` | — | yes | Заголовок карточки. |
+
+#### Related types
+- `Appearance` = `filled | plain`
+- `Appearance (@cloud-ru/ds-tag)` = `blue | green | neutral | orange | pink | primary | red | violet | yellow`
+- `CardFeatureIcon` (alias)
+- `CardFeatureIconImage` (interface)
+- `CardFeatureTag` (interface)
+- `TooltipProps` (interface)
+
+### FeatureTags
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `inline` | `boolean` | — | no | Размещает теги под описанием. Используется для карточки без фона. |
+| `tags` | `CardFeatureTag[]` | `[]` | no | Теги карточки. Отображаются первые два элемента с непустой подписью. |

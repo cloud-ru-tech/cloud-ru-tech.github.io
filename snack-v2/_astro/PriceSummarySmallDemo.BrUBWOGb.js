@@ -1,0 +1,1 @@
+import{t as e}from"./PriceSummarySmall.Ddx_PpAY.js";import{n as t}from"./constants.BNN5Fw-Y.js";import{t as n}from"./demoSurface.module.5EovfYUW.js";import{t as r}from"./jsx-runtime.C6pM4YaU.js";var i=r();function a(){return(0,i.jsx)(`div`,{className:n.surface,children:(0,i.jsx)(e,{...t})})}export{a as PriceSummarySmallDemo};

@@ -1,0 +1,33 @@
+﻿# @cloud-ru/ds-site-cta-accent-card
+
+> Акцентная карточка перехода с пятью размерами и состояниями взаимодействия.
+
+Docs: /snack-v2/components/site-cta-accent-card/
+
+## Установка
+
+```sh
+pnpm add @cloud-ru/ds-site-cta-accent-card
+```
+
+## API
+
+### CtaAccentCard
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `caption` | `string` | — | no | Подпись над заголовком. Показывается только в размерах l и xl. |
+| `className` | `string` | — | no | CSS-класс карточки. |
+| `compactTitle` | `string` | — | no | Короткий заголовок для размеров xs, s и m. Если не задан, используется title. |
+| `data-test-id` | `string` | — | no |  |
+| `disabled` | `boolean` | — | no | Запрещает переход по ссылке и вызов onClick. |
+| `href` | `string` | — | no | Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка. |
+| `layoutPresets` | `Partial<Record<LayoutType, Partial<CtaAccentCardLayoutDefaults>>>` | — | no | Размеры карточки для отдельных типов экрана. Пресет выбранного экрана имеет приоритет над size и стандартными настройками. |
+| `onClick` | `((event: MouseEvent<HTMLElement, MouseEvent>) => void)` | — | no | Вызывается при клике по карточке. Переход по ссылке можно отменить через event.preventDefault(). |
+| `size` | `l \| m \| s \| xl \| xs` | — | no | Базовый размер на desktop, по умолчанию xl. На остальных экранах используются layoutPresets: l для desktopSmall, m для tablet и s для mobile. |
+| `target` | `string` | — | no | Где открыть ссылку. Например, _blank — в новой вкладке. |
+| `title` | `string` | — | yes | Заголовок карточки. |
+| `value` | `ReactNode` | — | no | Крупное число или другой React-элемент вверху карточки. Показывается только в размерах l и xl. |
+
+#### Related types
+- `CtaAccentCardLayoutDefaults` (interface)
+- `LayoutPresets` (interface)

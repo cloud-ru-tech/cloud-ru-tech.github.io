@@ -74,10 +74,10 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 | `id` | `string` | — | no |  |
 | `innerRef` | `((instance: HTMLButtonElement \| null) => void) \| RefObject<HTMLButtonElement> \| ((instance: HTMLAnchorElement \| null) => void) \| RefObject<...> \| null` | — | no | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `items` | `Item[]` | — | yes | Основные элементы списка |
-| `label` | `string` | — | no | Текст кнопки |
+| `label` | `string` | — | no | Текст кнопки. |
 | `list` | `Pick<DroplistProps, "className" \| "open" \| "onOpenChange" \| "items" \| "closeDroplistOnItemClick">` | — | yes |  |
 | `loading` | `boolean` | — | no | Состояние загрузки Флаг загрузки квот |
-| `minWidth` | `boolean` | — | no | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. `false` — кнопка сжимается по контенту вместо фиксированного минимума. |
+| `minWidth` | `boolean` | — | no | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. `false` — кнопка сжимается по контенту вместо фиксированного минимума. При truncate минимальная ширина не применяется. |
 | `onIncreaseQuotaClick` | `(() => void)` | — | no | Колбек нажатия на кнопку увеличения квот |
 | `onOpenChange` | `((open: boolean) => void)` | — | no | Колбэк изменения раскрытия. |
 | `onQuotasUrlClick` | `(() => void)` | — | no | Колбек клика по ссылке на страницу квот по проекту |
@@ -94,6 +94,7 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 | `target` | `HTMLAttributeAnchorTarget` | — | no |  |
 | `tooltip` | `TooltipProps` | — | no |  |
 | `triggerClassName` | `string` | — | no | CSS-класс триггера |
+| `truncate` | `ButtonTruncate` | — | no | Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится. |
 | `variant` | `custom \| dropdown \| droplist \| filled \| function \| kebab \| outline \| quota \| simple \| tonal` | — | no |  |
 | `view` | `elevated \| filled \| function \| outline \| simple \| tonal` | — | no | Вариант кнопки (Figma: filled, outline, function, simple, elevated) |
 
@@ -107,13 +108,13 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 - `Appearance` = `critical | neutral | primary`
 - `BarHideStrategy` = `leave | move | never | scroll`
 - `ButtonProps` (interface)
+- `ButtonTruncate` (interface)
 - `CounterProps` (interface)
 - `DroplistAdaptiveProps` (interface)
 - `DroplistListProps` (alias)
 - `DroplistMobileSlots` (interface)
 - `DroplistProps` (interface)
 - `EmptyState` (interface)
-- `EmptyStateProps` (interface)
 - `IconPosition` = `after | before`
 - `PolymorphicRef` (alias)
 - `PublicListContextType` (interface)
@@ -135,13 +136,13 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 - `Appearance` = `critical | neutral | primary`
 - `BarHideStrategy` = `leave | move | never | scroll`
 - `ButtonProps` (interface)
+- `ButtonTruncate` (interface)
 - `CounterProps` (interface)
 - `DroplistAdaptiveProps` (interface)
 - `DroplistListProps` (alias)
 - `DroplistMobileSlots` (interface)
 - `DroplistProps` (interface)
 - `EmptyState` (interface)
-- `EmptyStateProps` (interface)
 - `IconPosition` = `after | before`
 - `PolymorphicRef` (alias)
 - `PublicListContextType` (interface)
@@ -174,6 +175,7 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 #### Related types
 - `Appearance` = `critical | neutral | primary`
 - `ButtonProps` (interface)
+- `ButtonTruncate` (interface)
 - `CounterProps` (interface)
 - `IconPosition` = `after | before`
 - `PolymorphicRef` (alias)

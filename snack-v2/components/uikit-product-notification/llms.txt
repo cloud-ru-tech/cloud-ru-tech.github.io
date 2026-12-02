@@ -49,6 +49,7 @@ pnpm add @cloud-ru/ds-uikit-product-notification
 #### Related types
 - `Action` (interface)
 - `Appearance` = `default | error | success | warning`
+- `ButtonTruncate` (interface)
 - `CounterProps` (interface)
 - `IconPosition` = `after | before`
 - `ItemContent` (interface)
@@ -160,6 +161,7 @@ pnpm add @cloud-ru/ds-uikit-product-notification
 - `Action` (interface)
 - `Appearance` = `critical | neutral | primary`
 - `ButtonProps` (interface)
+- `ButtonTruncate` (interface)
 - `ChildrenFunction` (alias)
 - `CounterProps` (interface)
 - `IconPosition` = `after | before`

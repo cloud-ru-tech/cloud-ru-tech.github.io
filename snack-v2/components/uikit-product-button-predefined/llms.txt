@@ -36,14 +36,15 @@ pnpm add @cloud-ru/ds-uikit-product-button-predefined
 | `fullWidth` | `boolean` | — | no | На всю ширину |
 | `innerRef` | `((instance: HTMLButtonElement \| null) => void) \| RefObject<HTMLButtonElement> \| null` | — | no | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `items` | `Item[]` | — | yes | Основные элементы списка |
-| `label` | `string` | — | no | Текст кнопки |
+| `label` | `string` | — | no | Текст кнопки. |
 | `loading` | `boolean` | — | no | Состояние загрузки |
-| `minWidth` | `boolean` | — | no | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. `false` — кнопка сжимается по контенту вместо фиксированного минимума. |
+| `minWidth` | `boolean` | — | no | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. `false` — кнопка сжимается по контенту вместо фиксированного минимума. При truncate минимальная ширина не применяется. |
 | `onOpenChange` | `((open: boolean) => void)` | — | no | Колбэк изменения раскрытия. |
 | `open` | `boolean` | — | no | Контролируемое состояние раскрытия. |
 | `placement` | `bottom \| bottom-end \| bottom-start \| left \| left-end \| left-start \| right \| right-end \| right-start \| top \| top-end \| top-start` | `top` | no | Положение поповера относительно своего триггера (children). |
 | `size` | `l \| m \| s \| xs` | `s` | no | Размер триггера; для `xs` применяется кнопка `s`. |
 | `triggerClassName` | `string` | — | no | CSS-класс триггера |
+| `truncate` | `ButtonTruncate` | — | no | Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится. |
 
 #### Related types
 - `Appearance` = `critical | neutral | primary`
@@ -51,6 +52,7 @@ pnpm add @cloud-ru/ds-uikit-product-button-predefined
 - `BarHideStrategy` = `leave | move | never | scroll`
 - `BaseItemWithoutNonGroup` (interface)
 - `ButtonDropdownSize` = `l | m | s | xs`
+- `ButtonTruncate` (interface)
 - `CommonGroupItem` (interface)
 - `CounterProps` (interface)
 - `Item` (alias)
@@ -61,6 +63,7 @@ pnpm add @cloud-ru/ds-uikit-product-button-predefined
 - `RoleAppearance` = `accent | decor`
 - `ScrollProps` (interface)
 - `Size` = `s | xs`
+- `TruncateVariant` = `end | middle`
 - `Variant` = `count | count-k | count-plus`
 
 ## Примеры
