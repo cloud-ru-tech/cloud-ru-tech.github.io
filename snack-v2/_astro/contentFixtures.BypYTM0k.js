@@ -1,0 +1,1 @@
+import{t as e}from"./mediaFixtures.COL23ar6.js";var t={type:`image`,src:e,alt:`Панель управления облачной инфраструктурой`};export{t};
