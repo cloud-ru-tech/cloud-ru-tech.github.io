@@ -116,8 +116,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `appearance` | `error \| errorCritical \| neutral \| success \| warning` | — | yes | Цветовая схема — берётся из appearance тоста. |
-| `durationMs` | `number` | — | no | Зарезервирован. Раньше задавал `animation-duration` CSS-кейфрейма; сейчас scaleX полоски считается из реального состояния авто-close таймера через `useToastProgress`, и этот параметр в рантайме не используется. Оставлен в API на случай standalone-рендера карточки вне `ToasterContainer` — там контекста менеджера нет, и полоска зафиксируется на `scaleX(1)`. |
-| `value` | `number` | — | no | Статическое значение 0..1 для визуальных матриц. Когда задано — рендер без подписки на менеджер, бар замораживается на этом scaleX. |
+| `durationMs` | `number` | — | no | Зарезервировано для совместимости. Длительность задаёт таймер тоста. |
 
 ### ToastUpload
 | Prop | Type | Default | Required | Description |
