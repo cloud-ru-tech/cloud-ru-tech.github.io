@@ -1,1 +1,0 @@
-import{t as e}from"./mediaFixtures.B3_vp_CO.js";var t={type:`image`,src:e,alt:`Панель управления облачной инфраструктурой`};export{t};
