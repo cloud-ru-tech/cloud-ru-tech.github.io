@@ -1,0 +1,125 @@
+﻿# @cloud-ru/ds-ai-feedback
+
+> Оценка плохого ответа с формой причины в поповере или нижнем листе.
+
+Docs: /snack-v2/components/ai-feedback/
+
+## Установка
+
+```sh
+pnpm add @cloud-ru/ds-ai-feedback
+```
+
+## Когда использовать
+
+- Оценка ответа в ряду действий под сообщением.
+- Отметка без формы причины (`disclosure={false}`).
+
+### Когда не нужен
+
+- Оценка по шкале:
+  - используйте `@cloud-ru/ds-rating`.
+- Произвольное меню действий:
+  - используйте `@cloud-ru/ds-dropdown`.
+
+## API
+
+### Dislike
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `checked` | `boolean` | — | no | Ответ отмечен как плохой. |
+| `comment` | `string` | — | no | Текст комментария. |
+| `data-test-id` | `string` | `ai-feedback-dislike` | no | Идентификатор для тестов. |
+| `defaultChecked` | `boolean` | `false` | no | Начальная отметка. |
+| `defaultComment` | `string` | — | no | Начальный текст комментария. |
+| `defaultOpen` | `boolean` | `false` | no | Начальное состояние формы. |
+| `defaultReason` | `string` | — | no | Начальный выбранный `id` из `reasons`. |
+| `disclosure` | `boolean` | `true` | no | Раскрывать форму по нажатию. При false нажатие меняет только отметку. |
+| `onCheckedChange` | `((checked: boolean) => void)` | — | no | Вызывается при смене отметки. |
+| `onCommentChange` | `((comment: string) => void)` | — | no | Вызывается при изменении комментария. |
+| `onOpenChange` | `((open: boolean) => void)` | — | no | Вызывается при открытии и закрытии формы. |
+| `onReasonChange` | `((reason?: string) => void)` | — | no | Вызывается при смене выбранной причины. |
+| `onSubmit` | `((value: DislikeSubmitValue) => void)` | — | no | Вызывается по нажатию «Отправить». В аргументе — комментарий и выбранный `id` из `reasons`. |
+| `onSupport` | `(() => void)` | — | no | Вызывается по нажатию «В поддержку». |
+| `open` | `boolean` | — | no | Форма открыта. |
+| `reason` | `string` | — | no | Выбранный `id` из `reasons`. |
+| `reasons` | `DislikeReason[]` | — | no | Список причин `{ id, label }`. Рисуются чипами размера s. Без пропа блок не показывается. |
+| `showComment` | `boolean` | — | no | Показать поле комментария. |
+| `showSupport` | `boolean` | — | no | Показать кнопку «В поддержку» в состоянии error. |
+| `state` | `default \| error \| loading \| ready` | — | no | Состояние формы: default, ready, loading или error. |
+| `submitted` | `boolean` | `false` | no | Отзыв уже отправлен. На десктопе наведение на отмеченную кнопку не открывает форму. |
+
+#### Related types
+- `DislikeReason` (interface)
+- `FormState` = `default | error | loading | ready`
+
+### DislikeForm
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `className` | `string` | — | no | Дополнительный класс корня формы. |
+| `comment` | `string` | — | no | Текст комментария. |
+| `data-test-id` | `string` | `ai-feedback-dislike-form` | no | Идентификатор для тестов. |
+| `defaultComment` | `string` | — | no | Начальный текст комментария. |
+| `defaultReason` | `string` | — | no | Начальный выбранный `id` из `reasons`. |
+| `onCommentChange` | `((comment: string) => void)` | — | no | Вызывается при изменении комментария. |
+| `onReasonChange` | `((reason?: string) => void)` | — | no | Вызывается при смене выбранной причины. |
+| `onSubmit` | `((value: DislikeSubmitValue) => void)` | — | no | Вызывается по нажатию «Отправить». В аргументе — комментарий и выбранный `id` из `reasons`. |
+| `onSupport` | `(() => void)` | — | no | Вызывается по нажатию «В поддержку». |
+| `reason` | `string` | — | no | Выбранный `id` из `reasons`. |
+| `reasons` | `DislikeReason[]` | — | no | Список причин `{ id, label }`. Рисуются чипами размера s. Без пропа блок не показывается. |
+| `showComment` | `boolean` | `true` | no | Показать поле комментария. |
+| `showSupport` | `boolean` | `false` | no | Показать кнопку «В поддержку» в состоянии error. |
+| `state` | `default \| error \| loading \| ready` | `default` | no | Состояние формы: default, ready, loading или error. |
+
+## Примеры
+
+### MarkOnly
+
+```tsx
+import { Dislike } from '@cloud-ru/ds-ai-feedback';
+
+export function MarkOnly() {
+  return <Dislike disclosure={false} />;
+}
+```
+
+### SendError
+
+```tsx
+import { Dislike, FORM_STATE } from '@cloud-ru/ds-ai-feedback';
+
+const REASONS = [
+  { id: 'inaccurate', label: 'Неточно' },
+  { id: 'rude', label: 'Грубо' },
+  { id: 'wrong', label: 'Не то' },
+];
+
+export function SendError() {
+  return (
+    <Dislike
+      defaultChecked
+      defaultOpen
+      defaultReason='inaccurate'
+      state={FORM_STATE.Error}
+      showSupport
+      reasons={REASONS}
+    />
+  );
+}
+```
+
+### WithReasons
+
+```tsx
+import { Dislike } from '@cloud-ru/ds-ai-feedback';
+
+const REASONS = [
+  { id: 'inaccurate', label: 'Неточно' },
+  { id: 'rude', label: 'Грубо' },
+  { id: 'wrong', label: 'Не то' },
+];
+
+export function WithReasons() {
+  return <Dislike reasons={REASONS} />;
+}
+```

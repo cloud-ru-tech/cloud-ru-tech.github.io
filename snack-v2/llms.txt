@@ -151,6 +151,7 @@
 ### Surfaces
 
 - [@cloud-ru/ds-ai-card](/snack-v2/components/ai-card/llms.txt): Selectable AI-карточка с независимым boolean toggle, single-line заголовком и опциональным контентом.
+- [@cloud-ru/ds-ai-feedback](/snack-v2/components/ai-feedback/llms.txt): Оценка плохого ответа с формой причины в поповере или нижнем листе.
 - [@cloud-ru/ds-ai-field-banner](/snack-v2/components/ai-field-banner/llms.txt): Инлайн-баннер для поля ввода с семантическим вариантом, иконкой, контентом и действием.
 - [@cloud-ru/ds-ai-field-input](/snack-v2/components/ai-field-input/llms.txt): Поле ввода сообщения для чата с агентом — текст с чипами скиллов и упоминаний, вложения и футер действий.
 - [@cloud-ru/ds-ai-field-notice](/snack-v2/components/ai-field-notice/llms.txt): Композиция AiFieldBanner и AiQueue для контекстных уведомлений над AI-полем.
