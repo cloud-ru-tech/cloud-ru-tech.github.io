@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{t}from"./react-BcdEFcws.js";import{q as n}from"./iframe-CsbAEtyb.js";var r,i;function a(){return(a=e((()=>{r=t(),i=n()?r.useLayoutEffect:r.useEffect})))()}export{i as n,a as t};
+//# sourceMappingURL=useIsomorphicLayoutEffect-d4SXNXmh.js.map

@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{i as t,r as n}from"./AvatarDetail-D40Wxbb1.js";var r;function i(){return(i=e((()=>{t(),r=n})))()}export{i as n,r as t};
-//# sourceMappingURL=testIds-CICdJ54W.js.map

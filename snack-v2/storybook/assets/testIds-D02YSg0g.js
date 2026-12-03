@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{c as t,l as n}from"./NotificationCard-BIeCg-kz.js";var r;function i(){return(i=e((()=>{n(),r={...t,drawer:{triggerOpen:`notification-panel-drawer__trigger`,triggerLoading:`notification-panel-drawer__trigger-loading`}}})))()}export{i as n,r as t};
+//# sourceMappingURL=testIds-D02YSg0g.js.map
