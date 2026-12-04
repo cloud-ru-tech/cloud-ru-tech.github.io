@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{a as t,i as n}from"./Dropdown-l9CD0YdX.js";var r;function i(){return(i=e((()=>{t(),r={root:n.root,triggerOpen:n.trigger,content:`dropdown-content`,item:`dropdown-item`}})))()}export{i as n,r as t};
-//# sourceMappingURL=testIds-BCU_MyI6.js.map
