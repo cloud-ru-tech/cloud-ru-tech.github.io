@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{O as t,k as n}from"./fixtures-DaqtXgEQ.js";var r;function i(){return(i=e((()=>{n(),r=t})))()}export{i as n,r as t};
+//# sourceMappingURL=testIds-D5limk4U.js.map

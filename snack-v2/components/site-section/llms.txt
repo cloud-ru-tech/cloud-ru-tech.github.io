@@ -33,6 +33,16 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `background` | `SectionContainerBackground` | — | yes | Фон блока. |
 
+### CardLeading
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `data-test-id` | `string` | — | no |  |
+| `description` | `string` | — | yes | Пояснение под заголовком карточки, например название исследования. |
+| `image` | `string` | — | yes | Адрес иллюстрации достижения. Изображение сохраняет пропорции и считается декоративным. |
+| `label` | `string` | — | yes | Подпись после значения, например «на рынке AI». |
+| `titleTag` | `h3 \| h4 \| h5 \| h6` | — | yes |  |
+| `value` | `string` | — | yes | Значение достижения, например «№1» или «15». Выводится перед label; пустая строка оставляет в заголовке только label. |
+
 ### CatalogAction
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -379,6 +389,31 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `moreButton` | `SectionMoreButton` | — | no | Кнопка «Показать еще». |
 | `pagination` | `PaginationProps` | — | no | Настройки пагинации. |
+
+### SectionLeading
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `backgroundColor` | `graphite-accent-default \| neutral-background \| neutral-background1-level` | `neutral-background1-level` | no | Фон секции. Нейтральные варианты следуют теме страницы, graphite-accent-default задаёт тёмную тему. По умолчанию neutral-background1-level. |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `data-test-id` | `string` | — | no |  |
+| `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
+| `footerDescription` | `string` | — | no | Сноска под карточками, например название источника исследования. |
+| `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `itemTitleTag` | `h3 \| h4 \| h5 \| h6` | `h3` | no | HTML-тег заголовков карточек. По умолчанию h3. |
+| `items` | `CardLeadingItem[]` | — | yes | Массив `CardLeadingItem[]` в порядке отображения. Секция показывает первые три карточки. При пустом массиве карточки скрыты. |
+| `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `h1 \| h2 \| h3 \| h4` | — | no | Тег заголовка. |
+
+#### Related types
+- `CardLeadingItem` (interface)
+- `SectionColor` = `graphite-accent-default | neutral-background | neutral-background1-level`
+- `SectionTitleTag` = `h1 | h2 | h3 | h4`
+
+### SectionLeadingContent
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `items` | `CardLeadingItem[]` | — | yes |  |
+| `titleTag` | `h3 \| h4 \| h5 \| h6` | — | yes |  |
 
 ### SectionMedia
 | Prop | Type | Default | Required | Description |
@@ -945,6 +980,33 @@ export function SectionCatalog() {
         { label: 'Все сервисы', href: '/products' },
         { label: 'Marketplace', href: '/marketplace' },
       ]}
+    />
+  );
+}
+```
+
+### SectionLeading
+
+```tsx
+import { SECTION_COLORS, SectionLeading } from '@cloud-ru/ds-site-section';
+
+import ai from '../assets/leading/ai.png?url';
+import iaas from '../assets/leading/iaas.png?url';
+import paas from '../assets/leading/paas.png?url';
+
+const ITEMS = [
+  { value: '№1', label: 'на рынке AI', description: 'CNews Analytics, 2023', image: ai },
+  { value: '№1', label: 'по темпам роста IaaS', description: 'iKS-Consulting, 2024', image: iaas },
+  { value: '№1', label: 'в сегменте PaaS', description: 'iKS-Consulting, 2024', image: paas },
+];
+
+export function SectionLeadingDemo() {
+  return (
+    <SectionLeading
+      title='Cloud.ru — ведущий провайдер облачных и AI-технологий'
+      backgroundColor={SECTION_COLORS.NeutralBackground}
+      items={ITEMS}
+      footerDescription='По данным исследований рынка облачных и AI-сервисов.'
     />
   );
 }
