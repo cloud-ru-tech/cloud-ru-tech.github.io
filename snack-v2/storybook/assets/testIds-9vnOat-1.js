@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{a as t,i as n}from"./Search-CRRRsC64.js";var r;function i(){return(i=e((()=>{t(),r={...n,afterContentButton:`search__after-content-button`}})))()}export{i as n,r as t};
-//# sourceMappingURL=testIds-9vnOat-1.js.map
