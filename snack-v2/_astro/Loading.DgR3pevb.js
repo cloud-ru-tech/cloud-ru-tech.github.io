@@ -1,0 +1,1 @@
+import{t as e}from"./Button.fTJO4oe-.js";import{n as t,t as n}from"./Dropdown.CKE9tPKv.js";import{t as r}from"./jsx-runtime.C6pM4YaU.js";var i=r();function a(){return(0,i.jsx)(n,{state:{type:t.Loading},content:null,children:(0,i.jsx)(e,{label:`Загрузка`})})}export{a as Loading};

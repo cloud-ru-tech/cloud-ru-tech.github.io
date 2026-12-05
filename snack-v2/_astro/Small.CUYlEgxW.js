@@ -1,0 +1,1 @@
+import{t as e}from"./SectionTitle.CWlate1C.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{type:`small`,titleTag:`h3`,title:`Тарифы`,description:`Оплата по факту потребления, без минимального платежа.`})}export{r as Small};

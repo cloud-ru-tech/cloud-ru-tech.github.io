@@ -68,7 +68,6 @@ pnpm add @cloud-ru/ds-tag
 |------|------|---------|----------|-------------|
 | `items` | `TagRowItemInner[]` | — | yes |  |
 | `onItemRemove` | `((item: string) => void)` | — | no |  |
-| `setTagRef` | `SetTagRef` | — | no |  |
 | `size` | `m \| s \| xs` | `s` | no |  |
 
 ### TagMore
@@ -97,7 +96,6 @@ pnpm add @cloud-ru/ds-tag
 | `className` | `string` | — | no |  |
 | `items` | `TagRowItemInner[]` | — | yes |  |
 | `onItemRemove` | `((item: string) => void)` | — | no |  |
-| `setTagRef` | `((item: TagRowItemInner) => Ref<HTMLDivElement>)` | — | no |  |
 | `size` | `m \| s \| xs` | — | yes |  |
 
 ### TagRowTruncated

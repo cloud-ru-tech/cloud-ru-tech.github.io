@@ -1,1 +1,0 @@
-import{t as e}from"./ButtonGroup.Dyc79qK8.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{vertical:!0,primaryAction:{label:`Сохранить`,appearance:`primary`,view:`filled`},secondaryAction:{label:`Отмена`,appearance:`neutral`,view:`outline`},tertiaryAction:{label:`Помощь`,appearance:`neutral`,view:`simple`}})}export{r as ButtonGroupVertical};

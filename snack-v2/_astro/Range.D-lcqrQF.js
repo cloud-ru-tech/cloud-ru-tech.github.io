@@ -1,1 +1,0 @@
-import{t as e}from"./Slider.CPLru3sA.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{range:!0,min:0,max:100,defaultValue:[20,70],handleTip:!0})}export{r as Range};

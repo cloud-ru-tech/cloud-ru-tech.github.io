@@ -1,1 +1,0 @@
-import{t as e}from"./Button.QTWeLhEH.js";import{n as t,t as n}from"./Dropdown.qmfJepIM.js";import{t as r}from"./jsx-runtime.C6pM4YaU.js";var i=r();function a(){return(0,i.jsx)(n,{state:{type:t.NotFound,content:`Ничего не нашли`,actionLabel:`Сбросить фильтры`,onActionClick:()=>{}},content:null,children:(0,i.jsx)(e,{label:`Поиск`})})}export{a as NotFound};

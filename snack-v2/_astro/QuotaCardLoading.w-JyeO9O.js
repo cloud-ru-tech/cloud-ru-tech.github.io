@@ -1,0 +1,1 @@
+import{t as e}from"./QuotaWidgetCard.Bcq_InE5.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{loading:!0,quota:{name:`Network`,limit:100,usage:30,remains:70,unitDisplayName:`GB`}})}export{r as QuotaCardLoading};

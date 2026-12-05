@@ -1,1 +1,0 @@
-import{t as e}from"./Card.CHiOWKMC.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{disabled:!0,children:(0,n.jsx)(`div`,{style:{padding:8},children:`Состояние disabled — без hover/focus визуала интеракции`})})}export{r as DisabledCard};

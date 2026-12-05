@@ -1,0 +1,1 @@
+import{t as e}from"./InfoBlock.Bbci3Dq_.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{align:`horizontal`,size:`m`,title:`Горизонтальный вариант`,content:`Иконка (если есть) и текст располагаются в строку.`})}export{r as Horizontal};

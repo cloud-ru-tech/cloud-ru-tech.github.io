@@ -1,0 +1,1 @@
+import{t as e}from"./Counter.BWBdr8Qx.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{value:9})}export{r as Basic};

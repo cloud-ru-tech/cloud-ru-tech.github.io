@@ -180,6 +180,7 @@ _Нет публичных пропсов._
 #### Related types
 - `CopyButtonHideStrategy` = `hover | never`
 - `CopyLineProps` (interface)
+- `Size` = `l | m | s`
 
 ### DesktopActions
 | Prop | Type | Default | Required | Description |

@@ -1,0 +1,1 @@
+import{Basic as e}from"./Basic.BKVtNW3z.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{})}export{r as AiSuggestionDemo};
