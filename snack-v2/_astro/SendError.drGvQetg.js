@@ -1,0 +1,1 @@
+import{n as e,t}from"./Dislike.Bl81e9ak.js";import{t as n}from"./jsx-runtime.C6pM4YaU.js";var r=n(),i=[{id:`inaccurate`,label:`Неточно`},{id:`rude`,label:`Грубо`},{id:`wrong`,label:`Не то`}];function a(){return(0,r.jsx)(t,{defaultChecked:!0,defaultOpen:!0,defaultReason:`inaccurate`,state:e.Error,showSupport:!0,reasons:i})}export{a as SendError};

@@ -1,1 +1,0 @@
-import{n as e,t}from"./AiFieldNotice.IY7Nhlzz.js";import{t as n}from"./jsx-runtime.C6pM4YaU.js";var r=n();function i(){return(0,r.jsx)(t,{variant:e.VmAgent,vmName:`my-lovely-vm`,vmIp:`93.7.94.11`,onActionClick:()=>void 0})}export{i as VmAgent};

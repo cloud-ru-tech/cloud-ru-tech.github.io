@@ -1,0 +1,1 @@
+import{t as e}from"./Dislike.Bl81e9ak.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t(),r=[{id:`inaccurate`,label:`Неточно`},{id:`rude`,label:`Грубо`},{id:`wrong`,label:`Не то`}];function i(){return(0,n.jsx)(e,{reasons:r})}export{i as WithReasons};

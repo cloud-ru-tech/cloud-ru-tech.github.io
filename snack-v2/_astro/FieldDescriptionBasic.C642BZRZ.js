@@ -1,0 +1,1 @@
+import{t as e}from"./FieldDescription.Cb3c5mr1.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{})}export{r as FieldDescriptionBasic};

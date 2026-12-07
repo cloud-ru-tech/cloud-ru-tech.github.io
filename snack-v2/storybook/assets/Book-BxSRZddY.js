@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";var t;function n(){return(n=e((()=>{t=`data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M11%204V9L9%208L7%209V4M16%2020H20V7.5L16%204H4V17.913C4%2019.8227%205.50725%2020%206.08696%2020H13.0435H16ZM16%204V20M6.5%2013H13.5M6.5%2016H13.5'%20stroke-width='1.5'%20stroke='black'/%3e%3c/svg%3e`})))()}n();export{t as default};
+//# sourceMappingURL=Book-BxSRZddY.js.map

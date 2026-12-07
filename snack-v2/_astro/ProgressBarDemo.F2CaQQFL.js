@@ -1,0 +1,1 @@
+import{t as e}from"./ProgressBar.DgFeOmxI.js";import{t}from"./Canvas.Du01fjdI.js";import{t as n}from"./props.SOrOs2D2.js";import{t as r}from"./jsx-runtime.C6pM4YaU.js";var i=r();function a(){return(0,i.jsx)(t,{component:e,componentDoc:n.ProgressBar,defaultProps:{},controls:{}})}export{a as ProgressBarDemo};

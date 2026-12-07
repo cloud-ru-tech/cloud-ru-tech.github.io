@@ -1,0 +1,1 @@
+import{t as e}from"./Attachment.D4tTk3eF.js";import{t}from"./sample.BEXfVzOI.js";import{t as n}from"./jsx-runtime.C6pM4YaU.js";var r=n();function i(){return(0,r.jsx)(e,{file:t,loading:!0})}export{i as AttachmentLoading};

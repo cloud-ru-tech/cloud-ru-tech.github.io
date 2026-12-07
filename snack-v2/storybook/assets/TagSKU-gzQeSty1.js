@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";var t;function n(){return(n=e((()=>{t=new URL(`TagSKU-Gbx9k8aY.svg`,import.meta.url).href})))()}n();export{t as default};
+//# sourceMappingURL=TagSKU-gzQeSty1.js.map

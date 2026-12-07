@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";var t;function n(){return(n=e((()=>{t=`data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M6%205V12M6%2012V19M6%2012H14M14%2012V5M14%2012V19M17%2012.5V14.5C17%2015.0523%2017.4477%2015.5%2018%2015.5H20M20%2015.5V12.5M20%2015.5V18'%20stroke-width='1.5'%20stroke='black'/%3e%3c/svg%3e`})))()}n();export{t as default};
+//# sourceMappingURL=Heading4-DX-sJPZg.js.map
