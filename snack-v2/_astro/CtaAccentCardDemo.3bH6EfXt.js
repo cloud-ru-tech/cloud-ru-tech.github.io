@@ -1,1 +1,0 @@
-import{t as e}from"./CtaAccentCard.g2RJ43Yr.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(`div`,{style:{width:`100%`,maxWidth:400},children:(0,n.jsx)(e,{title:`Все продукты`,compactTitle:`Все продукты`,caption:`Облачная платформа`,value:`99`,href:`/products`})})}export{r as CtaAccentCardDemo};

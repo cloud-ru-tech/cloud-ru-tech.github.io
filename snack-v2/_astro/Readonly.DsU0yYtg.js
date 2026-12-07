@@ -1,0 +1,1 @@
+import{t as e}from"./FieldText.z1QvBc7K.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Token`,readonly:!0,value:`sk-XXXXXXXXXXXXXXXXXXXXXXXX`})}export{r as Readonly};

@@ -91,6 +91,23 @@ pnpm add @cloud-ru/ds-site-section
 | `onError` | `(() => void)` | — | no | Вызывается при ошибке загрузки или воспроизведения видео. |
 | `onPlay` | `(() => void)` | — | no | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
 
+### PersonalManagerBenefit
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `content` | `string` | — | yes | Текст на карточке преимущества. |
+| `icon` | `IconSource` | — | no | Иконка преимущества размером 40 пикселей. Принимает JSX, компонент иконки, URL или объект с src и alt. |
+| `id` | `string` | — | yes | Уникальный идентификатор преимущества. |
+| `priority` | `boolean` | — | no | Показывает это преимущество перед остальными на телефоне. На других экранах сохраняется порядок из items. |
+
+### PersonalManagerCard
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `description` | `string` | — | no | Текст под заголовком карточки, например описание помощи менеджера. |
+| `image` | `Pick<SiteImageProps, "loading" \| "src" \| "onError" \| "alt">` | — | no | Изображение менеджера. Доступны поля `src`, `alt`, `loading` и `onError` из `SiteImageProps`. Передайте пустой alt, если изображение декоративное и не требует описания. |
+| `tags` | `string[]` | — | no | Темы консультации, которые показываются тегами. Если список пуст или не задан, теги не показываются. |
+| `title` | `string` | — | yes | Заголовок карточки менеджера. |
+| `titleTag` | `h1 \| h2 \| h3 \| h4 \| h5 \| h6` | — | yes | HTML-тег заголовка менеджера. При наличии заголовка секции используется следующий уровень. |
+
 ### ProductCard
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -204,6 +221,53 @@ pnpm add @cloud-ru/ds-site-section
 - `SelectionState` (interface)
 - `TabsSegmentedItem` (interface)
 - `ThemeAppearance` (interface)
+
+### SectionBenefits
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `appearance` | `filled \| plain` | `filled` | no | Оформление всех карточек. По умолчанию filled с тёмной подложкой. Карточки plain используют тему контейнера. |
+| `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `columns` | `1 \| 2 \| 3 \| 4` | — | no | Количество колонок на desktop и desktopSmall, по умолчанию 3. Допускаются значения от 1 до 4. |
+| `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — | no |  |
+| `defaultTabBarValue` | `string` | — | no | Вкладка, выбранная при первом показе без tabBarValue. По умолчанию — первая доступная вкладка. |
+| `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
+| `emptyState` | `ReactNode` | — | no | Содержимое вместо пустой сетки. По умолчанию — «Ничего не найдено» на выбранном языке. |
+| `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionBenefitsItem[]` | — | yes | Массив `SectionBenefitsItem[]` в порядке отображения. Каждый элемент содержит id и содержимое CardFeature. |
+| `layoutPresets` | `SectionBenefitsLayoutPresets` | — | no | Количество колонок для отдельных раскладок. На tablet и mobile доступны 1 и 2, по умолчанию 2 и 1 соответственно. |
+| `moreButton` | `SectionMoreButton` | — | no | Кнопка «Показать еще» в футере. |
+| `onTabBarChange` | `((value: string) => void)` | — | no | Получает value при выборе вкладки пользователем или автоматической замене недоступной вкладки. Родитель обновляет items. |
+| `tabBarItems` | `TabsSegmentedItem[]` | — | no | Вкладки над карточками. Каждая содержит label и уникальное value. Без списка вкладки не отображаются. |
+| `tabBarValue` | `string` | — | no | Выбранная вкладка. Используется вместе с onTabBarChange, если выбором управляет родительский компонент. |
+| `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `h1 \| h2 \| h3 \| h4` | — | no | Тег заголовка. |
+
+#### Related types
+- `Appearance` = `filled | plain`
+- `SectionBackground` (interface)
+- `SectionBackgroundFill` = `blueBackground | decorTransparent | greenBackground | neutralBackground | neutralBackground1Level | orangeBackground | pinkBackground | primaryBackground | redBackground | transparent | violetBackground | yellowBackground`
+- `SectionBenefitsColumns` = `1 | 2 | 3 | 4`
+- `SectionBenefitsItem` (alias)
+- `SectionBenefitsLayoutPresets` (interface)
+- `SectionContainer` = `new | old`
+- `SectionContainerBackground` (alias)
+- `SectionMoreButton` (interface)
+- `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `TabsSegmentedItem` (interface)
+- `ThemeAppearance` (interface)
+
+### SectionBenefitsContent
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `appearance` | `filled \| plain` | — | yes |  |
+| `columns` | `1 \| 2 \| 3 \| 4` | — | yes |  |
+| `emptyState` | `ReactNode` | — | yes |  |
+| `items` | `SectionBenefitsItem[]` | — | yes |  |
+| `panelId` | `string` | — | yes |  |
+| `tabLabel` | `string` | — | no |  |
 
 ### SectionCatalogBlock
 | Prop | Type | Default | Required | Description |
@@ -461,6 +525,36 @@ pnpm add @cloud-ru/ds-site-section
 - `TabsSegmentedItem` (interface)
 - `VideoPlayerProps` (interface)
 
+### SectionPersonalManager
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — | no |  |
+| `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
+| `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionPersonalManagerItem[]` | — | no | Массив `SectionPersonalManagerItem[]` в порядке отображения. Если список пуст или не задан, карточки преимуществ не показываются. |
+| `manager` | `SectionPersonalManagerInfo` | — | yes | Данные большой карточки менеджера: заголовок, описание, темы консультации и изображение. |
+| `promo` | `SectionPersonalManagerPromo` | — | no | Акцентная карточка со ссылкой или кнопкой консультации. Если не задана, не показывается. |
+| `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `h1 \| h2 \| h3 \| h4` | `h2` | no | Тег заголовка. |
+
+#### Related types
+- `IconImage` (interface)
+- `IconSource` (alias)
+- `SectionBackground` (interface)
+- `SectionBackgroundFill` = `blueBackground | decorTransparent | greenBackground | neutralBackground | neutralBackground1Level | orangeBackground | pinkBackground | primaryBackground | redBackground | transparent | violetBackground | yellowBackground`
+- `SectionContainer` = `new | old`
+- `SectionContainerBackground` (alias)
+- `SectionPersonalManagerInfo` (interface)
+- `SectionPersonalManagerItem` (interface)
+- `SectionPersonalManagerPromo` (interface)
+- `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `SiteImageProps` (interface)
+- `ThemeAppearance` (interface)
+
 ### SectionProducts
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -637,6 +731,66 @@ export function BackgroundFill() {
     >
       <p>Контент секции</p>
     </SectionBasic>
+  );
+}
+```
+
+### Benefits
+
+```tsx
+import { PresentSVG } from '@cloud-ru/ds-icons/interface/web';
+import { SectionBenefits, SectionBenefitsItem } from '@cloud-ru/ds-site-section';
+import { useState } from 'react';
+
+const TABS = [
+  { value: 'infrastructure', label: 'Инфраструктура' },
+  { value: 'support', label: 'Поддержка' },
+];
+
+const ITEMS: Record<string, SectionBenefitsItem[]> = {
+  infrastructure: [
+    {
+      id: 'trial',
+      icon: PresentSVG,
+      title: 'Попробуйте бесплатно',
+      description: 'Проверьте, как сервис подходит вашему проекту, перед подключением.',
+      tag: { label: 'Бесплатно', appearance: 'blue' },
+    },
+    {
+      id: 'regions',
+      leading: 'number',
+      number: 3,
+      title: 'Зоны доступности',
+      tag: { label: 'Инфраструктура' },
+    },
+    {
+      id: 'scale',
+      leading: 'none',
+      title: 'Рост вместе с проектом',
+      description: 'Добавляйте ресурсы по мере роста нагрузки.',
+      tags: [{ label: 'IaaS' }, { label: 'PaaS' }],
+    },
+  ],
+  support: [
+    { id: 'manager', title: 'Помощь экспертов', description: 'Специалисты помогут выбрать и настроить сервисы.' },
+  ],
+};
+
+export function Benefits() {
+  const [value, setValue] = useState(TABS[0].value);
+
+  return (
+    <SectionBenefits
+      container='new'
+      title='Преимущества'
+      description='Что вы получаете, выбирая наш продукт'
+      items={ITEMS[value]}
+      columns={3}
+      layoutPresets={{ mobile: { columns: 2 } }}
+      tabBarItems={TABS}
+      tabBarValue={value}
+      onTabBarChange={setValue}
+    />
   );
 }
 ```
@@ -863,6 +1017,58 @@ export function OldContainer() {
     <SectionBasic container='old' title='Облачные сервисы' description='Отступы и ширина страниц до редизайна.'>
       <p>Контент секции</p>
     </SectionBasic>
+  );
+}
+```
+
+### PersonalManager
+
+```tsx
+import { VniSVG } from '@cloud-ru/ds-icons/interface/product';
+import { InstanceSVG, MultiCloudSVG } from '@cloud-ru/ds-icons/interface/web';
+import { SectionPersonalManager, SectionPersonalManagerItem, SectionPersonalManagerProps } from '@cloud-ru/ds-site-section';
+
+import managerImage from '../assets/personal-manager.png?url';
+
+export const MANAGER: SectionPersonalManagerProps['manager'] = {
+  title: 'Индивидуальный подход к каждому клиенту',
+  description: 'Проведем бесплатную консультацию по вашему проекту, ответим на вопросы и подберем лучшие решения.',
+  tags: ['Настройка сервисов', 'Проблемы с доступом', 'Производительность', 'Биллинг и оплата', 'Безопасность'],
+  image: { src: managerImage, alt: '' },
+};
+
+export const ITEMS: SectionPersonalManagerItem[] = [
+  { id: 'experts', icon: VniSVG, content: '1 400+ экспертов в области IT, кибербезопасности и AI' },
+  {
+    id: 'migration',
+    icon: MultiCloudSVG,
+    content: 'Проверенные методологии и лучшие практики бесшовной миграции в облако',
+  },
+  {
+    id: 'manager',
+    icon: InstanceSVG,
+    content: 'Персональный менеджер для сопровождения ваших задач',
+    priority: true,
+  },
+];
+
+export const PROMO: SectionPersonalManagerProps['promo'] = {
+  title: 'Получить консультацию',
+  compactTitle: 'Получить консультацию',
+  caption: 'Круглосуточно',
+  value: '24/7',
+  href: '/consultation',
+};
+
+export function PersonalManager() {
+  return (
+    <SectionPersonalManager
+      container='new'
+      title='Персональный менеджер'
+      manager={MANAGER}
+      items={ITEMS}
+      promo={PROMO}
+    />
   );
 }
 ```

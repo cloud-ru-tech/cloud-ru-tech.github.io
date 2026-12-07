@@ -18,28 +18,34 @@ pnpm add @cloud-ru/ds-site-card-feature
 | `appearance` | `filled \| plain` | `filled` | no | Фон карточки: filled — заливка в цветах текущей темы, plain — без фона и внутренних отступов. По умолчанию filled. |
 | `className` | `string` | — | no | CSS-класс карточки. |
 | `data-test-id` | `string` | — | no |  |
-| `description` | `string` | — | no | Описание под заголовком. |
+| `description` | `string` | — | no | Описание под заголовком. Поддерживает обычный текст и HTML со ссылками и списками. |
 | `disabled` | `boolean` | — | no | Запрещает переход по ссылке и вызов onClick. |
 | `href` | `string` | — | no | Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка. |
-| `icon` | `CardFeatureIcon` | — | no | Иконка над заголовком: React-элемент, компонент иконки, адрес изображения или объект с src и alt. |
+| `icon` | `IconSource` | — | no | Иконка над заголовком: React-элемент, компонент иконки, адрес изображения или объект с src и alt. |
+| `inlineTags` | `boolean` | `false` | no | Размещает список tags под текстом. В карточке plain и при наличии угловой метки tag список всегда под текстом. |
 | `leading` | `icon \| none \| number` | `icon` | no | Содержимое над заголовком: icon — иконка, number — число, none — ничего. По умолчанию icon. |
 | `number` | `number` | — | no | Число над заголовком. Обязательно при leading='number'. |
 | `onClick` | `((event: MouseEvent<HTMLDivElement \| HTMLAnchorElement, MouseEvent>) => void)` | — | no | Вызывается при клике по карточке. Переход по ссылке можно отменить через event.preventDefault(). |
 | `showIcon` | `boolean` | `true` | no | Показывает переданную иконку при leading='icon'. По умолчанию true. |
-| `tags` | `CardFeatureTag[]` | — | no | Теги карточки. Отображаются первые два элемента с непустой подписью. |
+| `tag` | `CardFeaturePromoTag` | — | no | Метка в правом верхнем углу карточки: подпись и оформление PromoTag размера s. Без tag метки нет. |
+| `tags` | `CardFeatureTag[]` | — | no | Теги карточки. Отображаются первые два с непустой подписью. При наличии tag список размещается под описанием. |
 | `target` | `string` | — | no | Где открыть ссылку. Например, _blank — в новой вкладке. |
 | `title` | `string` | — | yes | Заголовок карточки. |
 
 #### Related types
 - `Appearance` = `filled | plain`
+- `Appearance (@cloud-ru/ds-promo-tag)` = `blue | green | neutral | orange | pink | primary | red | violet | yellow`
 - `Appearance (@cloud-ru/ds-tag)` = `blue | green | neutral | orange | pink | primary | red | violet | yellow`
 - `CardFeatureIcon` (alias)
-- `CardFeatureIconImage` (interface)
+- `CardFeaturePromoTag` (interface)
 - `CardFeatureTag` (interface)
+- `IconImage` (interface)
+- `RoleAppearance` = `accent | decor`
 - `TooltipProps` (interface)
 
 ### FeatureTags
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
+| `decorative` | `boolean` | — | no | Использует декоративные цвета для тегов продуктовой карточки. |
 | `inline` | `boolean` | — | no | Размещает теги под описанием. Используется для карточки без фона. |
 | `tags` | `CardFeatureTag[]` | `[]` | no | Теги карточки. Отображаются первые два элемента с непустой подписью. |

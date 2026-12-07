@@ -1,0 +1,1 @@
+import{t as e}from"./Table.CQ9hBh0j.js";import{t}from"./useSimpleTableProps.BLmTXQrL.js";import{t as n}from"./jsx-runtime.C6pM4YaU.js";var r=n();function i(n){let i=t(n);return(0,r.jsx)(e,{...i})}export{i as t};
