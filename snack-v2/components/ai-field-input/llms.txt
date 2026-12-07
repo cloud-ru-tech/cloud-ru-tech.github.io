@@ -47,33 +47,40 @@ pnpm add @cloud-ru/ds-ai-field-input
 | `data-test-id` | `string` | `ai-field-input` | no |  |
 | `defaultValue` | `AiFieldInputValue` | — | no | Начальное содержимое (uncontrolled). |
 | `disabled` | `boolean` | `false` | no | Выключенное поле: ввод недоступен, кнопки футера выключены, ряд вложений скрыт. |
-| `disclaimer` | `ReactNode` | — | no | Текст под полем. По умолчанию — дисклеймер из локали; `null` скрывает текст, отступ сохраняется. |
-| `error` | `string` | — | no | Текст ошибки. Непустой — поле в состоянии ошибки: красная заливка рамки, в фокусе красная обводка, под рамкой строка ошибки. Ввод и отправку не блокирует: доступностью отправки управляет `send`. На выключенном поле (`disabled`) ошибка не показывается. В режиме `secure` текст не должен повторять значение. |
+| `disclaimer` | `ReactNode` | — | no | Текст под полем. По умолчанию — дисклеймер из локали; `null` скрывает текст, строка сохраняет высоту. Пока показана ошибка (`error`), на месте дисклеймера стоит она. |
+| `error` | `string` | — | no | Текст ошибки. Непустой — поле в состоянии ошибки: красная заливка рамки, в фокусе красная обводка, под рамкой вместо дисклеймера строка ошибки той же высоты: поле при появлении ошибки не сдвигается. Длинный текст переносится на следующие строки, ограничить их число — `truncate.error`. Ввод и отправку не блокирует: доступностью отправки управляет `send`. На выключенном поле (`disabled`) ошибка не показывается. В режиме `secure` текст не должен повторять значение. |
+| `files` | `AiFieldInputFiles` | — | no | Приём файлов. Не задан — поле файлы не принимает и ведёт себя как раньше.  Задан — файл, перетащенный на поле, показывает зону сброса размером с рамку поля; `AiFieldInputPlusButton` без `items` открывает выбор файла; файл из буфера при вставке не попадает в текст. Перетаскивание текста и чипов внутри поля зону не показывает. На выключенном поле (`disabled`) и при открытом списке по `/` или `@` файлы не принимаются. |
 | `footerLeftActions` | `ReactNode` | — | no | Слот левых действий футера. |
 | `footerRightActions` | `ReactNode` | — | no | Слот дополнительных правых действий футера (перед кнопкой отправки). |
-| `length` | `FieldLength` | — | no | Счётчик `current/max` в строке ошибки, например `3002/3000`. Показывается только вместе с `error`, когда ошибка связана с длиной значения. |
+| `inputRef` | `Ref<HTMLElement>` | — | no | Ref на элемент, в который вводится текст: область редактора (`contenteditable`), а в режиме `secure` — `<input>` или `<textarea>`. При переключении `secure` ref переходит на новый элемент. Фокус снаружи — `inputRef.current?.focus()`: каретка возвращается туда, где была, а при первом фокусе с клавиатуры или из кода встаёт в конец текста. |
+| `length` | `FieldLength` | — | no | Счётчик `current/max` справа в строке ошибки, например `3002/3000`. Показывается только вместе с `error`, когда ошибка связана с длиной значения. |
 | `mentions` | `(AiFieldInputActionListItem \| AiFieldInputActionListGroup)[]` | — | no | Строки списка по `@`: ресурсы и сущности. Не заданы — список по `@` не открывается. |
 | `onActionSelect` | `((item: AiFieldInputActionListItem, trigger: SearchTrigger) => void)` | — | no | Выбор строки списка по `/` или `@`: строка уже стоит в поле чипом. |
 | `onChange` | `((value: AiFieldInputValue) => void)` | — | no | Изменение содержимого. |
-| `onSubmit` | `((value: AiFieldInputValue) => void)` | — | no | Отправка: Enter без Shift, когда поиск по `/` или `@` не активен, или нажатие кнопки в состоянии `active`. Пока кнопка в `loading` или `stop`, не вызывается. |
+| `onSend` | `((value: AiFieldInputValue, state: SendState) => void)` | — | no | Отправка или нажатие кнопки отправки. `state` — состояние кнопки в момент действия:  - `active` — отправка: Enter без Shift, когда поиск по `/` или `@` не активен, или нажатие кнопки.   `value` не пустое, если `send.state` не задан. При явном `send.state: 'active'` `onSend` вызывается   и с пустым значением, например для отправки одних вложений. - `stop` — нажатие кнопки «Остановить генерацию». - `loading` — нажатие кнопки во время загрузки.  В состояниях `disabled`, `loading` и `stop` Enter не вызывает `onSend`. |
 | `placeholder` | `string` | — | no | Подсказка в пустом поле. |
 | `scrollButton` | `AiFieldInputScrollButton` | — | no | Кнопка прокрутки к последнему сообщению над полем. Не задана — кнопки нет. |
 | `searchPlaceholder` | `AiFieldInputSearchPlaceholder` | — | no | Подсказки в поиске после `/` и `@`. Не заданный ключ — текст из локали («Введите название» / «Type a name»). |
-| `secure` | `boolean` | `false` | no | Ввод чувствительных данных: пароля, API-ключа, токена. Вместо редактора — однострочное поле `type="password"`: значение скрыто, не копируется и не вырезается. В футере слева — кнопка «глаз», которая показывает и снова скрывает значение; после отправки значение снова скрыто. Чипов, проверки орфографии, автозамены и списков по `/` и `@` нет: эти знаки вводятся как обычный текст. При включении `secure` из значения убираются чипы, остаётся текст. При выключении значение очищается: пока родитель не пришлёт новое значение, редактор секрет не показывает. По умолчанию `false`. |
-| `send` | `AiFieldInputSend` | — | no | Кнопка отправки: состояние и нажатие. |
+| `secure` | `multiline \| none \| singleline` | `none` | no | Ввод чувствительных данных: пароля, API-ключа, токена, SSH-ключа.  - `none` — обычный редактор. - `singleline` — однострочное поле `type="password"`: значение скрыто, не копируется и не вырезается,   переносы строк удаляются. - `multiline` — многострочное поле для SSH- и PEM-ключей: переносы сохраняются, Shift+Enter переносит   строку, поле растёт как редактор. Пока значение скрыто, оно заменено точками, не копируется,   не вырезается и не перетаскивается. Скринридер, в отличие от `singleline`, может зачитать значение.  В режимах `singleline` и `multiline` в футере слева — кнопка «глаз», которая показывает и снова скрывает значение; после отправки значение снова скрыто. Чипов, проверки орфографии, автозамены и списков по `/` и `@` нет: эти знаки вводятся как обычный текст. При включении режима из значения убираются чипы, остаётся текст; при переходе на `singleline` убираются и переносы строк. При возврате к `none` значение очищается: пока родитель не пришлёт новое значение, редактор секрет не показывает. |
+| `send` | `AiFieldInputSend` | — | no | Кнопка отправки: состояние. Нажатие и отправка — `onSend`. |
 | `skills` | `(AiFieldInputActionListItem \| AiFieldInputActionListGroup)[]` | — | no | Строки списка по `/`: команды и скиллы. Не заданы — список по `/` не открывается. |
+| `truncate` | `{ error?: number; }` | — | no | Ограничение числа строк текста под полем. |
 | `value` | `AiFieldInputValue` | — | no | Содержимое поля (controlled). |
 
 #### Related types
+- `AcceptInput` (alias)
 - `ActionListItemType` = `back | default | drillDown`
 - `AiFieldInputActionListGroup` (interface)
 - `AiFieldInputActionListItem` (interface)
+- `AiFieldInputFiles` (interface)
 - `AiFieldInputScrollButton` (interface)
 - `AiFieldInputSearchPlaceholder` (interface)
 - `AiFieldInputSend` (interface)
 - `AiFieldInputValue` (alias)
 - `FieldLength` (interface)
+- `SecureMode` = `multiline | none | singleline`
 - `SendState` = `active | disabled | loading | stop`
+- `UploadMode` = `multiple | single`
 
 ### AiFieldInputActionList
 | Prop | Type | Default | Required | Description |
@@ -210,13 +217,23 @@ _Нет публичных пропсов._
 | `describedBy` | `string` | — | no | `id` строки ошибки для `aria-describedby`. |
 | `disabled` | `boolean` | — | yes |  |
 | `handleRef` | `MutableRefObject<EditorHandle \| null>` | — | yes |  |
+| `inputRef` | `Ref<HTMLElement>` | — | no | Внешний ref на область редактора — `inputRef` из пропсов `AiFieldInput`. |
 | `invalid` | `boolean` | — | yes | Поле в состоянии ошибки: `aria-invalid`. |
 | `onChange` | `(value: AiFieldInputValue) => void` | — | yes |  |
+| `onPasteFiles` | `((files: File[]) => void)` | — | no | Файлы из буфера при вставке. Задан — файл не вставляется в текст, а уходит сюда. |
 | `onSubmit` | `(value: AiFieldInputValue) => void` | — | yes |  |
 | `placeholder` | `string` | — | no |  |
 | `searchPlaceholder` | `AiFieldInputSearchPlaceholder` | — | no |  |
 | `searchTriggers` | `SearchTrigger[]` | — | yes |  |
 | `value` | `AiFieldInputValue` | — | yes |  |
+
+### FileDropZone
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `description` | `ReactNode` | — | no | Описание под заголовком. |
+| `multiple` | `boolean` | — | yes | Поле принимает несколько файлов: заголовок по умолчанию во множественном числе. |
+| `onFilesUpload` | `(files: File[]) => void` | — | yes |  |
+| `title` | `string` | — | no | Заголовок. Не задан — текст из локали. |
 
 ### FooterIconButton
 | Prop | Type | Default | Required | Description |
@@ -292,9 +309,13 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `describedBy` | `string` | — | no | `id` строки ошибки для `aria-describedby`. |
 | `disabled` | `boolean` | — | yes |  |
+| `fieldRef` | `Ref<SecureFieldElement>` | — | no | Внутренний ref `AiFieldInput` на поле: через него ставится фокус по клику в рамку. |
+| `inputRef` | `Ref<HTMLElement>` | — | no | Внешний ref на поле — `inputRef` из пропсов `AiFieldInput`. |
 | `invalid` | `boolean` | — | yes | Поле в состоянии ошибки: `aria-invalid`. |
-| `masked` | `boolean` | — | yes | Значение скрыто: `type="password"`. |
+| `masked` | `boolean` | — | yes | Значение скрыто. |
+| `multiline` | `boolean` | — | yes | Многострочное поле `<textarea>` вместо однострочного `<input>`. |
 | `onChange` | `(value: AiFieldInputValue) => void` | — | yes |  |
+| `onPasteFiles` | `((files: File[]) => void)` | — | no | Файлы из буфера при вставке. Задан — файл не вставляется текстом, а уходит сюда. |
 | `onSubmit` | `(value: AiFieldInputValue) => void` | — | yes |  |
 | `placeholder` | `string` | — | no |  |
 | `value` | `AiFieldInputValue` | — | yes |  |
@@ -357,12 +378,66 @@ export function Basic() {
     <AiFieldInput
       value={value}
       onChange={setValue}
-      onSubmit={current => {
+      onSend={current => {
         setLastSent(current.map(segment => (segment.type === 'text' ? segment.text : '')).join(''));
         setValue([]);
       }}
       placeholder='Спросите что-нибудь'
       disclaimer={lastSent ? `Отправлено: ${lastSent}` : undefined}
+    />
+  );
+}
+```
+
+### ChatFiles
+
+```tsx
+import { AiAttachment, ATTACHMENT_TYPE } from '@cloud-ru/ds-ai-attachment';
+import { AiFieldBanner, VARIANT } from '@cloud-ru/ds-ai-field-banner';
+import { AiFieldInput, AiFieldInputPlusButton } from '@cloud-ru/ds-ai-field-input';
+import { FileRejection } from '@cloud-ru/ds-dropzone';
+import { useState } from 'react';
+
+type Attachment = { id: string; file: File };
+
+export function ChatFiles() {
+  const [attachments, setAttachments] = useState<Attachment[]>([]);
+  const [rejected, setRejected] = useState<string[]>([]);
+
+  const handleFilesUpload = (files: File[]) =>
+    setAttachments(prev => [...prev, ...files.map(file => ({ id: crypto.randomUUID(), file }))]);
+  const handleFilesReject = (rejections: FileRejection[]) => setRejected(rejections.map(({ file }) => file.name));
+
+  return (
+    <AiFieldInput
+      placeholder='Опишите проблему и приложите файлы'
+      banner={
+        rejected.length > 0 ? (
+          <AiFieldBanner
+            variant={VARIANT.Warning}
+            content={`Не прикреплены: ${rejected.join(', ')}`}
+            onClose={() => setRejected([])}
+          />
+        ) : undefined
+      }
+      attachments={attachments.map(({ id, file }) => (
+        <AiAttachment
+          key={id}
+          type={ATTACHMENT_TYPE.File}
+          fileName={file.name}
+          tooltip={file.name}
+          onRemove={() => setAttachments(prev => prev.filter(item => item.id !== id))}
+        />
+      ))}
+      files={{
+        accept: ['application/pdf', 'text/plain', 'image/*'],
+        maxSize: 5 * 1024 * 1024,
+        description: 'PDF, TXT и изображения до 5 МБ',
+        onFilesUpload: handleFilesUpload,
+        onFilesReject: handleFilesReject,
+      }}
+      footerLeftActions={<AiFieldInputPlusButton />}
+      onSend={() => setAttachments([])}
     />
   );
 }
@@ -401,11 +476,37 @@ export function ErrorState() {
     <AiFieldInput
       value={value}
       onChange={setValue}
-      onSubmit={() => setValue([])}
+      onSend={() => setValue([])}
       error={tooLong ? 'Сообщение слишком длинное' : undefined}
       length={{ current: length, max: MAX_LENGTH }}
       send={tooLong ? { state: 'disabled' } : undefined}
     />
+  );
+}
+```
+
+### ExternalFocus
+
+```tsx
+import { AiFieldInput } from '@cloud-ru/ds-ai-field-input';
+import { APPEARANCE, Button, VIEW } from '@cloud-ru/ds-button';
+import { useRef } from 'react';
+
+export function ExternalFocus() {
+  const fieldRef = useRef<HTMLElement>(null);
+
+  return (
+    <div style={{ display: 'grid', gap: 12 }}>
+      <div>
+        <Button
+          label='Ответить'
+          view={VIEW.Outline}
+          appearance={APPEARANCE.Neutral}
+          onClick={() => fieldRef.current?.focus()}
+        />
+      </div>
+      <AiFieldInput inputRef={fieldRef} placeholder='Спросите что-нибудь' />
+    </div>
   );
 }
 ```
@@ -487,10 +588,8 @@ export function FooterActions() {
           <AiFieldInputVoiceButton tooltip={{ content: 'Голосовой ввод' }} />
         </>
       }
-      send={{
-        state,
-        onClick: current => setState(current === SEND_STATE.Stop ? undefined : SEND_STATE.Stop),
-      }}
+      send={{ state }}
+      onSend={(_, current) => setState(current === SEND_STATE.Stop ? undefined : SEND_STATE.Stop)}
     />
   );
 }
@@ -499,7 +598,7 @@ export function FooterActions() {
 ### Secure
 
 ```tsx
-import { AiFieldInput, AiFieldInputValue } from '@cloud-ru/ds-ai-field-input';
+import { AiFieldInput, AiFieldInputValue, SECURE_MODE } from '@cloud-ru/ds-ai-field-input';
 import { useState } from 'react';
 
 export function Secure() {
@@ -508,14 +607,40 @@ export function Secure() {
 
   return (
     <AiFieldInput
-      secure
+      secure={SECURE_MODE.Singleline}
       value={value}
       onChange={setValue}
-      onSubmit={() => {
+      onSend={() => {
         setSaved(true);
         setValue([]);
       }}
       placeholder='Вставьте API-ключ'
+      disclaimer={saved ? 'Ключ отправлен' : undefined}
+    />
+  );
+}
+```
+
+### SecureMultiline
+
+```tsx
+import { AiFieldInput, AiFieldInputValue, SECURE_MODE } from '@cloud-ru/ds-ai-field-input';
+import { useState } from 'react';
+
+export function SecureMultiline() {
+  const [value, setValue] = useState<AiFieldInputValue>([]);
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <AiFieldInput
+      secure={SECURE_MODE.Multiline}
+      value={value}
+      onChange={setValue}
+      onSend={() => {
+        setSaved(true);
+        setValue([]);
+      }}
+      placeholder='Вставьте приватный SSH-ключ'
       disclaimer={saved ? 'Ключ отправлен' : undefined}
     />
   );
@@ -558,7 +683,7 @@ export function SlashCommands() {
     <AiFieldInput
       value={value}
       onChange={setValue}
-      onSubmit={() => setValue([])}
+      onSend={() => setValue([])}
       placeholder='Введите / для скиллов или @ для упоминаний'
       skills={SKILLS}
       mentions={MENTIONS}
@@ -567,6 +692,46 @@ export function SlashCommands() {
           <AiFieldBanner content='Агент работает в режиме чтения' onClose={() => setBannerVisible(false)} />
         ) : undefined
       }
+    />
+  );
+}
+```
+
+### SshKeyFile
+
+```tsx
+import { AiFieldInput, AiFieldInputPlusButton, AiFieldInputValue, SECURE_MODE } from '@cloud-ru/ds-ai-field-input';
+import { UPLOAD_MODE } from '@cloud-ru/ds-dropzone';
+import { useState } from 'react';
+
+export function SshKeyFile() {
+  const [value, setValue] = useState<AiFieldInputValue>([]);
+  const [reading, setReading] = useState(false);
+
+  const handleFilesUpload = ([file]: File[]) => {
+    setReading(true);
+    file
+      .text()
+      .then(text => setValue([{ type: 'text', text: text.trim() }]))
+      .finally(() => setReading(false));
+  };
+
+  return (
+    <AiFieldInput
+      secure={SECURE_MODE.Multiline}
+      value={value}
+      onChange={setValue}
+      onSend={() => setValue([])}
+      placeholder='Вставьте приватный SSH-ключ или перетащите файл ключа'
+      files={{
+        mode: UPLOAD_MODE.Single,
+        maxSize: 16 * 1024,
+        disabled: reading,
+        title: 'Отпустите, чтобы загрузить ключ',
+        description: 'Приватная часть SSH-ключа (без .pub)',
+        onFilesUpload: handleFilesUpload,
+      }}
+      footerLeftActions={<AiFieldInputPlusButton tooltip={{ content: 'Прикрепить файл' }} />}
     />
   );
 }
