@@ -28,6 +28,20 @@ pnpm add @cloud-ru/ds-site-section
 | `data-test-id` | `string` | — | no |  |
 | `fill` | `blueBackground \| decorTransparent \| greenBackground \| neutralBackground \| neutralBackground1Level \| orangeBackground \| pinkBackground \| primaryBackground \| redBackground \| transparent \| violetBackground \| yellowBackground` | — | yes | Подложка. |
 
+### BenefitsCardPromoDecor
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `background` | `string` | — | no | Адрес фонового изображения, которое появляется при наведении или фокусе. Если не задан, используется стандартный узор. |
+| `className` | `string` | — | no | CSS-класс карточки. |
+| `data-test-id` | `string` | — | no |  |
+| `description` | `string` | — | yes | Текст под заголовком с поддержкой HTML и ссылок. У статичных карточек виден сразу. У карточек с действием на компьютере раскрывается при наведении или фокусе, на планшете и телефоне виден сразу. |
+| `disabled` | `boolean` | — | no | Запрещает переход по ссылкам и вызов onClick. |
+| `icon` | `IconSource` | — | yes | Иконка карточки. Принимает JSX, компонент иконки, URL или объект изображения с полями src и alt. |
+| `link` | `string` | — | no | Адрес страницы, на которую ведёт карточка. Ссылки внутри description работают отдельно. |
+| `onClick` | `((event: MouseEvent<HTMLDivElement \| HTMLAnchorElement, MouseEvent>) => void)` | — | no | Вызывается при клике по карточке или её основной ссылке. Ссылки внутри description его не вызывают. Переход можно отменить через event.preventDefault(). |
+| `title` | `string` | — | yes | Заголовок карточки. |
+| `titleTag` | `h3 \| h4 \| h5 \| h6` | — | yes | HTML-тег заголовка карточки. |
+
 ### BgLocal
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -268,6 +282,51 @@ pnpm add @cloud-ru/ds-site-section
 | `items` | `SectionBenefitsItem[]` | — | yes |  |
 | `panelId` | `string` | — | yes |  |
 | `tabLabel` | `string` | — | no |  |
+
+### SectionCardsBenefitsPromo
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `container` | `new \| old` | — | no | Ширина и отступы секции. По умолчанию new. |
+| `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — | no |  |
+| `defaultTabBarValue` | `string` | — | no | Изначально выбранная вкладка (uncontrolled). |
+| `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
+| `filterItems` | `FieldSelectProps[]` | — | no | Поля-фильтры под вкладками. Рендерятся как `FieldSelect` размера `l`. |
+| `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `itemTitleTag` | `h3 \| h4 \| h5 \| h6` | `h3` | no | HTML-тег заголовков карточек. По умолчанию h3. |
+| `items` | `SectionCardsBenefitsPromoItem[]` | — | yes | Карточки в порядке отображения. При пустом списке сетка скрыта. |
+| `moreButton` | `SectionMoreButton` | — | no | Кнопка «Показать еще» в футере. |
+| `onTabBarChange` | `((value: string) => void)` | — | no | Колбэк выбора вкладки: значение `value` выбранного элемента `tabBarItems`. |
+| `pagination` | `PaginationProps` | — | no | Пагинация в футере. |
+| `tabBarItems` | `TabsSegmentedItem[]` | — | no | Вкладки под заголовком. Без `tabBarValue` / `defaultTabBarValue` изначально выбрана первая доступная. |
+| `tabBarValue` | `string` | — | no | Выбранная вкладка (controlled), например из параметра URL `?tab=ai`. |
+| `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `h1 \| h2 \| h3 \| h4` | — | no | Тег заголовка. |
+| `titleType` | `centered \| descriptionRight \| descriptionUnderTitle \| small` | — | no | Раскладка заголовка. |
+
+#### Related types
+- `CustomOptionProps` (interface)
+- `DroplistAdaptiveProps` (interface)
+- `DroplistListProps` (alias)
+- `DroplistMobileSlots` (interface)
+- `EmptyState` (interface)
+- `FieldSelectDecoratorProps` (interface)
+- `FieldSelectProps` (alias)
+- `PaginationProps` (interface)
+- `PublicListContextType` (interface)
+- `ScrollProps` (interface)
+- `SectionBackground` (interface)
+- `SectionCardsBenefitsPromoItem` (interface)
+- `SectionContainer` = `new | old`
+- `SectionContainerBackground` (alias)
+- `SectionMoreButton` (interface)
+- `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `SectionTitleType` = `centered | descriptionRight | descriptionUnderTitle | small`
+- `SelectionState` (interface)
+- `TabsSegmentedItem` (interface)
+- `ThemeAppearance` (interface)
 
 ### SectionCatalogBlock
 | Prop | Type | Default | Required | Description |
@@ -1123,6 +1182,38 @@ export function Products() {
       promo={{ title: 'Все продукты', compactTitle: 'Все продукты', href: '/products' }}
     />
   );
+}
+```
+
+### SectionCardsBenefitsPromo
+
+```tsx
+import { AiAssistantSVG, CloudChartSVG, ShieldDatacenterSVG } from '@cloud-ru/ds-icons/interface/web';
+import { SectionCardsBenefitsPromo } from '@cloud-ru/ds-site-section';
+
+const ITEMS = [
+  {
+    icon: AiAssistantSVG,
+    title: 'Персональный ИИ-помощник',
+    description: 'Поможет с повседневными задачами в облаке',
+    link: '#assistant',
+  },
+  {
+    icon: CloudChartSVG,
+    title: '130+ сервисов',
+    description: 'От размещения сайта до запуска ML-моделей',
+    link: '#services',
+  },
+  {
+    icon: ShieldDatacenterSVG,
+    title: 'Защищенные ЦОД',
+    description: 'Надёжная инфраструктура для ваших данных',
+    link: '#security',
+  },
+];
+
+export function SectionCardsBenefitsPromoDemo() {
+  return <SectionCardsBenefitsPromo title='Почему нас выбирают' items={ITEMS} />;
 }
 ```
 
