@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";var t,n,r,i,a,o,s;function c(){return(c=e((()=>{t=`_fullscreen_1mk98_4`,n=`_matrix_1mk98_9`,r=`_desktop_1mk98_13`,i=`_desktopSmall_1mk98_17`,a=`_tablet_1mk98_21`,o=`_mobile_1mk98_25`,s={fullscreen:t,matrix:n,desktop:r,desktopSmall:i,tablet:a,mobile:o}})))()}export{s as n,c as t};
+//# sourceMappingURL=styles.module-qTGikJ3G.js.map

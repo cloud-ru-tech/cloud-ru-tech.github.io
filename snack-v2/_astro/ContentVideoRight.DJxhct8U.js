@@ -1,1 +1,0 @@
-import{t as e}from"./SectionContent.ZGJ2Rzuy.js";import{r as t}from"./mediaFixtures.BdjhFgjz.js";import{t as n}from"./jsx-runtime.C6pM4YaU.js";var r=n();function i(){return(0,r.jsx)(e,{container:`new`,title:`Как устроено облако`,description:`Двухминутный обзор сервисов платформы.`,media:{type:`video`,...t},mediaPosition:`right`})}export{i as ContentVideoRight};

@@ -1,0 +1,33 @@
+﻿# @cloud-ru/ds-site-button
+
+> Кнопка перехода к ИИ-помощнику.
+
+Docs: /snack-v2/components/site-button/
+
+## Установка
+
+```sh
+pnpm add @cloud-ru/ds-site-button
+```
+
+## Когда использовать
+
+Два оформления по макету: `gradient` с надписью «Рассчитать в консоли» и `neutral` с градиентным глифом и надписью «Рассчитать с Гига». Поддерживаются размеры s, m и l.
+
+Без href рендерится нативный button, с href — ссылка. Адрес, обработчик нажатия и аналитика задаются снаружи. Disabled запрещает переход и вызов обработчика.
+
+## API
+
+### ButtonFilledAi
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `appearance` | `gradient \| neutral` | `gradient` | no | Градиентная заливка или нейтральная с градиентной иконкой. По умолчанию gradient. |
+| `className` | `string` | — | no | CSS-класс корневого элемента. |
+| `data-test-id` | `string` | — | no |  |
+| `disabled` | `boolean` | `false` | no | Запрещает взаимодействие с кнопкой или ссылкой. |
+| `fullWidth` | `boolean` | `false` | no | Растягивает кнопку на ширину родителя. |
+| `href` | `string` | — | no | Ссылка на помощника. Без ссылки используется button. |
+| `label` | `string` | — | no | Текст кнопки. По умолчанию «Рассчитать в консоли», для neutral — «Гига». |
+| `onClick` | `((event: MouseEvent<HTMLElement, MouseEvent>) => void)` | — | no | Вызывается при нажатии. Аналитика и переходы задаются потребителем. |
+| `size` | `l \| m \| s` | `m` | no | Размер кнопки. По умолчанию m. |
+| `target` | `string` | — | no | Где открыть ссылку. Например, _blank — в новой вкладке. |

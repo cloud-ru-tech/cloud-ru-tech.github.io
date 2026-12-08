@@ -180,6 +180,7 @@
 
 ## Site
 
+- [@cloud-ru/ds-site-button](/snack-v2/components/site-button/llms.txt): Кнопка перехода к ИИ-помощнику.
 - [@cloud-ru/ds-site-card-feature](/snack-v2/components/site-card-feature/llms.txt): Карточка возможностей и каталога с подложкой или без неё, иконкой или числом.
 - [@cloud-ru/ds-site-card-vacancy](/snack-v2/components/site-card-vacancy/llms.txt): Карточка-ссылка вакансии с заголовком и описанием, нейтральным или акцентным фоном, hover/pressed-состояниями и фокусом.
 - [@cloud-ru/ds-site-cta-accent-card](/snack-v2/components/site-cta-accent-card/llms.txt): Акцентная карточка перехода с пятью размерами и состояниями взаимодействия.

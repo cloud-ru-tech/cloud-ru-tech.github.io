@@ -33,6 +33,7 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 | `className` | `string` | — | no | CSS-класс вкладки. |
 | `data-test-id` | `string` | — | no |  |
 | `disabled` | `boolean` | — | no | Вкладка недоступна для выбора. |
+| `icon` | `IconSource` | — | no | Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt. |
 | `label` | `string` | — | yes | Текст вкладки. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Колбэк клика по вкладке. |
 | `onFocusSegment` | `(value: string) => void` | — | yes | Вызывается при получении фокуса и передаёт value вкладки. |
@@ -58,6 +59,8 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 
 #### Related types
 - `Appearance` = `default | onAccent`
+- `IconImage` (interface)
+- `IconSource` (alias)
 - `Size` = `l | m | s`
 - `TabsSegmentedItem` (interface)
 
@@ -69,7 +72,7 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 | `data-test-id` | `string` | — | no |  |
 | `description` | `string` | — | no | Описание под подписью, видно у выбранной вкладки. |
 | `disabled` | `boolean` | — | no | Вкладка недоступна для выбора. |
-| `icon` | `ReactNode` | — | no | Иконка перед подписью. |
+| `icon` | `IconSource` | — | no | Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt. |
 | `label` | `string` | — | yes | Текст вкладки. |
 | `link` | `TabsSegmentedItemLink` | — | no | Ссылка «Подробнее» под описанием, видна у выбранной вкладки. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Колбэк клика по вкладке. |

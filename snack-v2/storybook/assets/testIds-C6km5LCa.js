@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{a as t,o as n}from"./AiSuggestionSimple-0MjFTrB6.js";function r(e,n){return`${t.root}-${e}-${n}`}function i(){return(i=e((()=>{n()})))()}export{r as n,i as t};
+//# sourceMappingURL=testIds-C6km5LCa.js.map
