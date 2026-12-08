@@ -26,7 +26,7 @@ pnpm add @cloud-ru/ds-ai-shimmer
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Дополнительный класс корневого контейнера. |
-| `data-test-id` | `string` | `ai-shimmer` | no |  |
+| `data-test-id` | `string` | `ai-shimmer` | yes | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `ReactNode` | — | no | Ведущая иконка узлом — любой компонент, рендерящий `<svg>`: иконка из `@cloud-ru/ds-icons`, `AiIconGiga`, `Sun` из `@cloud-ru/ds-loader`. Узел становится маской и заливается той же волной, что текст; его собственные цвета не важны, анимация внутри иконки сохраняется. Размер узла должен совпадать с `iconSize`. Имеет приоритет над `iconMask`. |
 | `iconMask` | `string` | — | no | Силуэт ведущей иконки как CSS `mask-image` (обычно `url("data:image/svg+xml,…")`). Заливается той же волной, что текст. Используется, когда `icon` не передан. |
 | `iconSize` | `number` | `16` | no | Размер ведущей иконки в px (квадрат). Действует с `icon` или `iconMask`. По умолчанию `16`. |

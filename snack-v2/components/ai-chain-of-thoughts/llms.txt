@@ -31,7 +31,7 @@ pnpm add @cloud-ru/ds-ai-chain-of-thoughts
 | `brokenMessage` | `ReactNode` | — | no | Текст сообщения о прерванном потоке (показывается при `broken`). |
 | `children` | `ReactNode` | — | no | Контент-цепочка рассуждения — строки `AiTool` / `AiToolSimple`. Рендерится под заголовком в раскрытом состоянии. |
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-chain-of-thoughts` | no |  |
+| `data-test-id` | `string` | `ai-chain-of-thoughts` | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | `false` | no | Начальное раскрытое состояние (uncontrolled). По умолчанию `false`. |
 | `duration` | `number` | — | no | Длительность рассуждения в секундах. Форматируется в д/ч/м/с. |
 | `icon` | `ReactNode` | — | no | Иконка слева от подписи в активном состоянии. По умолчанию — GigaChat, `null` скрывает. Ожидается SVG-иконка: из `@cloud-ru/ds-icons`, `AiIconGiga` или `Sun`; при включённом `shimmer` она заливается волной вместе с подписью. |
@@ -48,7 +48,7 @@ pnpm add @cloud-ru/ds-ai-chain-of-thoughts
 | `brokenMessage` | `ReactNode` | — | no | Текст сообщения о прерванном потоке (показывается при `broken`). |
 | `className` | `string` | — | no | Доп. класс корня. |
 | `collapsible` | `boolean` | `false` | no | Рендерить ли chevron-кнопку раскрытия. Управляется родителем (`AiChainOfThoughts` ставит `true`, когда есть раскрываемый контент). В состоянии `broken` chevron не рендерится. По умолчанию `false`. |
-| `data-test-id` | `string` | `ai-chain-of-thoughts-headline` | no |  |
+| `data-test-id` | `string` | `ai-chain-of-thoughts-headline` | yes | Идентификатор для поиска элемента в автотестах. |
 | `duration` | `number` | — | no | Длительность рассуждения в секундах. Форматируется в д/ч/м/с (ведущие нулевые единицы опускаются, секунды показываются всегда). |
 | `icon` | `ReactNode` | — | no | Иконка слева от подписи в активном состоянии. По умолчанию — GigaChat, `null` скрывает. Ожидается SVG-иконка: из `@cloud-ru/ds-icons`, `AiIconGiga` или `Sun`; при включённом `shimmer` она заливается волной вместе с подписью. |
 | `inProgress` | `boolean` | `true` | no | Идёт ли рассуждение прямо сейчас. `true` — слева иконка GigaChat и подпись «Размышляю» (настоящее время); `false` — без иконки и «Размышлял» (прошедшее время). По умолчанию `true`. |

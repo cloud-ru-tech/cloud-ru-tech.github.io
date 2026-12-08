@@ -24,7 +24,7 @@ pnpm add @cloud-ru/ds-breadcrumbs
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `firstItemIconOnly` | `boolean` | `false` | no | Использовать иконку без лейбла в первом айтеме |
 | `inactiveLastItem` | `boolean` | `false` | no | Делает некликабельным последний элемент, даже если для него переданы `href` или `onClick` |
 | `items` | `Item[]` | — | yes | Массив айтемов |
@@ -46,7 +46,7 @@ pnpm add @cloud-ru/ds-breadcrumbs
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
 | `current` | `boolean` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `item` | `Item` | — | yes |  |
 | `minWidth` | `number` | — | no |  |
 | `renderMode` | `collapsed \| ellipsis \| full \| shortLabel` | — | yes |  |
@@ -71,7 +71,7 @@ pnpm add @cloud-ru/ds-breadcrumbs
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hidden` | `boolean` | — | yes |  |
 | `separator` | `string` | — | yes |  |
 | `size` | `s \| xs` | — | yes |  |

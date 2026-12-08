@@ -1,0 +1,1 @@
+import{t as e}from"./Checkbox.xB2y0LM1.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{defaultChecked:!0})}export{r as CheckboxBasic};

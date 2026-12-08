@@ -18,7 +18,7 @@ pnpm add @cloud-ru/ds-tag
 | `appearance` | `blue \| green \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | — | no |  |
 | `as` | `a` | — | no | Элемент или компонент для рендера: 'a' \| ComponentType (например Link из react-router-dom) |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `((instance: HTMLAnchorElement \| null) => void) \| RefObject<HTMLAnchorElement> \| Ref<HTMLSpanElement>` | — | no | Ref на корневой DOM-элемент. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `label` | `string` | — | yes |  |
 | `onDelete` | `MouseEventHandler<HTMLButtonElement>` | — | no | Обработчик удаления тега. Если задан — отображается крестик-remove |
@@ -41,7 +41,7 @@ pnpm add @cloud-ru/ds-tag
 | `appearance` | `blue \| green \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | `neutral` | no |  |
 | `changeRestrictTooltipState` | `((state: boolean) => void)` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hideTruncateTooltip` | `boolean` | — | yes |  |
 | `innerRef` | `Ref<HTMLSpanElement>` | — | no | Ref на корневой DOM-элемент. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `label` | `string` | — | yes |  |
@@ -56,7 +56,7 @@ pnpm add @cloud-ru/ds-tag
 | `appearance` | `blue \| green \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | `neutral` | no |  |
 | `as` | `ElementType` | — | no | Элемент или компонент для рендера: 'a' \| ComponentType (например Link из react-router-dom) |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `any` | — | no | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `label` | `string` | — | yes |  |
 | `size` | `m \| s \| xs` | `s` | no |  |
@@ -76,14 +76,14 @@ pnpm add @cloud-ru/ds-tag
 | `buttonRef` | `Ref<HTMLButtonElement>` | — | no |  |
 | `items` | `TagRowItemInner[]` | — | yes |  |
 | `onItemRemove` | `((item: string) => void)` | — | no |  |
-| `size` | `m \| s \| xs` | `s` | no |  |
+| `size` | `m \| s \| xs` | `s` | yes |  |
 | `text` | `string` | — | no |  |
 
 ### TagRow
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `items` | `TagRowItem[]` | — | yes |  |
 | `moreButtonLabel` | `string` | — | no |  |
 | `onItemRemove` | `((item: string) => void)` | — | no |  |

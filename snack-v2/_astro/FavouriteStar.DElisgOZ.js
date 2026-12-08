@@ -1,0 +1,1 @@
+import{t as e}from"./Favourite.BRz1OgM-.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{icon:`star`,defaultChecked:!0})}export{r as FavouriteStar};

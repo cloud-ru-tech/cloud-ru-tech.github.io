@@ -25,7 +25,7 @@ pnpm add @cloud-ru/ds-uikit-product-promo-tag-predefined
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `context` | `functional \| service` | — | no | Контекст тега с вариантом "preview" |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `tooltip` | `TooltipSettings \| (TooltipSettings & { onSupportClick(e: MouseEvent<Element, MouseEvent>): void; }) \| (TooltipSettings & { ...; })` | — | no | Настройки тултипа Настройки тултипа; если передан — `tip` обязателен. Без `tooltip` тултип не рендерится |
 | `variant` | `connecting \| default \| freeTier \| latest \| partner \| preview \| private \| public \| soon` | — | yes | Вариант промо-тега |
 

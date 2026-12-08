@@ -44,7 +44,7 @@ pnpm add @cloud-ru/ds-toaster
 | `className` | `string` | — | no | Доп. класс на корень. |
 | `composition` | `iconOnly \| labelOnly` | — | yes | `labelOnly` — текстовая кнопка с padding; `iconOnly` — квадратная под SVG-иконку. |
 | `critical` | `boolean` | — | no | Критический вариант (красная палитра, для errorCritical / Cancel-сценариев). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `any` | — | no | Ref на DOM/instance, рендерящийся через `as`. |
 | `label` | `string` | — | no | Текст для `composition='labelOnly'`. |
 
@@ -53,7 +53,7 @@ pnpm add @cloud-ru/ds-toaster
 |------|------|---------|----------|-------------|
 | `as` | `ElementType` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | `toast-system-event__button-action` | no |  |
+| `data-test-id` | `string` | `toast-system-event__button-action` | yes | Идентификатор для поиска элемента в автотестах. |
 | `label` | `string` | — | yes |  |
 | `onClick` | `((e: MouseEvent<HTMLElement, MouseEvent>) => void)` | — | no |  |
 
@@ -62,7 +62,7 @@ pnpm add @cloud-ru/ds-toaster
 |------|------|---------|----------|-------------|
 | `autoClose` | `number \| false` | — | no | Дефолтное время автозакрытия (мс) для всех тостов этого контейнера. Используется, если в `toastOptions.autoClose` явно не передано значение. Передать `false` — автозакрытие отключено по умолчанию. Если проп не задан — берётся `AUTO_CLOSE_TIME[type]`. |
 | `containerId` | `string` | — | no | Идентификатор контейнера — ключ маршрутизации тостов. Вызов `toaster.<type>.open({ containerId })` находит контейнер по этому id и рендерит тост в нём. Если не задан — используется дефолт `toaster-container__<type>` (см. `TOASTER_CONTAINER_PREFIX`), общий для всех контейнеров одного `type`. Задавай явный id, когда на странице несколько контейнеров одного типа и нужно адресовать конкретный. |
-| `data-test-id` | `string` | — | no | Override `data-test-id` корня контейнера. Если не задан — используется `TEST_IDS.toasterContainer`. Имеет смысл, если на странице несколько контейнеров одного типа и e2e-тестам нужно адресовать конкретный. |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `displayCloseAllButton` | `boolean` | — | no |  |
 | `draggable` | `boolean` | — | no |  |
 | `draggableDirection` | `x \| y` | — | no |  |
@@ -96,7 +96,7 @@ pnpm add @cloud-ru/ds-toaster
 | `className` | `string` | — | no | Доп. класс корневого элемента |
 | `closable` | `boolean` | `true` | no | Возможность закрыть тост |
 | `closeToast` | `(() => void)` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание под заголовком |
 | `link` | `ToastSystemEventLink` | — | no | Slot для ссылки |
 | `onCloseClick` | `((e: MouseEvent<HTMLButtonElement, MouseEvent>, close?: (() => void)) => void)` | — | no | Кастомный обработчик клика по кнопке закрытия |
@@ -125,7 +125,7 @@ _Нет публичных пропсов._
 | `closable` | `boolean` | `true` | no | Показывать кнопку закрытия тостера. По умолчанию `true`. |
 | `closeToast` | `(() => void)` | — | no |  |
 | `collapsed` | `boolean` | — | no | Тостер свернут/развернут |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | yes | Описание статуса загрузки |
 | `files` | `UploadItem[]` | — | yes | Загружаемые элементы |
 | `generalActions` | `Omit<UploadActions, "onCancel">` | — | no | Экшены для управления общей загрузкой |
@@ -187,7 +187,7 @@ _Нет публичных пропсов._
 | `appearance` | `error \| neutral \| success \| warning` | `neutral` | no | Цветовая схема (status в Figma) |
 | `className` | `string` | — | no | Доп. класс корневого элемента |
 | `closeToast` | `(() => void)` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `label` | `string` | — | yes | Текст-уведомление |
 | `loading` | `boolean` | `false` | no | Loading-состояние с заменой иконки на Sun-спиннер |
 | `timer` | `boolean` | `false` | no | Показывать ли таймер обратного отсчёта (24×24 SVG-кольцо). Анимация = `AUTO_CLOSE_TIME[UserAction]`. Пауза при hover. Figma axis: `timer=true\|false`. |

@@ -19,7 +19,7 @@ pnpm add @cloud-ru/ds-uikit-product-modal-predefined
 | `confirmText` | `string` | — | no | Текст, который нужно ввести для подтверждения. Если передан — модалка показывает поле подтверждения |
 | `confirmTextVariant` | `name \| text` | `name` | no | Тип текста подтверждения |
 | `content` | `ReactNode` | — | no | Основной текст модалки |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `deleting` | `boolean` | — | no | Состояние загрузки кнопки удаления |
 | `hideConfirmCopyButton` | `boolean` | — | no | Скрыть кнопку копирования текста подтверждения |
 | `mode` | `aggressive \| forced \| regular` | `MODE.Regular` | no | Режим закрытия: Regular — overlay/Esc/кнопка; Aggressive — только кнопка; Forced — без кнопки и overlay/Esc. Aggressive и Forced размывают фон под подложкой. На mobile Aggressive запрещает закрытие кликом по подложке, Forced также отключает свайп. |
@@ -39,7 +39,7 @@ pnpm add @cloud-ru/ds-uikit-product-modal-predefined
 |------|------|---------|----------|-------------|
 | `closeOnPopstate` | `boolean` | — | no | Закрытие при навигации по истории |
 | `contentState` | `data \| error \| noData` | `data` | no | Визуальное состояние контента по Figma |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `items` | `NoteItemProps[]` | — | yes | Массив новостей |
 | `loading` | `boolean` | — | no | Состояние загрузки контента |
 | `onClose` | `() => void` | — | yes | Колбэк закрытия |
@@ -56,7 +56,7 @@ pnpm add @cloud-ru/ds-uikit-product-modal-predefined
 | `confirmLabel` | `string` | — | no | Инструкция над текстом подтверждения |
 | `confirmText` | `string` | — | yes | Текст, который нужно ввести для подтверждения |
 | `copyLineAlign` | `space-between \| start` | `space-between` | no | Выравнивание copy-line |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `error` | `string` | — | no | Текст ошибки |
 | `hideConfirmCopyButton` | `boolean` | — | no | Скрыть кнопку копирования |
 | `label` | `string` | — | no | Label поля |
@@ -70,7 +70,7 @@ pnpm add @cloud-ru/ds-uikit-product-modal-predefined
 |------|------|---------|----------|-------------|
 | `closeOnPopstate` | `boolean` | — | no | Закрытие при навигации по истории |
 | `contentState` | `data \| error \| noData` | `data` | no | Визуальное состояние контента по Figma |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `items` | `NoteItemProps[]` | — | yes | Массив новостей |
 | `loading` | `boolean` | — | no | Состояние загрузки контента |
 | `onClose` | `() => void` | — | yes | Колбэк закрытия |
@@ -102,7 +102,7 @@ pnpm add @cloud-ru/ds-uikit-product-modal-predefined
 | `closeOnPopstate` | `boolean` | — | no | Закрытие при навигации по истории |
 | `confirmText` | `string` | — | no | Текст, который нужно ввести для подтверждения. Если передан — модалка показывает поле подтверждения |
 | `content` | `ReactNode` | — | no | Основной текст модалки |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hideConfirmCopyButton` | `boolean` | — | no | Скрыть кнопку копирования текста подтверждения |
 | `loading` | `boolean` | — | no | Состояние загрузки кнопки отзыва |
 | `mode` | `aggressive \| forced \| regular` | `MODE.Regular` | no | Режим закрытия: Regular — overlay/Esc/кнопка; Aggressive — только кнопка; Forced — без кнопки и overlay/Esc. Aggressive и Forced размывают фон под подложкой. На mobile Aggressive запрещает закрытие кликом по подложке, Forced также отключает свайп. |
@@ -120,7 +120,7 @@ pnpm add @cloud-ru/ds-uikit-product-modal-predefined
 |------|------|---------|----------|-------------|
 | `closeOnPopstate` | `boolean` | — | no | Закрытие при навигации по истории |
 | `contentState` | `data \| error \| noData` | — | no | Визуальное состояние контента по Figma |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `items` | `NoteItemProps[]` | — | yes | Массив новостей |
 | `loading` | `boolean` | — | no | Состояние загрузки контента |
 | `onClose` | `() => void` | — | yes | Колбэк закрытия |

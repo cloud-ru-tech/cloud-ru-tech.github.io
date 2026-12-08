@@ -1,0 +1,1 @@
+import{t as e}from"./SwitchRow.CJYy4juX.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{title:`Включить уведомления`,description:`Раз в сутки будет приходить дайджест событий`,defaultChecked:!0})}export{r as Basic};

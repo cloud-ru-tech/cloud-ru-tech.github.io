@@ -1,0 +1,1 @@
+import{t as e}from"./Tag.B2Xk0R0a.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Документация`,href:`https://example.com`,target:`_blank`})}export{r as AsLink};

@@ -54,14 +54,14 @@ pnpm add @cloud-ru/ds-site-media
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `alt` | `string` | — | yes | Альтернативный текст; пустая строка — для декоративного изображения. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `src` | `string` | — | yes | URL изображения. |
 
 ### SiteVideo
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс обёртки плеера. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `onError` | `(() => void)` | — | no | Вызывается при ошибке загрузки или воспроизведения видео. |
 | `onPlay` | `(() => void)` | — | no | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
 | `video` | `ReactNode \| VideoPlayerProps` | — | yes | Параметры видео (src, обложка, управление) или React-элемент собственного плеера. |

@@ -23,7 +23,7 @@ pnpm add @cloud-ru/ds-uikit-product-avatar-detail
 | `avatar` | `Omit<AvatarProps, "data-test-id" \| "name">` | — | no | Аватар пропсы |
 | `className` | `string` | — | no | CSS-класс |
 | `contactData` | `string` | — | no | Контактные данные для отображения и копирования |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Дополнительное описание под основной строкой |
 | `name` | `string` | — | yes | Имя пользователя |
 

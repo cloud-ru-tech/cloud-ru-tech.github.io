@@ -49,7 +49,7 @@ pnpm add @cloud-ru/ds-segment-control
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс контейнера. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `IdType` | — | no | ID выбранного по умолчанию сегмента (uncontrolled). |
 | `items` | `Segment<Value>[]` | — | yes | Набор сегментов. |
 | `name` | `string` | — | no | Имя поля (hidden input для формы). |

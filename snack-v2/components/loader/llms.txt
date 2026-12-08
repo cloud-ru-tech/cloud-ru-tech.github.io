@@ -23,7 +23,7 @@ pnpm add @cloud-ru/ds-loader
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `size` | `2xs \| l \| m \| s \| xs` | `s` | no | Размер |
 
 #### Related types
@@ -33,7 +33,7 @@ pnpm add @cloud-ru/ds-loader
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `size` | `l \| m \| s \| xs` | `s` | no | Размер |
 
 #### Related types

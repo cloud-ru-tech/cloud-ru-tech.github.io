@@ -41,7 +41,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 | `background` | `boolean` | `true` | no | Фон поля (acrylic) |
 | `caption` | `string` | — | no | Вторичная подпись справа |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | — | no | Поле выключено |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -88,7 +88,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 | `cellClassName` | `string` | — | no | CSS-класс ячейки кода |
 | `className` | `string` | — | no | CSS-класс компонента |
 | `codeLength` | `number` | — | yes | Количество цифр в коде (целое ≥ 1) |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Поле выключено |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
 | `invalidCode` | `string` | — | no | Сообщение при неверном коде, если не передан свой `error` |
@@ -116,7 +116,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 | `background` | `boolean` | `true` | no | Фон поля (acrylic) |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
 | `customSchema` | `StringSchema<string, AnyObject, undefined, "">` | — | no | Дополнительная yup-схема, которая конкатенируется к встроенной |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | — | no | Поле выключено |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -170,7 +170,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
 | `controllerProps` | `Omit<ControllerProps<FieldValues>, "disabled" \| "rules" \| "render">` | — | yes | Режим контроллера с использованием react-hook-form |
 | `customSchema` | `StringSchema<string, AnyObject, undefined, "">` | — | no | Дополнительная yup-схема, которая конкатенируется к встроенной |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | — | no | Поле выключено |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -222,7 +222,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 | `background` | `boolean` | `true` | no | Фон поля (acrylic) |
 | `caption` | `string` | — | no | Вторичная подпись справа |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | no | Поле выключено Является ли поле деактивированным |
 | `elementAfter` | `FieldElementSlot` | — | no | Слот справа (кнопка / селект с опциональным выпадающим списком) |
@@ -276,9 +276,10 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 #### Related types
 - `ButtonSize` = `l | m | s`
 - `ChildrenFunction` (alias)
+- `DroplistAdaptiveProps` (interface)
 - `DroplistListProps` (alias)
+- `DroplistMobileSlots` (interface)
 - `EmptyState` (interface)
-- `FieldElementButtonProps` (interface)
 - `FieldElementSlot` (interface)
 - `FieldLayoutPresets` (interface)
 - `FieldLength` (interface)
@@ -293,7 +294,6 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 - `Trigger` = `click | clickAndFocusVisible | focus | focusVisible | hover | hoverAndFocus | hoverAndFocusVisible`
 - `Type` = `email | number | password | tel | text | url`
 - `ValidationState` = `default | error | success | warning`
-- `Variant` = `after | before`
 
 ### FieldName
 | Prop | Type | Default | Required | Description |
@@ -304,7 +304,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 | `background` | `boolean` | `true` | no | Фон поля (acrylic) |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
 | `customSchema` | `StringSchema<string, AnyObject, undefined, "">` | — | no | Дополнительная yup-схема, конкатенируется к встроенной (обязательность, длина, допустимые символы). Через неё подключают data-зависимые проверки, которые компонент не может выполнить сам — например, проверку уникальности имени по данным потребителя. Текст ошибки можно взять из локали пакета: `fieldsPredefinedLocale.useTranslations().t('FieldName.errorDuplicate')`. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | no | Поле выключено Является ли поле деактивированным |
 | `elementAfter` | `FieldElementSlot` | — | no | Слот справа (кнопка / селект с опциональным выпадающим списком) |
@@ -359,7 +359,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 - `DroplistListProps` (alias)
 - `DroplistMobileSlots` (interface)
 - `EmptyState` (interface)
-- `FieldElementButtonProps` (interface)
+- `FieldElementDroplistProps` (interface)
 - `FieldElementSlot` (interface)
 - `FieldLayoutPresets` (interface)
 - `FieldLength` (interface)
@@ -372,7 +372,6 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 - `Size (@cloud-ru/ds-tooltip)` = `s | xs`
 - `Trigger` = `click | clickAndFocusVisible | focus | focusVisible | hover | hoverAndFocus | hoverAndFocusVisible`
 - `ValidationState` = `default | error | success | warning`
-- `Variant` = `after | before`
 
 ### FieldNameRHF
 | Prop | Type | Default | Required | Description |
@@ -384,7 +383,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
 | `controllerProps` | `Omit<ControllerProps<FieldValues>, "disabled" \| "rules" \| "render">` | — | yes | Режим контроллера с использованием react-hook-form |
 | `customSchema` | `StringSchema<string, AnyObject, undefined, "">` | — | no | Дополнительная yup-схема, конкатенируется к встроенной (обязательность, длина, допустимые символы). Через неё подключают data-зависимые проверки, которые компонент не может выполнить сам — например, проверку уникальности имени по данным потребителя. Текст ошибки можно взять из локали пакета: `fieldsPredefinedLocale.useTranslations().t('FieldName.errorDuplicate')`. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | no | Поле выключено Является ли поле деактивированным |
 | `elementAfter` | `FieldElementSlot` | — | no | Слот справа (кнопка / селект с опциональным выпадающим списком) |
@@ -438,7 +437,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 - `DroplistListProps` (alias)
 - `DroplistMobileSlots` (interface)
 - `EmptyState` (interface)
-- `FieldElementButtonProps` (interface)
+- `FieldElementDroplistProps` (interface)
 - `FieldElementSlot` (interface)
 - `FieldLayoutPresets` (interface)
 - `FieldLength` (interface)
@@ -451,7 +450,6 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 - `Size (@cloud-ru/ds-tooltip)` = `s | xs`
 - `Trigger` = `click | clickAndFocusVisible | focus | focusVisible | hover | hoverAndFocus | hoverAndFocusVisible`
 - `ValidationState` = `default | error | success | warning`
-- `Variant` = `after | before`
 
 ### FieldPhone
 | Prop | Type | Default | Required | Description |
@@ -461,7 +459,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 | `background` | `boolean` | `true` | no | Фон поля (acrylic) |
 | `caption` | `string` | — | no | Вторичная подпись справа |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | no | Поле выключено Является ли поле деактивированным |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -529,7 +527,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 | `className` | `string` | — | no | CSS-класс корневой обёртки. |
 | `createLayoutProps` | `Omit<ModalProps, ManagedLayoutKeys> \| (Omit<DrawerProps, "position" \| ManagedLayoutKeys> & { ...; })` | — | yes | Пропсы модалки создания (`content` — форма создания опции). Пропсы дровера создания (`content` — форма создания опции); `position` по умолчанию `right`. |
 | `createLayoutType` | `drawer \| modal` | `drawer` | no | По клику на «Создать» открывается модальное окно. По клику на «Создать» открывается дровер (по умолчанию). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `entityIcon` | `JSXElementConstructor<{ size?: number; className?: string; }> \| undefined` | — | no | Иконка пустого состояния `noData` (по умолчанию — иконка поиска). |
 | `entityName` | `EntityName` | — | yes | Название сущности в единственном и множественном числе — для кнопок и пустых состояний. |
 | `onRefetch` | `(() => void)` | — | no | Повтор загрузки в состоянии ошибки (кнопка «Обновить» в футере `errorDataState`). |
@@ -564,7 +562,7 @@ pnpm add @cloud-ru/ds-uikit-product-fields-predefined
 |------|------|---------|----------|-------------|
 | `active` | `boolean` | — | yes | Активна ли отправка (есть валидное значение или прикреплённые файлы) |
 | `className` | `string` | — | no | Дополнительный класс |
-| `data-test-id` | `string` | — | no | Идентификатор для тестов |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `fullWidth` | `boolean` | — | no | Растянуть на всю ширину |
 | `handleClick` | `() => void` | — | yes | Колбек клика по кнопке отправки |
 | `showTooltip` | `boolean` | `true` | no | Показывать тултип над активной кнопкой |

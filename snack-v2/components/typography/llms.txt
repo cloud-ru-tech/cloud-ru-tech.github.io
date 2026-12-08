@@ -25,7 +25,7 @@ pnpm add @cloud-ru/ds-typography
 | `as` | `ElementType` | — | no | HTML тег для рендеринга |
 | `children` | `ReactNode` | — | no | Дочерние элементы |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no | Стабильный идентификатор для e2e/tests |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `size` | `l \| m \| s` | `SIZE.m` | no | Размер типографики |
 | `variant` | `body \| display \| headline \| label \| title` | `VARIANT.body` | no | Вариант типографики |
 | `weight` | `mono \| regular \| thin` | `WEIGHT.regular` | no | Начертание шрифта |

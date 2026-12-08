@@ -22,15 +22,15 @@ pnpm add @cloud-ru/ds-rating
 ### Rating
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `allowClear` | `boolean` | `false` | no | Разрещает сброс рейтинга при повторном нажатии на звезду |
-| `allowHalf` | `boolean` | `false` | no | Показывать или нет рейтинг в виде половины звезды |
+| `allowClear` | `boolean` | `false` | yes | Разрещает сброс рейтинга при повторном нажатии на звезду |
+| `allowHalf` | `boolean` | `false` | yes | Показывать или нет рейтинг в виде половины звезды |
 | `appearance` | `blue \| green \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | `yellow` | no | Внешний вид (цветовая схема) |
 | `className` | `string` | — | no | CSS-класс |
-| `count` | `number` | `5` | no | Общее количество звезд |
-| `data-test-id` | `string` | — | no |  |
+| `count` | `number` | `5` | yes | Общее количество звезд |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `number` | `0` | no | Количество звезд, заполненных по умолчанию |
 | `onChange` | `((value: number) => void)` | — | no | Колбек, вызываемый на смену состояния |
-| `readonly` | `boolean` | `false` | no | Является ли поле доступным на изменение |
+| `readonly` | `boolean` | `false` | yes | Является ли поле доступным на изменение |
 | `size` | `s \| xs` | `s` | no | Размер |
 | `value` | `number` | — | no | Значение количества звезд в случае необходимости управления |
 
@@ -43,7 +43,7 @@ pnpm add @cloud-ru/ds-rating
 |------|------|---------|----------|-------------|
 | `appearance` | `blue \| green \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | `yellow` | no | Внешний вид (цветовая схема) |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no | Стабильный идентификатор для e2e |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `handleClick` | `((value: Value) => void)` | — | no | Действие при клике части звезды мышью |
 | `handleKeyDown` | `KeyboardEventHandler<HTMLDivElement>` | — | no | Действие при нажатии на клавишу клавиатуры |
 | `handleMouseEnter` | `((value: Value) => void)` | — | no | Действие при наведении мыши |

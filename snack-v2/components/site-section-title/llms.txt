@@ -26,7 +26,7 @@ pnpm add @cloud-ru/ds-site-section-title
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс корня. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
 | `titleTag` | `h1 \| h2 \| h3 \| h4` | `h2` | no | Тег заголовка. |

@@ -31,7 +31,7 @@ pnpm add @cloud-ru/ds-uikit-product-config-selector
 | `availableTip` | `ReactNode` | — | no | Тултип для доступной опции |
 | `checked` | `boolean` | — | yes | Отмечен ли компонент |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Деактивирован ли компонент |
 | `disabledTip` | `ReactNode` | — | no | Тултип для деактивированного компонента |
 | `label` | `string` | — | yes | Лейбл |

@@ -28,7 +28,7 @@ pnpm add @cloud-ru/ds-promo-tag
 | `as` | `ElementType` | — | no | Элемент или компонент для рендера: 'button' \| 'a' \| Link из react-router-dom и т.п. |
 | `beforeContent` | `ReactNode` | `null` | no | Контент перед текстом |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `any` | — | no | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. Явный проп вместо forwardRef — как в Button и AiToolBadge. |
 | `label` | `string` | — | no | Текст компонента |
 | `onClick` | `MouseEventHandler<HTMLElement>` | — | no | Колбэк для обработки клика на тег |

@@ -30,7 +30,7 @@ _Нет публичных пропсов._
 | `align` | `horizontal \| vertical` | — | no | Выравнивание иконки и текста |
 | `className` | `string` | — | no | Дополнительный класс |
 | `content` | `ReactNode` | — | no | Описание под заголовком |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `ReactNode` | — | no | Слот действий под текстом (например, `ButtonGroup`) |
 | `icon` | `IconPredefinedProps` | — | no | Иконка |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<EmptyBlockLayoutDefaults>>>` | — | no | Override mobile-дефолтов адаптива для этого инстанса (deep-merge поверх `EMPTY_BLOCK_LAYOUT_PRESETS`). Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
@@ -48,7 +48,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Дополнительный класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `serviceName` | `string` | — | no | Заголовок над блоком (например, название сервиса) |
 
 ## Примеры

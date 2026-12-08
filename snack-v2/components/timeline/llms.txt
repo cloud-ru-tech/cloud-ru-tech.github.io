@@ -18,7 +18,7 @@ pnpm add @cloud-ru/ds-timeline
 | `alternate` | `boolean` | — | no | Перемешать положение контента |
 | `className` | `string` | — | no | CSS-класс для элемента с контентом |
 | `contentPosition` | `left \| right` | `right` | no | Положение контента |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `fullWidth` | `boolean` | — | no | Сделать таймлайн во всю ширину |
 | `items` | `TimelineItem[]` | — | yes | Пункты таймлайна |
 
@@ -56,7 +56,7 @@ pnpm add @cloud-ru/ds-timeline
 | `alternateMode` | `boolean` | — | no | Перемешать положение контента |
 | `content` | `ReactNode` | — | yes | Контент |
 | `contentPosition` | `left \| right` | `right` | no | Положение контента |
-| `data-test-id` | `string` | — | no | Стабильный идентификатор для e2e/tests |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dotAppearance` | `blue \| green \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | — | no | Семантический цвет маркера |
 | `dotVariant` | `default \| subEvent` | — | no | Вид маркера |
 | `key` | `string` | — | no | Уникальный ключ |

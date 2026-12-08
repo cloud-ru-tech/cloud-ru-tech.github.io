@@ -26,7 +26,7 @@ pnpm add @cloud-ru/ds-calendar
 | `bottomSlot` | `ReactNode` | — | no | Рендерится после основной разметки календаря, внутри `CalendarContext` (например футер с Apply в дропдауне). |
 | `buildCellProps` | `(date: Date, viewMode: ViewMode) => { isDisabled?: boolean; isHoliday?: boolean } ;` | — | no | Колбек установки свойств ячеек календаря. Вызывается на построение каждой ячейки. Принимает два параметра: <br> `Date` - дата ячейки <br> `ViewMode`: <br>  - `month` отображение месяца, каждая ячейка - 1 день <br>  - `year` отображение года, каждая ячейка - 1 месяц <br>  - `decade` отображение декады, каждая ячейка - 1 год <br><br> Колбек должен возвращать объект с полями, отвечающими за отключение и подкраску ячейки. |
 | `className` | `string` | — | no | CSS-класс контейнера |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Date \| Range` | — | no | Значение по-умолчанию для uncontrolled.<br> - в режиме date тип `Date` <br> - в режиме date-range тип `Range` (`[Date, Date]`) <br> - в режиме month-range тип `Range` (`[Date, Date]`) <br> - в режиме year-range тип `Range` (`[Date, Date]`) <br> - в режиме month тип `Date` <br> - в режиме date-time тип `Date` <br> - в режиме year тип `Date` |
 | `fitToContainer` | `boolean` | `true` | no | Отключает предустановленный размер, заставляя компонент подстраиваться к размеру контейнра: (width: 100%, height: 100%). |
 | `locale` | `Intl.Locale` | `Проставляется в соответствие с языком в настройках браузера` | no | Локаль, в соответствие с которой выставляется язык названий и первый день недели |
@@ -56,7 +56,7 @@ pnpm add @cloud-ru/ds-calendar
 | `bottomSlot` | `ReactNode` | — | no | Рендерится после основной разметки календаря, внутри `CalendarContext` (например футер с Apply в дропдауне). |
 | `buildCellProps` | `BuildCellPropsFunction` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Range` | — | no |  |
 | `fitToContainer` | `boolean` | `true` | no |  |
 | `locale` | `Locale` | — | no |  |
@@ -83,7 +83,7 @@ pnpm add @cloud-ru/ds-calendar
 | `closeOnApply` | `boolean` | — | no | Закрыть dropdown после нажатия Apply. |
 | `closeOnEscapeKey` | `boolean` | `true` | no | Закрывать ли по нажатию на кнопку `Esc` |
 | `closeOnPopstate` | `boolean` | — | no | Закрывать ли поповер при переходе по истории браузера |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Date \| Range` | — | no | Значение по-умолчанию для uncontrolled.<br> - в режиме date тип `Date` <br> - в режиме date-range тип `Range` (`[Date, Date]`) <br> - в режиме month-range тип `Range` (`[Date, Date]`) <br> - в режиме year-range тип `Range` (`[Date, Date]`) <br> - в режиме month тип `Date` <br> - в режиме date-time тип `Date` <br> - в режиме year тип `Date` |
 | `disableSpanWrapper` | `boolean` | — | no | Отключает для `isValidElement` внешнюю обертку триггера <br/> Пригодится для элементов с `position: absolute` <br/> Работает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты и компоненты, помеченные `withInnerRefSupport` из `@cloud-ru/ds-utils`. Остальные всё равно получают `<span>` — без ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение. |
 | `fallbackPlacements` | `Placement[]` | — | no | Цепочка расположений которая будет применяться к поповеру от первого к последнему если при текущем он не влезает. |
@@ -134,7 +134,7 @@ pnpm add @cloud-ru/ds-calendar
 | `closeOnApply` | `boolean` | `false` | no | Закрыть dropdown после нажатия Apply. |
 | `closeOnEscapeKey` | `boolean` | `true` | no | Закрывать ли по нажатию на кнопку `Esc` |
 | `closeOnPopstate` | `boolean` | — | no | Закрывать ли поповер при переходе по истории браузера |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Date \| Range` | — | no | Значение по-умолчанию для uncontrolled.<br> - в режиме date тип `Date` <br> - в режиме date-range тип `Range` (`[Date, Date]`) <br> - в режиме month-range тип `Range` (`[Date, Date]`) <br> - в режиме year-range тип `Range` (`[Date, Date]`) <br> - в режиме month тип `Date` <br> - в режиме date-time тип `Date` <br> - в режиме year тип `Date` |
 | `disableSpanWrapper` | `boolean` | — | no | Отключает для `isValidElement` внешнюю обертку триггера <br/> Пригодится для элементов с `position: absolute` <br/> Работает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты и компоненты, помеченные `withInnerRefSupport` из `@cloud-ru/ds-utils`. Остальные всё равно получают `<span>` — без ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение. |
 | `fallbackPlacements` | `Placement[]` | — | no | Цепочка расположений которая будет применяться к поповеру от первого к последнему если при текущем он не влезает. |
@@ -172,7 +172,7 @@ pnpm add @cloud-ru/ds-calendar
 | `closeOnApply` | `boolean` | `false` | no | Закрыть dropdown после нажатия кнопки Apply |
 | `closeOnEscapeKey` | `boolean` | `true` | no | Закрывать ли по нажатию на кнопку `Esc` |
 | `closeOnPopstate` | `boolean` | — | no | Закрывать ли поповер при переходе по истории браузера |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `TimeValue` | — | no | Значение по-умолчанию для uncontrolled. |
 | `disableSpanWrapper` | `boolean` | — | no | Отключает для `isValidElement` внешнюю обертку триггера <br/> Пригодится для элементов с `position: absolute` <br/> Работает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты и компоненты, помеченные `withInnerRefSupport` из `@cloud-ru/ds-utils`. Остальные всё равно получают `<span>` — без ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение. |
 | `fallbackPlacements` | `Placement[]` | — | no | Цепочка расположений которая будет применяться к поповеру от первого к последнему если при текущем он не влезает. |
@@ -239,7 +239,7 @@ pnpm add @cloud-ru/ds-calendar
 | `buildCellProps` | `BuildCellPropsFunction` | — | no |  |
 | `closeOnApply` | `boolean` | `false` | no |  |
 | `closeOnPopstate` | `boolean` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Range` | — | no |  |
 | `locale` | `Locale` | — | no |  |
 | `mode` | `date \| date-range \| date-time \| month \| month-range \| year \| year-range` | — | yes |  |
@@ -266,7 +266,7 @@ pnpm add @cloud-ru/ds-calendar
 | `closeOnApply` | `boolean` | — | no | Закрыть dropdown после нажатия Apply. |
 | `closeOnEscapeKey` | `boolean` | `true` | no | Закрывать ли по нажатию на кнопку `Esc` |
 | `closeOnPopstate` | `boolean` | — | no | Закрывать ли поповер при переходе по истории браузера |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Date \| Range` | — | no | Значение по-умолчанию для uncontrolled.<br> - в режиме date тип `Date` <br> - в режиме date-range тип `Range` (`[Date, Date]`) <br> - в режиме month-range тип `Range` (`[Date, Date]`) <br> - в режиме year-range тип `Range` (`[Date, Date]`) <br> - в режиме month тип `Date` <br> - в режиме date-time тип `Date` <br> - в режиме year тип `Date` |
 | `disableSpanWrapper` | `boolean` | — | no | Отключает для `isValidElement` внешнюю обертку триггера <br/> Пригодится для элементов с `position: absolute` <br/> Работает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты и компоненты, помеченные `withInnerRefSupport` из `@cloud-ru/ds-utils`. Остальные всё равно получают `<span>` — без ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение. |
 | `fallbackPlacements` | `Placement[]` | — | no | Цепочка расположений которая будет применяться к поповеру от первого к последнему если при текущем он не влезает. |
@@ -335,7 +335,7 @@ pnpm add @cloud-ru/ds-calendar
 | `closeOnApply` | `boolean` | `false` | no | Закрыть dropdown после нажатия кнопки Apply |
 | `closeOnEscapeKey` | `boolean` | `true` | no | Закрывать ли по нажатию на кнопку `Esc` |
 | `closeOnPopstate` | `boolean` | — | no | Закрывать ли поповер при переходе по истории браузера |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `TimeValue` | — | no | Значение по-умолчанию для uncontrolled. |
 | `disableSpanWrapper` | `boolean` | — | no | Отключает для `isValidElement` внешнюю обертку триггера <br/> Пригодится для элементов с `position: absolute` <br/> Работает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты и компоненты, помеченные `withInnerRefSupport` из `@cloud-ru/ds-utils`. Остальные всё равно получают `<span>` — без ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение. |
 | `fallbackPlacements` | `Placement[]` | — | no | Цепочка расположений которая будет применяться к поповеру от первого к последнему если при текущем он не влезает. |
@@ -370,7 +370,7 @@ pnpm add @cloud-ru/ds-calendar
 ### NavButton
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no |  |
 | `focusName` | `string` | — | no |  |
 | `icon` | `Element` | — | no |  |
@@ -393,7 +393,7 @@ pnpm add @cloud-ru/ds-calendar
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `keyboardNavigationRef` | `RefObject<{ focusItem(id: ItemId): void; }>` | — | no |  |
 | `navigationStartRef` | `RefObject<{ focus(): void; }>` | — | no |  |
 | `numberOfItems` | `number` | — | yes |  |
@@ -405,7 +405,7 @@ pnpm add @cloud-ru/ds-calendar
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс контейнера |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `TimeValue` | — | no | Значение по-умолчанию для uncontrolled. |
 | `fitToContainer` | `boolean` | `true` | no | Отключает предустановленный размер, заставляя компонент подстраиваться к размеру контейнра: (width: 100%, height: 100%). |
 | `navigationStartRef` | `RefObject<{ focus(): void; }>` | — | no | Ссылка на управление первым элементом навигации |
@@ -434,7 +434,7 @@ pnpm add @cloud-ru/ds-calendar
 | `closeOnApply` | `boolean` | — | no | Закрыть dropdown после нажатия кнопки Apply |
 | `closeOnEscapeKey` | `boolean` | `true` | no | Закрывать ли по нажатию на кнопку `Esc` |
 | `closeOnPopstate` | `boolean` | — | no | Закрывать ли поповер при переходе по истории браузера |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `TimeValue` | — | no | Значение по-умолчанию для uncontrolled. |
 | `disableSpanWrapper` | `boolean` | — | no | Отключает для `isValidElement` внешнюю обертку триггера <br/> Пригодится для элементов с `position: absolute` <br/> Работает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты и компоненты, помеченные `withInnerRefSupport` из `@cloud-ru/ds-utils`. Остальные всё равно получают `<span>` — без ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение. |
 | `fallbackPlacements` | `Placement[]` | — | no | Цепочка расположений которая будет применяться к поповеру от первого к последнему если при текущем он не влезает. |
@@ -473,7 +473,7 @@ pnpm add @cloud-ru/ds-calendar
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Дополнительный CSS-класс корневого контейнера барабана. |
 | `customOptions` | `TimePickerDrumCustomOptions` | — | no | Ограничение допустимых значений в колонках: whitelist (`allowed*`) или нижняя граница (`min*`). Если задан непустой `allowed*` после нормализации, для этой колонки используется только он; иначе при наличии `min*` — диапазон от `min` до максимума (часы 0–23, минуты и секунды 0–59). При несовпадении текущего `hours` / `minutes` / `seconds` с допустимым набором компонент подставит ближайшее допустимое значение через соответствующий `on*Change`. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hours` | `number` | — | yes | Текущий выбранный час (0–23), контролируемое значение колонки часов. |
 | `minutes` | `number` | — | yes | Текущая выбранная минута (0–59), контролируемое значение колонки минут. |
 | `onHoursChange` | `(value: number) => void` | — | yes | Вызывается при смене часа после жеста (отпускание указателя / `lostpointercapture`) или после паузы при прокрутке колесом, а также при автоподгонке под `customOptions`. В контролируемом режиме обработчик обязан записать переданный `value` в состояние, иначе эффект подгонки может вызываться на каждом рендере. |
@@ -488,7 +488,7 @@ pnpm add @cloud-ru/ds-calendar
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Дополнительный CSS-класс корневого элемента колонки (обёртка с обработчиками указателя). |
-| `data-test-id` | `string` | — | no | Идентификатор для автотестов на корневом элементе колонки. |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `formatLabel` | `(value: number) => string` | — | yes | Форматирование подписи в ячейке (например с ведущим нулём для минут). |
 | `height` | `number` | — | yes | Высота видимой области колонки («окна») в пикселях. |
 | `itemHeight` | `number` | — | yes | Высота одной строки барабана в пикселях (шаг дискретизации при перетаскивании и колесе). |

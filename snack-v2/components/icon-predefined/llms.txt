@@ -26,7 +26,7 @@ pnpm add @cloud-ru/ds-icon-predefined
 | `appearance` | `blue \| green \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | `primary` | no | Внешний вид |
 | `background` | `boolean` | `true` | no | Наличие цветной подложки |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `JSXElementConstructor<{ size?: number \| undefined; className?: string \| undefined; }>` | — | yes | JSX иконки |
 | `innerRef` | `Ref<HTMLDivElement>` | — | no | Ref на корневой DOM-элемент. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `shape` | `rounded \| squared` | `rounded` | no | Форма: круглая или квадратная |

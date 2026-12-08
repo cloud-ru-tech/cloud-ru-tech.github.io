@@ -56,7 +56,7 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс корневого элемента. |
 | `components` | `Components` | — | no | Override рендера элементов |
-| `data-test-id` | `string` | `markdown` | no |  |
+| `data-test-id` | `string` | `markdown` | yes | Идентификатор для поиска элемента в автотестах. |
 | `onCodeCopyClick` | `((code: string) => void)` | — | no | Колбэк кнопки Copy на code-блоке |
 | `rehypePlugins` | `PluggableList` | — | no | Доп. rehype-плагины |
 | `remarkPlugins` | `PluggableList` | — | no | Доп. remark-плагины |
@@ -67,7 +67,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс корневого элемента. |
-| `data-test-id` | `string` | `markdown-editor` | no |  |
+| `data-test-id` | `string` | `markdown-editor` | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultPreview` | `boolean` | — | no | Uncontrolled |
 | `defaultValue` | `string` | — | no | Uncontrolled |
 | `hideHeader` | `boolean` | `false` | no | Скрыть шапку с тоглом Preview и подписью |
@@ -89,7 +89,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `checked` | `boolean` | `false` | no | active/selected состояние |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `ReactNode` | — | yes |  |
 | `innerRef` | `Ref<HTMLButtonElement>` | — | no | Внешний ref, без forwardRef (см. component-api-surface.md). |
 | `tip` | `TipContentProps` | — | no |  |
@@ -100,7 +100,7 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `aria-label` | `string` | — | no |  |
 | `checked` | `boolean` | `false` | no | Будет ли ячейка попадать в выбранный диапазон. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hovered` | `boolean` | `false` | no | Hover-состояние (управляется родителем по pointerEnter). |
 | `onClick` | `(() => void)` | — | no |  |
 | `onPointerEnter` | `((event: PointerEvent<HTMLButtonElement>) => void)` | — | no |  |

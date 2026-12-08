@@ -25,7 +25,7 @@ pnpm add @cloud-ru/ds-divider
 |------|------|---------|----------|-------------|
 | `appearance` | `invertNeutral \| neutral` | `neutral` | no | Цвет линии: neutral — на обычном фоне, invertNeutral — на инвертированном. По умолчанию: neutral |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `orientation` | `horizontal \| vertical` | `horizontal` | no | Ориентация: горизонтальная или вертикальная. По умолчанию: horizontal |
 | `variant` | `regular \| thin` | `regular` | no | Вариант толщины линии (regular: 1px, thin: 0.5px). По умолчанию: regular |
 

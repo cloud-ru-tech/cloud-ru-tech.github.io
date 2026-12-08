@@ -32,7 +32,7 @@ pnpm add @cloud-ru/ds-scroll
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | no |  |
 | `className` | `string` | — | no |  |
 | `clickScrolling` | `boolean` | `true` | no | Скролить ли по клику в скроллбар. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `onInitialized` | `(() => void)` | — | no | Коллбэк вызывающийся на инициализацию скролла |
 | `onScroll` | `((event?: Event) => void)` | — | no | Колбек события скрола. |
 | `overflow` | `{ x?: "hidden" \| "scroll" \| "visible" \| "visible-hidden" \| "visible-scroll"; y?: "hidden" \| "scroll" \| "visible" \| "visible-hidden" \| "visible-scroll"; } \| undefined` | — | no | Поведение overflow по осям. По умолчанию OverlayScrollbars выставляет `scroll` на обе оси; если контента по оси быть не должно — передавай `'hidden'`. |

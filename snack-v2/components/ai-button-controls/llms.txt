@@ -28,7 +28,7 @@ pnpm add @cloud-ru/ds-ai-button-controls
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-button-controls` | no |  |
+| `data-test-id` | `string` | `ai-button-controls` | yes | Идентификатор для поиска элемента в автотестах. |
 | `direction` | `down \| left \| right` | — | yes | Направление стрелки (ось Way в Figma). |
 | `disabled` | `boolean` | `false` | no | Блокирует нажатие. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Нажатие на стрелку. Содержимое двигает потребитель. |

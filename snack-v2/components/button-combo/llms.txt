@@ -28,7 +28,7 @@ pnpm add @cloud-ru/ds-button-combo
 |------|------|---------|----------|-------------|
 | `appearance` | `critical \| neutral \| primary` | `primary` | no | Цветовое назначение обеих кнопок |
 | `className` | `string` | — | no | CSS-класс корневого контейнера |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultLabel` | `string` | — | no | Начальный label основной кнопки, пока ничего не выбрано |
 | `defaultValue` | `ItemId` | — | no | Начальный выбранный элемент (uncontrolled) |
 | `disabled` | `boolean` | — | no | Отключена |

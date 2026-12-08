@@ -30,7 +30,7 @@ pnpm add @cloud-ru/ds-uikit-product-kbd
 | `aria-label` | `string` | — | no | Название клавиши для скринридера, если видимый символ его не передаёт (`↵` → `Enter`). |
 | `children` | `ReactNode` | — | no | Клавиша: текст или unicode-символ (`K`, `/`, `F1`). Игнорируется, если задан `keyName`. |
 | `className` | `string` | — | no | Дополнительный CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLElement>` | — | no | Ref на корневой `<kbd>` |
 | `keyName` | `alt \| ctrl \| down \| enter \| esc \| left \| meta \| mod \| right \| shift \| up` | — | no | Предопределённая клавиша: символ и доступное название берутся из карты. Модификаторы зависят от ОС: `mod` — `⌘` на macOS и `Ctrl` на остальных. |
 | `platform` | `mac \| other` | — | no | Платформа для `keyName`. По умолчанию определяется по user-agent. |
@@ -44,7 +44,7 @@ pnpm add @cloud-ru/ds-uikit-product-kbd
 |------|------|---------|----------|-------------|
 | `aria-label` | `string` | — | no | Название сочетания для скринридера. По умолчанию собирается из названий клавиш: «Command + K». |
 | `className` | `string` | — | no | Дополнительный CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLElement>` | — | no | Ref на корневой `<kbd>` |
 | `keys` | `KbdShortcutKey[]` | — | yes | Клавиши сочетания по порядку. Значение `keyName` (`mod`, `shift`, `enter`, …) резолвится по ОС, остальное выводится текстом (`K`, `/`, `F1`). |
 | `platform` | `mac \| other` | — | no | Платформа для клавиш из `keyName`. По умолчанию определяется по user-agent. |

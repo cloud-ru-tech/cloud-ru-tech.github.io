@@ -1,1 +1,0 @@
-import{t as e}from"./Logo.Pr8iQz0I.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{href:`#`,loading:!0})}export{r as Loading};

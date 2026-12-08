@@ -24,7 +24,7 @@ pnpm add @cloud-ru/ds-truncate-string
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hideTooltip` | `boolean` | — | no | Скрывать ли тултип с полным текстом |
 | `maxLines` | `number` | — | no | Максимальное кол-во строк, до которого может сворачиваться текст. |
 | `placement` | `bottom \| bottom-end \| bottom-start \| left \| left-end \| left-start \| right \| right-end \| right-start \| top \| top-end \| top-start` | — | no | Положение тултипа относительно обрезанного текста. |
@@ -41,7 +41,7 @@ pnpm add @cloud-ru/ds-truncate-string
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hideTooltip` | `boolean` | — | no | Скрывать ли тултип с полным текстом |
 | `maxLines` | `number` | `1` | no | Максимальное кол-во строк, до которого может сворачиваться текст. |
 | `placement` | `bottom \| bottom-end \| bottom-start \| left \| left-end \| left-start \| right \| right-end \| right-start \| top \| top-end \| top-start` | `top` | no | Положение тултипа относительно обрезанного текста. |
@@ -53,7 +53,7 @@ pnpm add @cloud-ru/ds-truncate-string
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hideTooltip` | `boolean` | — | no |  |
 | `placement` | `bottom \| bottom-end \| bottom-start \| left \| left-end \| left-start \| right \| right-end \| right-start \| top \| top-end \| top-start` | `top` | no |  |
 | `text` | `string` | — | yes |  |

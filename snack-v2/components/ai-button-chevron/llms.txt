@@ -28,7 +28,7 @@ pnpm add @cloud-ru/ds-ai-button-chevron
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Disabled-состояние: opacity, нативная блокировка кликов и клавиатуры. |
 | `interactive` | `boolean` | `true` | no | Интерактивный режим: `true` — рендерится как `button`, `false` — как декоративный `span`. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Нативный обработчик клика. Не вызывается для disabled-кнопки. |

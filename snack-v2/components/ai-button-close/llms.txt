@@ -28,7 +28,7 @@ pnpm add @cloud-ru/ds-ai-button-close
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-button-close` | no |  |
+| `data-test-id` | `string` | `ai-button-close` | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Блокирует нажатие. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Нажатие на крестик. Что происходит после нажатия, решает потребитель. |
 | `outline` | `boolean` | `false` | no | Подложка с обводкой. У `xs` включена всегда, у `m` не применяется. По умолчанию `false`. |

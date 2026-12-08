@@ -31,7 +31,7 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 |------|------|---------|----------|-------------|
 | `appearance` | `default \| onAccent` | — | yes | Цветовое оформление вкладки. |
 | `className` | `string` | — | no | CSS-класс вкладки. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Вкладка недоступна для выбора. |
 | `icon` | `IconSource` | — | no | Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt. |
 | `label` | `string` | — | yes | Текст вкладки. |
@@ -48,7 +48,7 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 |------|------|---------|----------|-------------|
 | `appearance` | `default \| onAccent` | `default` | no | Оформление. |
 | `className` | `string` | — | no | CSS-класс корня. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Значение вкладки, выбранной изначально (uncontrolled). По умолчанию — первая вкладка. |
 | `items` | `TabsSegmentedItem[] \| VerticalTabsSegmentedItem[]` | — | yes | Горизонтальный ряд принимает `TabsSegmentedItem[]`, вертикальный — `VerticalTabsSegmentedItem[]`. |
 | `onChange` | `((value: string) => void)` | — | no | Колбэк выбора вкладки. |
@@ -69,7 +69,7 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 |------|------|---------|----------|-------------|
 | `appearance` | `default \| onAccent` | — | yes |  |
 | `className` | `string` | — | no | CSS-класс вкладки. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание под подписью, видно у выбранной вкладки. |
 | `disabled` | `boolean` | — | no | Вкладка недоступна для выбора. |
 | `icon` | `IconSource` | — | no | Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt. |

@@ -67,7 +67,7 @@ pnpm add @cloud-ru/ds-table
 | `columnVirtualizerInstanceRef` | `MutableRefObject<ColumnVirtualizer>` | — | no | Ref на инстанс column-virtualizer'а для управления прокруткой снаружи |
 | `columnVirtualizerOptions` | `Partial<VirtualizerOptions<HTMLElement, Element>>` | — | no | Дополнительные параметры column-virtualizer'а (`@tanstack/react-virtual`). Переопределяют дефолты (overscan=3). |
 | `copyPinnedRows` | `boolean` | `false` | no | Параметр отвечает за сохранение закрепленных строк в теле таблицы |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataFiltered` | `boolean` | — | no | Флаг, показывающий что данные были отфильтрованы при пустых данных |
 | `defaultLimit` | `number` | — | no |  |
 | `defaultOffset` | `number` | — | no |  |
@@ -159,7 +159,7 @@ pnpm add @cloud-ru/ds-table
 | `columnsSettings` | `{ enableDrag?: boolean; enableSettingsMenu?: boolean; } \| undefined` | — | no | Настройки колонок: `enableDrag` — переупорядочивание (заголовки таблицы и строки в меню настроек); `enableSettingsMenu` — меню показа колонок. |
 | `copyPinnedRows` | `boolean` | `false` | no | Параметр отвечает за сохранение закрепленных строк в теле таблицы |
 | `data` | `TData[]` | — | yes |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Флаг, показывающий что произошла ошибка запроса при пустых данных |
 | `dataFiltered` | `boolean` | — | no | Флаг, показывающий что данные были отфильтрованы при пустых данных |
 | `defaultView` | `cards \| table` | `'table' (на mobile — `cards`)` | no | Начальный режим отображения Начальный режим отображения (uncontrolled). Если не задан — дефолт по раскладке: `table` на desktop, `cards` на mobile (`TABLE_LAYOUT_PRESETS`). |
@@ -284,7 +284,7 @@ pnpm add @cloud-ru/ds-table
 | `columnVirtualizerOptions` | `Partial<VirtualizerOptions<HTMLElement, Element>>` | — | no | Дополнительные параметры column-virtualizer'а (`@tanstack/react-virtual`). Переопределяют дефолты (overscan=3). |
 | `columnsSettings` | `{ enableDrag?: boolean; enableSettingsMenu?: boolean; } \| undefined` | — | no | Настройки колонок: `enableDrag` — переупорядочивание (заголовки таблицы и строки в меню настроек); `enableSettingsMenu` — меню показа колонок. |
 | `copyPinnedRows` | `boolean` | `false` | no | Параметр отвечает за сохранение закрепленных строк в теле таблицы |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Флаг, показывающий что произошла ошибка запроса при пустых данных |
 | `dataFiltered` | `boolean` | — | no | Флаг, показывающий что данные были отфильтрованы при пустых данных |
 | `defaultView` | `cards \| table` | `'table' (на mobile — `cards`)` | no | Начальный режим отображения (uncontrolled). Если не задан — дефолт по раскладке: `table` на desktop, `cards` на mobile (`TABLE_LAYOUT_PRESETS`). |
@@ -372,7 +372,7 @@ pnpm add @cloud-ru/ds-table
 | `className` | `string` | — | no | CSS-класс |
 | `columns` | `SimpleColumnDef<TData>[]` | — | yes | Декларативное описание колонок |
 | `data` | `TData[]` | — | yes | Данные для отрисовки |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Флаг, показывающий что произошла ошибка запроса при пустых данных |
 | `dataFiltered` | `boolean` | — | no | Флаг, показывающий что данные были отфильтрованы при пустых данных |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
@@ -411,7 +411,7 @@ pnpm add @cloud-ru/ds-table
 | `columnsSettings` | `{ enableDrag?: boolean; enableSettingsMenu?: boolean; } \| undefined` | — | no | Настройки колонок: `enableDrag` — переупорядочивание (заголовки таблицы и строки в меню настроек); `enableSettingsMenu` — меню показа колонок. |
 | `copyPinnedRows` | `boolean` | `false` | no | Параметр отвечает за сохранение закрепленных строк в теле таблицы |
 | `data` | `TData[]` | — | yes | Данные для отрисовки |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Флаг, показывающий что произошла ошибка запроса при пустых данных |
 | `dataFiltered` | `boolean` | — | no | Флаг, показывающий что данные были отфильтрованы при пустых данных |
 | `defaultView` | `cards \| table` | `'table' (на mobile — `cards`)` | no | Начальный режим отображения (uncontrolled). Если не задан — дефолт по раскладке: `table` на desktop, `cards` на mobile (`TABLE_LAYOUT_PRESETS`). |
@@ -624,7 +624,7 @@ _Нет публичных пропсов._
 ### TreeChevronButton
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `expanded` | `boolean` | — | yes | Раскрыта ли ветка: шеврон повёрнут вниз |
 | `onClick` | `(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void` | — | yes |  |
 
@@ -649,7 +649,7 @@ _Нет публичных пропсов._
 | `columnsSettings` | `{ enableDrag?: boolean; enableSettingsMenu?: boolean; } \| undefined` | — | no | Настройки колонок: `enableDrag` — переупорядочивание (заголовки таблицы и строки в меню настроек); `enableSettingsMenu` — меню показа колонок. |
 | `copyPinnedRows` | `boolean` | `false` | no | Параметр отвечает за сохранение закрепленных строк в теле таблицы |
 | `data` | `TData[]` | — | yes |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Флаг, показывающий что произошла ошибка запроса при пустых данных |
 | `dataFiltered` | `boolean` | — | no | Флаг, показывающий что данные были отфильтрованы при пустых данных |
 | `enableColumnVirtualization` | `boolean` | `false` | no | Включает виртуализацию колонок (windowing по горизонтали). Рекомендуется при > 30 видимых колонок. Несовместимо с `view='cards'`. Pinned-колонки (left/right) всегда отрисовываются вне зависимости от настройки. |

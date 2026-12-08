@@ -31,7 +31,7 @@ pnpm add @cloud-ru/ds-uikit-product-title-clickable
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс корневого контейнера. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `ReactNode` | — | no | Иконка слева, 24×24. |
 | `title` | `string` | — | yes | Текст заголовка. |
 | `titleTag` | `ElementType` | — | no | Семантический тег заголовка. |
@@ -42,7 +42,7 @@ pnpm add @cloud-ru/ds-uikit-product-title-clickable
 | `as` | `ElementType` | — | no | Полиморфный тег корня — `'a'` по умолчанию, либо компонент-роутер (`Link` из react-router-dom). |
 | `className` | `string` | — | no | CSS-класс |
 | `content` | `ReactNode` | — | yes | Содержимое: TitleClickable.SimpleTitle, TitleClickable.UserTitle или произвольная React-нода. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `fullWidth` | `boolean` | — | no | Занимает ли всю ширину |
 | `innerRef` | `any` | — | no | Ref на корневой элемент. |
 | `showArrow` | `boolean` | `true` | no | Показывать иконку-стрелку справа. Иконка автоматически меняется на `external link` при `target='_blank'`. |
@@ -56,7 +56,7 @@ pnpm add @cloud-ru/ds-uikit-product-title-clickable
 | `appearance` | `blue \| green \| neutral \| orange \| pink \| red \| violet \| yellow` | — | no | Внешний вид (цвет) |
 | `badge` | `ReactNode` | — | no | Произвольный нод в слот значка (правый-нижний угол). Перекрывает `status`. |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLDivElement>` | — | no | Ref на корневой DOM-элемент. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `name` | `string` | — | yes | Имя пользователя для генерации аббревиатуры |
 | `shape` | `rounded \| squared` | — | no | Форма: круглая или квадратная |

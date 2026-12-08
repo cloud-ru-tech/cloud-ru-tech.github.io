@@ -18,7 +18,7 @@ pnpm add @cloud-ru/ds-toggles
 | `autofocus` | `boolean` | — | no | HTML-аттрибут autofocus |
 | `checked` | `boolean` | — | no | HTML-аттрибут checked |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | — | no | HTML-аттрибут checked по-умолчанию |
 | `disabled` | `boolean` | `false` | no | HTML-аттрибут disabled |
 | `id` | `string` | — | no | HTML-аттрибут id |
@@ -44,7 +44,7 @@ pnpm add @cloud-ru/ds-toggles
 | `autofocus` | `boolean` | — | no | HTML-аттрибут autofocus |
 | `checked` | `boolean` | — | no | HTML-аттрибут checked |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | — | no | HTML-аттрибут checked по-умолчанию |
 | `disabled` | `boolean` | `false` | no | HTML-аттрибут disabled |
 | `icon` | `heart \| star` | `heart` | no | Вариант иконки: звезда или сердце |
@@ -71,7 +71,7 @@ pnpm add @cloud-ru/ds-toggles
 | `autofocus` | `boolean` | — | no | HTML-аттрибут autofocus |
 | `checked` | `boolean` | — | no | HTML-аттрибут checked |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | — | no | HTML-аттрибут checked по-умолчанию |
 | `disabled` | `boolean` | `false` | no | HTML-аттрибут disabled |
 | `id` | `string` | — | no | HTML-аттрибут id |
@@ -95,7 +95,7 @@ pnpm add @cloud-ru/ds-toggles
 | `autofocus` | `boolean` | — | no | HTML-аттрибут autofocus |
 | `checked` | `boolean` | — | no | HTML-аттрибут checked |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | — | no | HTML-аттрибут checked по-умолчанию |
 | `disabled` | `boolean` | `false` | no | HTML-аттрибут disabled |
 | `id` | `string` | — | no | HTML-аттрибут id |

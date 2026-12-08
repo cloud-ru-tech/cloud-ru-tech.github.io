@@ -17,7 +17,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 |------|------|---------|----------|-------------|
 | `children` | `ReactNode` | — | yes | Произвольное содержимое тела карточки |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `size` | `l \| m \| s` | — | no | Размер |
 
 ### CardAction
@@ -32,12 +32,13 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 | `actionsVisibility` | `always \| hover` | `hover` | no | Формат отображения действий: всегда или при наведении и фокусе |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
 | `expandable` | `{ value: boolean; onClick(): void; buttonRef?: RefObject<HTMLButtonElement>; }` | — | no | Кнопка раскрытия |
-| `favorite` | `(FavoriteProps & { buttonRef?: RefObject<HTMLButtonElement>; 'data-test-id'?: string; }) \| undefined` | — | no | Кнопка «Избранное» |
+| `favorite` | `(FavoriteProps & { 'data-test-id': string; } & { buttonRef?: RefObject<HTMLButtonElement>; })` | — | no | Кнопка «Избранное» |
 | `onTooltipOpenChange` | `((isOpen: boolean) => void)` | — | no | Callback, вызываемый при открытии тултипа |
-| `tooltip` | `(Omit<TooltipProps, "children"> & { buttonRef?: RefObject<HTMLButtonElement>; 'data-test-id'?: string; }) \| undefined` | — | no | Кнопка info с тултипом |
+| `tooltip` | `(Omit<TooltipProps, "children"> & { 'data-test-id': string; } & { buttonRef?: RefObject<HTMLButtonElement>; })` | — | no | Кнопка info с тултипом |
 
 #### Related types
 - `ChildrenFunction` (alias)
+- `DataTestIdProps` (interface)
 - `FavoriteProps` (interface)
 - `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `TooltipProps` (interface)
@@ -51,7 +52,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 | `as` | `ElementType` | — | no | Полиморфный элемент: `'div'`, `'a'`, `{Link}` и т.д. |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
 | `content` | `string` | — | yes | Описание |
-| `data-test-id` | `string` | — | no | Support prop для тестов |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Неактивное состояние |
 | `image` | `{ src: string; alt: string; }` | — | yes | Изображение |
 | `innerRef` | `any` | — | no | Ref на реальный DOM-элемент / инстанс |
@@ -67,7 +68,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 | `actionsVisibility` | `always \| hover` | `'hover'` | no | Формат отображения дополнительных действий: всегда или при наведении и фокусе |
 | `as` | `ElementType` | — | no | Полиморфный элемент: `'button'`, `'a'`, `{Link}` и т.д. |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | no | Support prop для тестов |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание сервиса. Передано (в том числе пустой строкой) — карточка в подробном виде: с рамкой и описанием под заголовком. Не передано — компактный вид в одну строку.  Вид меняется без пересоздания DOM: переключение описания — обновление пропа, а не перемонтирование. |
 | `disabled` | `boolean` | `false` | no | Неактивное состояние |
 | `expandable` | `{ value: boolean; onClick(): void; }` | — | no | Настройки кнопки раскрытия |
@@ -94,7 +95,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс промо-тега |
-| `data-test-id` | `string` | — | no | Support prop для тестов |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `RefObject<HTMLElement>` | — | no | Ref на trigger тултипа — по нему карточка водит фокус стрелками |
 | `promoTag` | `CardPromoTagProps` | — | yes | Настройки promo tag, пришедшие в карточку |
 | `tooltipTrigger` | `click \| clickAndFocusVisible \| focus \| focusVisible \| hover \| hoverAndFocus \| hoverAndFocusVisible \| undefined` | — | yes | Триггер тултипа: карточка выбирает его по своему `actionsVisibility` |
@@ -106,7 +107,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 | `as` | `ElementType` | — | no | Полиморфный элемент: `'div'`, `'a'`, `{Link}` и т.д. |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
 | `content` | `string` | — | yes | Описание |
-| `data-test-id` | `string` | — | no | Support prop для тестов |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Неактивное состояние |
 | `emblem` | `ReactElement<any, string \| JSXElementConstructor<any>>` | — | yes | Эмблема — передавайте `<IconPredefined icon={...} />` или произвольный ReactElement |
 | `innerRef` | `any` | — | no | Ref на реальный DOM-элемент / инстанс |
@@ -121,7 +122,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 | `actionsVisibility` | `always \| hover` | `'hover'` | no | Формат отображения дополнительных действий: всегда или при наведении и фокусе |
 | `as` | `ElementType` | — | no | Полиморфный элемент: `'button'`, `'a'`, `{Link}` и т.д. |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | no | Support prop для тестов |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | yes | Описание сервиса |
 | `disabled` | `boolean` | — | no | Неактивное состояние |
 | `expandable` | `{ value: boolean; onClick(): void; }` | — | no | Настройки кнопки раскрытия |
@@ -144,7 +145,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 | `actionsVisibility` | `always \| hover` | `'hover'` | no | Формат отображения дополнительных действий: всегда или при наведении и фокусе |
 | `as` | `ElementType` | — | no | Полиморфный элемент: `'button'`, `'a'`, `{Link}` и т.д. |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | no | Support prop для тестов |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Неактивное состояние |
 | `expandable` | `{ value: boolean; onClick(): void; }` | — | no | Настройки кнопки раскрытия |
 | `favorite` | `FavoriteProps` | — | no | Настройки кнопки «Избранное». Keyboard: ArrowRight на карточке → tooltip (если есть) → Favorite; ArrowLeft — в обратном порядке. |
@@ -173,7 +174,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 | `as` | `ElementType` | — | no | Полиморфный элемент: `'div'`, `'a'`, `{Link}` и т.д. |
 | `checked` | `boolean` | — | no | Выбранное состояние |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | no | Support prop для тестов |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Неактивное состояние |
 | `emblem` | `ReactElement<any, string \| JSXElementConstructor<any>> \| { icon: JSXElementConstructor<{ className?: string \| undefined; size?: number \| undefined; }>; }` | — | yes | Эмблема: объект с иконкой-компонентом. Принимает `{ icon: JSXElementConstructor }` или произвольный ReactElement. |
 | `favorite` | `FavoriteProps` | — | no | Настройки кнопки «Избранное» |
@@ -201,7 +202,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 | `as` | `ElementType` | — | no | Полиморфный элемент: `'div'`, `'a'`, `{Link}` и т.д. |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
 | `content` | `string` | — | yes | Описание |
-| `data-test-id` | `string` | — | no | Support prop для тестов |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Неактивное состояние |
 | `innerRef` | `any` | — | no | Ref на реальный DOM-элемент / инстанс |
 | `promoBadge` | `PromoTagProps` | — | no | Промо-тег. Используйте `PromoTagProps` из `@cloud-ru/ds-promo-tag`. |
@@ -243,14 +244,14 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 |------|------|---------|----------|-------------|
 | `button` | `Pick<ButtonProps, "loading" \| "icon" \| "onClick" \| "label">` | — | yes | Параметры для основной кнопки |
 | `className` | `string` | — | no | CSS-класс для элемента с контентом |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `secondaryButton` | `Pick<ButtonProps, "loading" \| "icon" \| "onClick" \| "label">` | — | no | Параметры для вторичной кнопки |
 
 ### FooterCallToAction
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс для элемента с контентом |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `ReactNode` | — | no | Иконка |
 | `label` | `string` | — | yes | Лейбл |
 
@@ -259,7 +260,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 |------|------|---------|----------|-------------|
 | `button` | `Pick<ButtonProps, "loading" \| "icon" \| "onClick" \| "label">` | — | no | Параметры для основной кнопки |
 | `className` | `string` | — | no | CSS-класс для элемента с контентом |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `size` | `l \| m \| s` | — | no | Размер |
 | `volume` | `DimensionProps` | — | no | Параметры для блока значений |
 
@@ -279,7 +280,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс для элемента с контентом |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Подзаголовок |
 | `emblem` | `EmblemProps` | — | no | Эмблема иконка/картинка |
 | `metadata` | `string` | — | no | Метаинформация |
@@ -291,7 +292,7 @@ pnpm add @cloud-ru/ds-uikit-product-card-predefined
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `alt` | `string` | — | yes | Описание картинки |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hideFading` | `boolean` | — | no |  |
 | `mode` | `background \| little \| middle` | `little` | no |  |
 | `src` | `string` | — | yes | Путь до картинки |

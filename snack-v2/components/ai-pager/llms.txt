@@ -22,7 +22,7 @@ pnpm add @cloud-ru/ds-ai-pager
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `currentItem` | `number` | — | yes | Текущий элемент, начиная с 1. Значение хранит и обновляет потребитель. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLDivElement>` | — | no | Ссылка на корневой элемент. |
 | `itemsCount` | `number` | — | yes | Количество элементов. Целое число не меньше 1. |
 | `nextAction` | `AiPagerAction` | — | no | Настройки кнопки перехода вперёд. |
@@ -36,7 +36,7 @@ pnpm add @cloud-ru/ds-ai-pager
 ### PagerButton
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Дополнительно блокирует переход независимо от текущего номера. |
 | `icon` | `ReactElement<any, string \| JSXElementConstructor<any>>` | — | yes |  |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Сообщает о нажатии доступной стрелки после onChange. |

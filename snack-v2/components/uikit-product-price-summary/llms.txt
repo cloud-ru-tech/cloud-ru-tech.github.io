@@ -78,7 +78,7 @@ pnpm add @cloud-ru/ds-uikit-product-price-summary
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Дополнительный класс корневого контейнера. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no |  |
 | `discount` | `DiscountDetails` | — | no | Блок базовой цены и скидок. |
 | `docsLink` | `{ href?: string; label?: string; } \| undefined` | — | no | Ссылка «Подробнее о расчёте». |
@@ -125,13 +125,13 @@ pnpm add @cloud-ru/ds-uikit-product-price-summary
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Дополнительный класс корневого контейнера. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no |  |
 | `docsLink` | `{ href?: string; label?: string; } \| undefined` | — | no | Function-ссылка внизу блока. |
 | `hintTooltipText` | `ReactNode` | — | no | Контент подсказки для иконки рядом с итоговой суммой. |
 | `loading` | `boolean` | — | no |  |
 | `onRetry` | `(() => void)` | — | no |  |
-| `value` | `number` | `0` | no | Итоговая сумма. |
+| `value` | `number` | `0` | yes | Итоговая сумма. |
 
 ### TotalValueBlock
 | Prop | Type | Default | Required | Description |

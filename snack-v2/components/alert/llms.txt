@@ -21,7 +21,7 @@ pnpm add @cloud-ru/ds-alert
 | `className` | `string` | — | no | CSS-класс |
 | `collapsible` | `boolean` | — | no | Режим сворачивания: длинный текст, ссылка и кнопки скрыты до раскрытия (inline; как MobileAlertTop). При `true` не используйте `TruncateString` на том же узле, что и измерение — см. документацию. |
 | `content` | `ReactNode` | — | yes | Описание |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `boolean` | — | no | Отображать иконку |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<AlertLayoutDefaults>>>` | — | no | Override mobile-дефолтов адаптива для этого инстанса (deep-merge поверх `ALERT_LAYOUT_PRESETS`). Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `onClose` | `(() => void)` | — | no | Колбек закрытия |
@@ -57,7 +57,7 @@ _Нет публичных пропсов._
 | `className` | `string` | — | no | CSS-класс |
 | `collapsible` | `boolean` | — | no | Режим сворачивания: длинный текст, ссылка и кнопки скрыты до раскрытия (inline; как MobileAlertTop). При `true` не используйте `TruncateString` на том же узле, что и измерение — см. документацию. |
 | `content` | `ReactNode` | — | yes | Описание |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `boolean` | — | no | Отображать иконку |
 | `onClose` | `(() => void)` | — | no | Колбек закрытия |
 | `outline` | `boolean` | — | no |  |
@@ -91,7 +91,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `invertFocusOutlineColor` | `boolean` | — | no | Инверсный цвет фокус-рамки (алерт на акцентной подложке) |
 | `onClick` | `MouseEventHandler<HTMLButtonElement>` | — | no | Обработчик закрытия |
 | `size` | `m \| s` | `m` | no | Размер |
@@ -106,7 +106,7 @@ _Нет публичных пропсов._
 | `className` | `string` | — | no | CSS-класс |
 | `collapsible` | `boolean` | — | no | Режим сворачивания: длинный текст, ссылка и кнопки скрыты до раскрытия (inline; как MobileAlertTop). При `true` не используйте `TruncateString` на том же узле, что и измерение — см. документацию. |
 | `content` | `ReactNode` | — | yes | Описание |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `boolean` | — | no | Отображать иконку |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<AlertTopLayoutDefaults>>>` | — | no | Override mobile-дефолтов адаптива для этого инстанса (deep-merge поверх `ALERT_TOP_LAYOUT_PRESETS`). Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `onClose` | `(() => void)` | — | no | Колбек закрытия |

@@ -21,7 +21,7 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Класс контейнера действий. |
 | `collapse` | `boolean` | `true` | no | Только desktop: сворачивать действия при нехватке ширины. |
-| `data-test-id` | `string` | — | no | Тестовый идентификатор панели. |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `groupDividers` | `boolean` | `true` | no | Разделять группы пунктов меню. |
 | `items` | `Action[]` | — | yes | Действия в порядке приоритета: первое остаётся видимым дольше остальных. |
 | `maxVisibleItems` | `number` | — | no | Максимальное число видимых действий. Остальные доступны в меню. |
@@ -34,7 +34,6 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 - `ButtonDroplistProps` (interface)
 - `ButtonKebabProps` (interface)
 - `ButtonProps` (interface)
-- `CommonGroupItem` (interface)
 - `CustomAction` (interface)
 - `DroplistAdaptiveProps` (interface)
 - `DroplistListProps` (alias)
@@ -44,6 +43,7 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 - `Item` (alias)
 - `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `PublicListContextType` (interface)
+- `QuotaItem` (interface)
 - `QuotaWidgetPropsBase` (interface)
 - `ScrollProps` (interface)
 - `SelectionState` (interface)
@@ -62,7 +62,7 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 | `closeOnPopstate` | `boolean` | — | no | Закрывать ли поповер при переходе по истории браузера |
 | `commonProps` | `CommonProps` | — | yes |  |
 | `counter` | `Omit<CounterProps, "size">` | — | no | Пропсы для counter. `appearance` можно задать явно (по умолчанию наследуется от appearance кнопки). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disableSorting` | `boolean` | — | no | Флаг отключения сортировки квот |
 | `disabled` | `boolean` | — | no | Отключена |
 | `error` | `boolean` | — | yes | Флаг ошибки при загрузке квот |
@@ -159,7 +159,7 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 |------|------|---------|----------|-------------|
 | `buttonProps` | `Pick<ButtonProps, "className" \| "view" \| "label" \| "disabled" \| "size" \| "appearance" \| "fullWidth">` | — | no | Свойства кнопки открытия виджета |
 | `canEditQuota` | `boolean` | — | yes | Флаг наличия прав на редактирование квот |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disableSorting` | `boolean` | — | no | Флаг отключения сортировки квот |
 | `error` | `boolean` | — | yes | Флаг ошибки при загрузке квот |
 | `loading` | `boolean` | — | yes | Флаг загрузки квот |
@@ -188,7 +188,7 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Класс контейнера действий. |
 | `collapse` | `boolean` | `true` | no | Только desktop: сворачивать действия при нехватке ширины. |
-| `data-test-id` | `string` | — | no | Тестовый идентификатор панели. |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `groupDividers` | `boolean` | `true` | no | Разделять группы пунктов меню. |
 | `items` | `Action[]` | — | yes | Действия в порядке приоритета: первое остаётся видимым дольше остальных. |
 | `maxVisibleItems` | `number` | — | no | Максимальное число видимых действий. Остальные доступны в меню. |
@@ -204,7 +204,7 @@ pnpm add @cloud-ru/ds-uikit-product-actions
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Класс контейнера действий. |
-| `data-test-id` | `string` | — | no | Тестовый идентификатор панели. |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `items` | `Action[]` | — | yes | Действия в порядке приоритета: первое остаётся видимым дольше остальных. |
 
 ## Примеры

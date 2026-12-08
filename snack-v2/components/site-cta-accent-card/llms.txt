@@ -18,7 +18,7 @@ pnpm add @cloud-ru/ds-site-cta-accent-card
 | `caption` | `string` | — | no | Подпись над заголовком. Показывается только в размерах l и xl. |
 | `className` | `string` | — | no | CSS-класс карточки. |
 | `compactTitle` | `string` | — | no | Короткий заголовок для размеров xs, s и m. Если не задан, используется title. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Запрещает переход по ссылке и вызов onClick. |
 | `href` | `string` | — | no | Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка. |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<CtaAccentCardLayoutDefaults>>>` | — | no | Размеры карточки для отдельных типов экрана. Пресет выбранного экрана имеет приоритет над size и стандартными настройками. |

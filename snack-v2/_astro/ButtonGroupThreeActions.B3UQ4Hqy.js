@@ -1,1 +1,0 @@
-import{t as e}from"./ButtonGroup.E7GlogfW.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{primaryAction:{label:`Сохранить`,appearance:`primary`,view:`filled`},secondaryAction:{label:`Отмена`,appearance:`neutral`,view:`outline`},tertiaryAction:{label:`Помощь`,appearance:`neutral`,view:`simple`}})}export{r as ButtonGroupThreeActions};

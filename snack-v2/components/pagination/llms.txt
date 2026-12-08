@@ -16,7 +16,7 @@ pnpm add @cloud-ru/ds-pagination
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS класснейм |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hrefFormatter` | `((page: number) => string)` | — | no | Колбэк форматирования ссылки |
 | `maxLength` | `number` | `7` | no | Максимальное количество страниц/элементов, помещающихся до транкейта |
 | `onChange` | `(page: number, event?: MouseEvent<HTMLButtonElement \| HTMLAnchorElement, MouseEvent> \| undefined) => void` | — | yes | Колбэк смены значения |
@@ -33,7 +33,7 @@ pnpm add @cloud-ru/ds-pagination
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `activated` | `boolean` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no |  |
 | `href` | `string` | — | no |  |
 | `icon` | `ReactNode` | — | no | Иконка вместо текста — кнопки «назад» / «вперёд» (Figma `buttonPaginationS/M`). |
@@ -45,7 +45,7 @@ pnpm add @cloud-ru/ds-pagination
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS класснейм |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `onChange` | `(page: number) => void` | — | yes | Колбек смены значения |
 | `page` | `number` | — | yes | Текущая страница |
 | `size` | `s \| xs` | `xs` | no | Размер |
@@ -58,7 +58,7 @@ pnpm add @cloud-ru/ds-pagination
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `activated` | `boolean` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `onClick` | `() => void` | — | yes |  |
 | `setButtonRef` | `Ref<HTMLButtonElement>` | — | no |  |
 | `size` | `s \| xs` | — | yes |  |

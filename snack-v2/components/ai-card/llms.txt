@@ -33,7 +33,7 @@ pnpm add @cloud-ru/ds-ai-card
 | `checked` | `boolean` | `false` | no | Selected-состояние карточки. Controlled — источник истины в родителе. По умолчанию `false`. |
 | `children` | `ReactNode` | — | no | Контент карточки. Не рендерится, если не задан. |
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-card` | no |  |
+| `data-test-id` | `string` | `ai-card` | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Disabled-состояние: opacity 0.4, нативная блокировка кликов и клавиатуры. |
 | `onChange` | `((checked: boolean) => void)` | — | no | Срабатывает при toggle (клик / Enter / Space). Получает новое значение `checked`. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Нативный обработчик клика. Срабатывает после `onChange` (toggle первичен). Не вызывается для disabled-карточки — браузер сам не дёргает onClick на disabled button. |

@@ -39,7 +39,7 @@ pnpm add @cloud-ru/ds-tree
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
 | `data` | `TreeNodeProps[]` | — | yes | Данные для отрисовки |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `expandedNodes` | `string[]` | — | no | Состояние для раскрытых элементов |
 | `nodeActions` | `((node: TreeNodeProps) => Item[])` | — | no | Дополнительные действия для элемента-потомка |
 | `onDataLoad` | `((node: TreeNodeProps) => Promise<unknown>)` | — | no | Колбэк для асинхронной загрузки данных при раскрытии дерева |
@@ -87,7 +87,7 @@ pnpm add @cloud-ru/ds-tree
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
 | `collapsedIcon` | `ReactNode` | — | no | Иконка элемента-родителя в закрытом состоянии |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Является ли элемент деактивированным |
 | `expandedIcon` | `ReactNode` | — | no | Иконка элемента-родителя в открытом состоянии |
 | `href` | `string` | — | no | Ссылка на элемент |

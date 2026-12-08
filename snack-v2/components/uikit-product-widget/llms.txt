@@ -58,7 +58,7 @@ pnpm add @cloud-ru/ds-uikit-product-widget
 | `className` | `string` | — | no | Дополнительный класс |
 | `commonProps` | `{ className?: string; size?: "s" \| "m" \| "l"; fullWidth?: boolean \| undefined; } \| undefined` | — | no |  |
 | `counter` | `Omit<CounterProps, "size">` | — | no | Пропсы для counter. `appearance` можно задать явно (по умолчанию наследуется от appearance кнопки). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Отключена |
 | `fullWidth` | `boolean` | — | no | На всю ширину |
 | `hidden` | `boolean` | — | no | Скрыть действие без удаления из массива. |
@@ -110,7 +110,7 @@ pnpm add @cloud-ru/ds-uikit-product-widget
 | `actionsChildren` | `ReactNode` | — | no | Дополнительный слот рядом с действиями. |
 | `children` | `ReactNode` | — | yes | Контент виджета. |
 | `className` | `string` | — | no | Дополнительный CSS-класс. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `errorState` | `WidgetErrorStateProps` | — | no | Настройки error-состояния. |
 | `header` | `WidgetHeaderProps` | — | yes | Пропсы кликабельного заголовка. |
 | `loadingState` | `WidgetLoadingStateProps` | — | no | Настройки loading-состояния. |

@@ -22,7 +22,7 @@ pnpm add @cloud-ru/ds-site-reveal-section
 ### RevealSection
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no | Тестовый идентификатор обёртки. |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `delay` | `number` | `0` | no | Задержка анимации в миллисекундах. |
 | `disabled` | `boolean` | `false` | no | Отображать содержимое сразу, без анимации. |
 | `duration` | `number` | `650` | no | Длительность анимации в миллисекундах. |

@@ -1,0 +1,1 @@
+import{t as e}from"./Button.jDnsZfg3.js";import{t}from"./Dropdown.CA1s1Zg3.js";import{t as n}from"./jsx-runtime.C6pM4YaU.js";var r=n();function i(){return(0,r.jsx)(t,{content:(0,r.jsx)(`div`,{style:{padding:12},children:`Контент меню`}),children:(0,r.jsx)(e,{label:`Открыть`})})}export{i as Basic};

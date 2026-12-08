@@ -38,10 +38,10 @@ pnpm add @cloud-ru/ds-list
 | `checked` | `boolean` | — | no | Управляемое состояние выбранности айтема |
 | `className` | `string` | — | no | CSS-класс |
 | `content` | `ReactNode \| ItemContentProps` | — | no | Основной контент айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Флаг неактивности элемента |
 | `hidden` | `boolean` | — | no | Скрыть элемент из списка (не рендерится и исключается из навигации) |
-| `id` | `ItemId` | — | no | Уникальный идентификатор |
+| `id` | `ItemId` | — | yes | Уникальный идентификатор |
 | `itemRef` | `RefObject<HTMLElement>` | — | no | Ссылка на DOM-элемент айтема |
 | `itemWrapRender` | `((item: ReactNode) => ReactNode)` | — | no | Рендер-обёртка вокруг айтема (например, для проксирования в `Tooltip`/`Link`) |
 | `items` | `ItemId[]` | — | yes |  |
@@ -60,12 +60,12 @@ pnpm add @cloud-ru/ds-list
 | `checked` | `boolean` | — | no | Управляемое состояние выбранности айтема |
 | `className` | `string` | — | no | CSS-класс |
 | `content` | `ReactNode \| ItemContentProps` | — | no | Основной контент айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Флаг неактивности элемента |
 | `dragHandle` | `ReactNode` | — | no | Слот ручки drag&drop (Figma `centeredWrapper`) — рендерится первым в строке, перед маркером/чекбоксом. Интерактивность (обработчики `@dnd-kit`) и содержимое (иконка) приходят снаружи — `BaseItem` только позиционирует слот, ничего не знает про DnD. |
 | `expandIcon` | `ReactNode` | — | no |  |
 | `hidden` | `boolean` | — | no | Скрыть элемент из списка (не рендерится и исключается из навигации) |
-| `id` | `ItemId` | — | no | Уникальный идентификатор |
+| `id` | `ItemId` | — | yes | Уникальный идентификатор |
 | `inactive` | `boolean` | — | no | Флаг отображения отключения реакции на любое css состояние (hover/focus и тд) <br> Также элемент исключается из навигации с клавиатуры и не может быть выбран (selection) |
 | `indeterminate` | `boolean` | — | no |  |
 | `isParentNode` | `boolean` | — | no |  |
@@ -89,7 +89,7 @@ pnpm add @cloud-ru/ds-list
 |------|------|---------|----------|-------------|
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | yes |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `expanded` | `boolean` | — | yes |  |
 | `header` | `ReactNode` | — | yes |  |
 
@@ -105,7 +105,7 @@ pnpm add @cloud-ru/ds-list
 | `collapse` | `CollapseState` | `{}` | no | Настройки раскрытия элементов |
 | `container` | `RefObject<HTMLElement \| null>` | — | no | Контейнер портала (ref). Переопределяет `PortalContext` для этого дроплиста (по аналогии с `container` у Modal/Drawer). По умолчанию — из `PortalContextProvider`. |
 | `contentRender` | `((props: ContentRenderProps) => ReactNode)` | — | no | Рендер функция основного контента айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | no | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `disableSpanWrapper` | `boolean` | — | no | Отключает для `isValidElement` внешнюю обертку триггера <br/> Пригодится для элементов с `position: absolute` <br/> Работает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты и компоненты, помеченные `withInnerRefSupport` из `@cloud-ru/ds-utils`. Остальные всё равно получают `<span>` — без ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение. |
@@ -162,7 +162,7 @@ _Нет публичных пропсов._
 | `collapse` | `CollapseState` | — | no | Настройки раскрытия элементов |
 | `container` | `RefObject<HTMLElement \| null>` | — | no | Контейнер портала (ref). Переопределяет `PortalContext` для этого дроплиста (по аналогии с `container` у Modal/Drawer). По умолчанию — из `PortalContextProvider`. |
 | `contentRender` | `((props: ContentRenderProps) => ReactNode)` | — | no | Рендер функция основного контента айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | no | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `disableSpanWrapper` | `boolean` | — | no | Отключает для `isValidElement` внешнюю обертку триггера <br/> Пригодится для элементов с `position: absolute` <br/> Работает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты и компоненты, помеченные `withInnerRefSupport` из `@cloud-ru/ds-utils`. Остальные всё равно получают `<span>` — без ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение. |
@@ -213,13 +213,13 @@ _Нет публичных пропсов._
 - `BaseItemWithoutNonGroup` (interface)
 - `CollapseState` (interface)
 - `CollapseToggleOn` = `expandIcon | item`
-- `CommonGroupItem` (interface)
 - `DroplistLayoutDefaults` (interface)
 - `EmptyStateProps` (interface)
 - `Item` (alias)
 - `ItemContent` (interface)
 - `ItemId` (alias)
 - `LayoutPresets` (interface)
+- `OnChangeHandler` (alias)
 - `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `PopoverWidthStrategy` = `auto | eq | gte`
 - `ScrollProps` (interface)
@@ -235,10 +235,11 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `allChildIds` | `ItemId[]` | — | yes |  |
 | `beforeContent` | `ReactNode` | — | no | Слот иконки слева от label. |
+| `data-test-id` | `string` | — | no | Идентификатор для поиска элемента в автотестах. |
 | `divider` | `boolean` | — | no | Показать разделитель над группой |
 | `groupVariant` | `subtitle \| subtitleTertiary` | — | no | Визуальный стиль заголовка группы |
 | `hidden` | `boolean` | — | no | Скрыть группу из списка |
-| `id` | `ItemId` | — | no |  |
+| `id` | `ItemId` | — | yes |  |
 | `itemRef` | `RefObject<HTMLElement>` | — | no |  |
 | `items` | `ItemId[]` | — | yes |  |
 | `label` | `string` | — | no | Заголовок группы |
@@ -256,7 +257,7 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `caption` | `string` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no |  |
 | `disabled` | `boolean` | — | no |  |
 | `label` | `string \| number` | — | yes |  |
@@ -272,7 +273,7 @@ _Нет публичных пропсов._
 | `className` | `string` | — | no | CSS-класс |
 | `collapse` | `CollapseState` | `{}` | no | Настройки раскрытия элементов |
 | `contentRender` | `((props: ContentRenderProps) => ReactNode)` | — | no | Рендер функция основного контента айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | no | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
@@ -284,7 +285,7 @@ _Нет публичных пропсов._
 | `header` | `ReactNode ;` | — | no | Кастомизируемый элемент в начале списка — Figma `dropdownContainer.topBar`. Подходит для заголовка / справочного блока над поиском. |
 | `headerDivider` | `boolean` | — | no | Показывать divider между header и body (Figma `dropdownContainer.dividerWrapper` сверху) |
 | `itemRender` | `((props: ItemRenderProps) => ReactNode)` | — | no | Рендер-функция оболочки строки вместо дефолтной разметки `BaseItem`. Не задана — строка рисуется как раньше. `itemWrapRender` по-прежнему оборачивает результат. |
-| `items` | `Item[]` | `[]` | no | Основные элементы списка |
+| `items` | `Item[]` | `[]` | yes | Основные элементы списка |
 | `keyboardNavigationRef` | `RefObject<{ focusItem(id: ItemId): void; }>` | — | no | Ссылка на управление навигацией листа с клавиатуры |
 | `limitedScrollHeight` | `boolean` | — | no | Ограничить максимальную высоту скролл-контейнера в зависимости от `size` |
 | `loading` | `boolean` | — | no | Флаг, отвечающий за состояние загрузки списка |
@@ -330,7 +331,7 @@ _Нет публичных пропсов._
 | `className` | `string` | — | no | CSS-класс |
 | `collapse` | `CollapseState` | — | no | Настройки раскрытия элементов |
 | `contentRender` | `((props: ContentRenderProps) => ReactNode)` | — | no | Рендер функция основного контента айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | no | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
@@ -383,7 +384,7 @@ _Нет публичных пропсов._
 | `collapse` | `CollapseState` | — | no | Настройки раскрытия элементов |
 | `container` | `RefObject<HTMLElement \| null>` | — | no | Контейнер портала (ref). Переопределяет `PortalContext` для этого дроплиста (по аналогии с `container` у Modal/Drawer). По умолчанию — из `PortalContextProvider`. |
 | `contentRender` | `((props: ContentRenderProps) => ReactNode)` | — | no | Рендер функция основного контента айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | no | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
@@ -446,13 +447,13 @@ _Нет публичных пропсов._
 | `checked` | `boolean` | — | no | Управляемое состояние выбранности айтема |
 | `className` | `string` | — | no | CSS-класс |
 | `content` | `ReactNode \| ItemContentProps` | — | no | Основной контент айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | `false` | no | Загрузка вложенного списка завершилась ошибкой — показывается `errorDataState` |
 | `dataFiltered` | `boolean` | `false` | no | Вложенный список отфильтрован — пустой результат показывает `noResultsState`, а не `noDataState` |
 | `disabled` | `boolean` | — | no | Флаг неактивности элемента |
 | `focusId` | `ItemId` | — | no |  |
 | `hidden` | `boolean` | — | no | Скрыть элемент из списка (не рендерится и исключается из навигации) |
-| `id` | `ItemId` | — | no | Уникальный идентификатор |
+| `id` | `ItemId` | — | yes | Уникальный идентификатор |
 | `itemRef` | `RefObject<HTMLElement>` | — | no | Ссылка на DOM-элемент айтема |
 | `itemWrapRender` | `((item: ReactNode) => ReactNode)` | — | no | Рендер-обёртка вокруг айтема (например, для проксирования в `Tooltip`/`Link`) |
 | `items` | `ItemId[]` | — | yes |  |
@@ -494,7 +495,7 @@ _Нет публичных пропсов._
 | `collapse` | `CollapseState` | — | no | Настройки раскрытия элементов |
 | `container` | `RefObject<HTMLElement \| null>` | — | no | Контейнер портала (ref). Переопределяет `PortalContext` для этого дроплиста (по аналогии с `container` у Modal/Drawer). По умолчанию — из `PortalContextProvider`. |
 | `contentRender` | `((props: ContentRenderProps) => ReactNode)` | — | no | Рендер функция основного контента айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | no | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `disableSpanWrapper` | `boolean` | — | no | Отключает для `isValidElement` внешнюю обертку триггера <br/> Пригодится для элементов с `position: absolute` <br/> Работает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты и компоненты, помеченные `withInnerRefSupport` из `@cloud-ru/ds-utils`. Остальные всё равно получают `<span>` — без ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение. |
@@ -543,13 +544,13 @@ _Нет публичных пропсов._
 - `BaseItemWithoutNonGroup` (interface)
 - `CollapseState` (interface)
 - `CollapseToggleOn` = `expandIcon | item`
-- `CommonGroupItem` (interface)
 - `DroplistLayoutDefaults` (interface)
 - `EmptyStateProps` (interface)
 - `Item` (alias)
 - `ItemContent` (interface)
 - `ItemId` (alias)
 - `LayoutPresets` (interface)
+- `OnChangeHandler` (alias)
 - `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `PopoverWidthStrategy` = `auto | eq | gte`
 - `ReorderItem` (alias)
@@ -567,7 +568,7 @@ _Нет публичных пропсов._
 | `className` | `string` | — | no | CSS-класс |
 | `collapse` | `CollapseState` | `{}` | no | Настройки раскрытия элементов |
 | `contentRender` | `((props: ContentRenderProps) => ReactNode)` | — | no | Рендер функция основного контента айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | no | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
@@ -579,7 +580,7 @@ _Нет публичных пропсов._
 | `header` | `ReactNode ;` | — | no | Кастомизируемый элемент в начале списка — Figma `dropdownContainer.topBar`. Подходит для заголовка / справочного блока над поиском. |
 | `headerDivider` | `boolean` | — | no | Показывать divider между header и body (Figma `dropdownContainer.dividerWrapper` сверху) |
 | `itemRender` | `((props: ItemRenderProps) => ReactNode)` | — | no | Рендер-функция оболочки строки вместо дефолтной разметки `BaseItem`. Не задана — строка рисуется как раньше. `itemWrapRender` по-прежнему оборачивает результат. |
-| `items` | `ReorderItem[]` | `[]` | no | Основные элементы списка: строки `SimpleItem` и/или группы с заголовком `SimpleGroupItem` (`type: 'group'` + `label` + сортируемые `items`). |
+| `items` | `ReorderItem[]` | `[]` | yes | Основные элементы списка: строки `SimpleItem` и/или группы с заголовком `SimpleGroupItem` (`type: 'group'` + `label` + сортируемые `items`). |
 | `keyboardNavigationRef` | `RefObject<{ focusItem(id: ItemId): void; }>` | — | no | Ссылка на управление навигацией листа с клавиатуры |
 | `limitedScrollHeight` | `boolean` | — | no | Ограничить максимальную высоту скролл-контейнера в зависимости от `size` |
 | `loading` | `boolean` | — | no | Флаг, отвечающий за состояние загрузки списка |
@@ -626,6 +627,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `beforeContent` | `ReactNode` | — | no | Слот иконки слева от label. |
+| `data-test-id` | `string` | — | no | Идентификатор для поиска элемента в автотестах. |
 | `divider` | `boolean` | — | no |  |
 | `groupVariant` | `subtitle \| subtitleTertiary` | `subtitleTertiary` | no |  |
 | `label` | `string` | — | no |  |
@@ -637,6 +639,7 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `beforeContent` | `ReactNode` | — | no | Слот иконки слева от label. |
 | `children` | `ReactNode` | — | yes | Отрисованные строки группы (`SimpleItem`). |
+| `data-test-id` | `string` | — | no | Идентификатор для поиска элемента в автотестах. |
 | `divider` | `boolean` | — | no |  |
 | `groupVariant` | `subtitle \| subtitleTertiary` | — | no |  |
 | `id` | `ItemId` | — | yes | Идентификатор группы — sortable identity для перестановки групп между собой. |
@@ -648,6 +651,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `beforeContent` | `ReactNode` | — | no | Слот иконки слева от label. |
+| `data-test-id` | `string` | — | no | Идентификатор для поиска элемента в автотестах. |
 | `divider` | `boolean` | — | no |  |
 | `groupVariant` | `subtitle \| subtitleTertiary` | — | no |  |
 | `label` | `string` | — | no |  |
@@ -664,11 +668,11 @@ _Нет публичных пропсов._
 | `checked` | `boolean` | — | no | Управляемое состояние выбранности айтема |
 | `className` | `string` | — | no | CSS-класс |
 | `content` | `ReactNode \| ItemContentProps` | — | no | Основной контент айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Флаг неактивности элемента |
 | `groupId` | `ItemId` | — | no | Id группы-родителя (если строка внутри группы) — уходит в `data` `useSortable` (kind=row). |
 | `hidden` | `boolean` | — | no | Скрыть элемент из списка (не рендерится и исключается из навигации) |
-| `id` | `ItemId` | — | no | Уникальный идентификатор |
+| `id` | `ItemId` | — | yes | Уникальный идентификатор |
 | `inactive` | `boolean` | — | no | Флаг отображения отключения реакции на любое css состояние (hover/focus и тд) <br> Также элемент исключается из навигации с клавиатуры и не может быть выбран (selection) |
 | `itemRef` | `RefObject<HTMLElement>` | — | no | Ссылка на DOM-элемент айтема |
 | `itemWrapRender` | `((item: ReactNode) => ReactNode)` | — | no | Рендер-обёртка вокруг айтема (например, для проксирования в `Tooltip`/`Link`) |
@@ -691,10 +695,10 @@ _Нет публичных пропсов._
 | `checked` | `boolean` | — | no | Управляемое состояние выбранности айтема |
 | `className` | `string` | — | no | CSS-класс |
 | `content` | `ReactNode \| ItemContentProps` | — | no | Основной контент айтема |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Флаг неактивности элемента |
 | `hidden` | `boolean` | — | no | Скрыть элемент из списка (не рендерится и исключается из навигации) |
-| `id` | `ItemId` | — | no | Уникальный идентификатор |
+| `id` | `ItemId` | — | yes | Уникальный идентификатор |
 | `inactive` | `boolean` | — | no | Флаг отображения отключения реакции на любое css состояние (hover/focus и тд) <br> Также элемент исключается из навигации с клавиатуры и не может быть выбран (selection) |
 | `itemRef` | `RefObject<HTMLElement>` | — | no | Ссылка на DOM-элемент айтема |
 | `itemWrapRender` | `((item: ReactNode) => ReactNode)` | — | no | Рендер-обёртка вокруг айтема (например, для проксирования в `Tooltip`/`Link`) |

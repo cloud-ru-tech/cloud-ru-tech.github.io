@@ -23,7 +23,7 @@ pnpm add @cloud-ru/ds-chips
 ### ButtonClearValue
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `onClick` | `MouseEventHandler<HTMLButtonElement>` | — | yes |  |
 | `onKeyDown` | `KeyboardEventHandler<HTMLButtonElement>` | — | no |  |
 | `size` | `m \| s` | — | yes |  |
@@ -33,7 +33,7 @@ pnpm add @cloud-ru/ds-chips
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Отключён |
 | `icon` | `ReactNode` | — | no | Иконка |
 | `label` | `string` | — | yes | Текст чипа |
@@ -68,7 +68,7 @@ pnpm add @cloud-ru/ds-chips
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
 | `content` | `((props: CustomContentRenderProps<any>) => ReactNode)` | — | no | Контент выпадающего меню |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Отключён |
 | `dropDownClassName` | `string` | — | no |  |
 | `icon` | `ReactNode` | — | no | Иконка |
@@ -92,7 +92,7 @@ pnpm add @cloud-ru/ds-chips
 |------|------|---------|----------|-------------|
 | `buildCalendarCellProps` | `BuildCellPropsFunction` | — | no | Колбек свойств для управления ячейками календаря |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Date` | — | no | Значение компонента по-умолчанию |
 | `disabled` | `boolean` | — | no | Отключён |
 | `dropDownClassName` | `string` | — | no |  |
@@ -119,7 +119,7 @@ pnpm add @cloud-ru/ds-chips
 |------|------|---------|----------|-------------|
 | `buildCalendarCellProps` | `BuildCellPropsFunction` | — | no | Колбек свойств для управления ячейками календаря |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Range` | — | no | Значение компонента по умолчанию |
 | `disabled` | `boolean` | — | no | Отключён |
 | `dropDownClassName` | `string` | — | no |  |
@@ -145,7 +145,7 @@ pnpm add @cloud-ru/ds-chips
 | `autoApply` | `boolean` | `true` | no | Флаг, отвечающий за применение выбранного значения по умолчанию |
 | `className` | `string` | — | no | CSS-класс |
 | `contentRender` | `((option: { label: ItemId; value?: ItemId; contentRenderProps?: T; }) => ReactNode) \| undefined` | — | no | Кастомный рендер контента опции |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | no | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `defaultValue` | `ItemId[]` | — | no | Начальное состояние |
@@ -192,7 +192,7 @@ pnpm add @cloud-ru/ds-chips
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Partial<TState>` | — | no | Начальное состояние фильтров |
 | `filters` | `ChipChoiceRowFilter[]` | — | yes | Массив чипов |
 | `onChange` | `((filters: TState) => void)` | — | no | Колбек изменения состояния фильтров |
@@ -231,7 +231,7 @@ pnpm add @cloud-ru/ds-chips
 | `autoApply` | `boolean` | `true` | no | Флаг, отвечающий за применение выбранного значения по умолчанию |
 | `className` | `string` | — | no | CSS-класс |
 | `contentRender` | `((option: { label: ItemId; value?: ItemId; contentRenderProps?: T; }) => ReactNode) \| undefined` | — | no | Кастомный рендер контента опции |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | no | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `defaultValue` | `ItemId` | — | no | Начальное состояние |
@@ -278,7 +278,7 @@ pnpm add @cloud-ru/ds-chips
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `TimeValue` | — | no | Значение по-умолчанию для uncontrolled. |
 | `disabled` | `boolean` | — | no | Отключён |
 | `dropDownClassName` | `string` | — | no |  |
@@ -304,7 +304,7 @@ pnpm add @cloud-ru/ds-chips
 |------|------|---------|----------|-------------|
 | `checked` | `boolean` | — | yes | Отмечен ли компонент |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Отключён |
 | `icon` | `ReactNode` | — | no | Иконка |
 | `label` | `string` | — | yes | Текст чипа |
@@ -325,7 +325,7 @@ pnpm add @cloud-ru/ds-chips
 | `className` | `string` | — | no | CSS-класс |
 | `content` | `((props: CustomContentRenderProps<any>) => ReactNode)` | — | no | Контент выпадающего меню |
 | `contentRender` | `((option: { label: ItemId; value?: ItemId; contentRenderProps?: ContentRenderProps; }) => ReactNode) \| undefined` | — | no | Кастомный рендер контента опции |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | no | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `defaultValue` | `ItemId \| Date \| TimeValue \| Range \| ItemId[]` | — | no | Начальное состояние Значение компонента по-умолчанию Значение по-умолчанию для uncontrolled. Значение компонента по умолчанию |

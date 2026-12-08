@@ -31,7 +31,7 @@ pnpm add @cloud-ru/ds-attachment
 |------|------|---------|----------|-------------|
 | `checked` | `boolean` | — | no | Состояние «выбран» (множественный выбор) |
 | `className` | `string` | — | no | CSS-класс корня |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | `fileExtension` | no | Описание |
 | `disabled` | `boolean` | — | no | Заблокировано |
 | `error` | `string` | — | no | Сообщение об ошибке |
@@ -56,7 +56,7 @@ pnpm add @cloud-ru/ds-attachment
 |------|------|---------|----------|-------------|
 | `checked` | `boolean` | — | no | Состояние «выбран» (множественный выбор) |
 | `className` | `string` | — | no | CSS-класс корня |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | `fileExtension` | no | Описание |
 | `disabled` | `boolean` | — | no | Заблокировано |
 | `error` | `string` | — | no | Сообщение об ошибке |
@@ -105,7 +105,7 @@ pnpm add @cloud-ru/ds-attachment
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
 | `data-size` | `string` | — | no | Только на wrapper-div для typography token-mapping; в TruncateString не пробрасывается. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `maxLines` | `number` | `1` | no |  |
 | `text` | `string` | — | no |  |
 

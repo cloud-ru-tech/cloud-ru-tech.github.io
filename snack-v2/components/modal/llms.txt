@@ -22,7 +22,7 @@ pnpm add @cloud-ru/ds-modal
 | `closeOnPopstate` | `boolean` | — | no | Закрытие при навигации по истории |
 | `container` | `ModalContainer` | — | no | Явный DOM-контейнер для `createPortal`; иначе `usePortalContext()` или `document.body`. |
 | `content` | `ReactNode` | — | no | Содержимое body (альтернатива `children`). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `ReactNode` | — | no | Произвольный футер. Приоритетнее `approveButton` / `cancelButton` / `additionalButton`. |
 | `footerActionsOrientation` | `horizontal \| vertical` | — | no | Ориентация кнопок футера. Применяется только при двух кнопках; игнорируется при заданном `footer`. По умолчанию 'vertical' на mobile, 'horizontal' на desktop. |
 | `heightAuto` | `boolean` | `true` | no | Растягивать по высоте в пределах контейнера |
@@ -33,7 +33,7 @@ pnpm add @cloud-ru/ds-modal
 | `mode` | `aggressive \| forced \| regular` | `regular` | no | Режим закрытия: Regular — overlay/Esc/кнопка; Aggressive — только кнопка; Forced — без кнопки и overlay/Esc. Aggressive и Forced размывают фон под подложкой. На mobile Aggressive запрещает закрытие кликом по подложке, Forced также отключает свайп. |
 | `onBackButtonClick` | `(() => void)` | — | no | Callback клика на back-кнопку (слева в шапке). Наличие callback'а авто-рендерит `Button view='function' icon={<ArrowLeftSVG />}`. |
 | `onClose` | `() => void` | — | yes | Колбэк закрытия |
-| `open` | `boolean` | `false` | no | Управление состоянием показан/не показан |
+| `open` | `boolean` | `false` | yes | Управление состоянием показан/не показан |
 | `rootClassName` | `string` | — | no | CSS-класс корневого слоя портала |
 | `slotAfterTitle` | `ReactNode` | — | no | Slot справа от title (например, `QuestionTooltip` из `@cloud-ru/ds-tooltip`). |
 | `subtitle` | `ReactNode` | — | no | Текстовая строка-подзаголовок под title (Figma `subtitleWrapper`). Рендерится на всех поверхностях. |
@@ -49,7 +49,7 @@ pnpm add @cloud-ru/ds-modal
 | `bodyPadding` | `boolean` | `true` | no | Горизонтальные паддинги body. При `false` контент идёт во всю ширину sheet'а (edge-to-edge) — для карт, изображений, списков без отступов. Соответствует Figma-оси `padding=false`. |
 | `className` | `string` | — | no | CSS-класс контейнера body. |
 | `content` | `ReactNode` | — | no | Содержимое body (альтернатива `children`). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLElement>` | — | no | Ссылка на скроллируемый контейнер body. |
 
 ### DialogFooter
@@ -59,7 +59,7 @@ pnpm add @cloud-ru/ds-modal
 | `approveButton` | `BottomSheetActionButton` | — | no | Основная кнопка. Задаёт штатную раскладку футера — вместо `children`. |
 | `cancelButton` | `BottomSheetActionButton` | — | no | Кнопка отмены. |
 | `className` | `string` | — | no | CSS-класс контейнера footer'а. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footerActionsOrientation` | `horizontal \| vertical` | — | no | Ориентация двух кнопок. По умолчанию вертикальная на mobile и горизонтальная на desktop. |
 
 ### DialogHeader
@@ -67,7 +67,7 @@ pnpm add @cloud-ru/ds-modal
 |------|------|---------|----------|-------------|
 | `actionButton` | `ReactNode` | — | no | Slot справа от headline-строки (любой `ReactNode`, обычно `Button` с иконкой). |
 | `className` | `string` | — | no | CSS-класс контейнера header'а. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `onBackButtonClick` | `(() => void)` | — | no | Callback клика на back-кнопку (слева в шапке). Наличие callback'а авто-рендерит `Button view='function' icon={<ArrowLeftSVG />}`. |
 | `slotAfterTitle` | `ReactNode` | — | no | Slot справа от title (например, `QuestionTooltip` из `@cloud-ru/ds-tooltip`). |
 | `slotSecondTitle` | `ReactNode` | — | no | Slot под подзаголовком — типично `SearchBar`, `SegmentControl` или `Filter`. Рендерится на обеих поверхностях: `secondWrapper` в мастере `bottomSheet`, `subHeadlineWrapper` в мастере `window` (modal / drawer). |
@@ -87,7 +87,7 @@ pnpm add @cloud-ru/ds-modal
 | `closeOnPopstate` | `boolean` | — | no | Закрытие при навигации по истории |
 | `container` | `ModalContainer` | — | no | Явный DOM-контейнер для `createPortal`; иначе `usePortalContext()` или `document.body`. |
 | `content` | `ReactNode` | — | no | Содержимое body (альтернатива `children`). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `ReactNode` | — | no | Произвольный футер. Приоритетнее `approveButton` / `cancelButton` / `additionalButton`. |
 | `footerActionsOrientation` | `horizontal \| vertical` | `vertical` | no | Ориентация кнопок футера. Применяется только при двух кнопках; игнорируется при заданном `footer`. По умолчанию 'vertical' на mobile, 'horizontal' на desktop. |
 | `heightAuto` | `boolean` | — | no | Растягивать по высоте в пределах контейнера |
@@ -98,7 +98,7 @@ pnpm add @cloud-ru/ds-modal
 | `mode` | `aggressive \| forced \| regular` | `regular` | no | Режим закрытия: Regular — overlay/Esc/кнопка; Aggressive — только кнопка; Forced — без кнопки и overlay/Esc. Aggressive и Forced размывают фон под подложкой. На mobile Aggressive запрещает закрытие кликом по подложке, Forced также отключает свайп. |
 | `onBackButtonClick` | `(() => void)` | — | no | Callback клика на back-кнопку (слева в шапке). Наличие callback'а авто-рендерит `Button view='function' icon={<ArrowLeftSVG />}`. |
 | `onClose` | `() => void` | — | yes | Колбэк закрытия |
-| `open` | `boolean` | `false` | no | Управление состоянием показан/не показан |
+| `open` | `boolean` | `false` | yes | Управление состоянием показан/не показан |
 | `rootClassName` | `string` | — | no | CSS-класс корневого слоя портала |
 | `slotAfterTitle` | `ReactNode` | — | no | Slot справа от title (например, `QuestionTooltip` из `@cloud-ru/ds-tooltip`). |
 | `subtitle` | `ReactNode` | — | no | Текстовая строка-подзаголовок под title (Figma `subtitleWrapper`). Рендерится на всех поверхностях. |
@@ -118,7 +118,7 @@ pnpm add @cloud-ru/ds-modal
 | `closeOnPopstate` | `boolean` | — | no | Закрытие при навигации по истории |
 | `container` | `ModalContainer` | — | no | Явный DOM-контейнер для `createPortal`; иначе `usePortalContext()` или `document.body`. |
 | `content` | `ReactNode` | — | no | Содержимое body (альтернатива `children`). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `ReactNode` | — | no | Произвольный футер. Приоритетнее `approveButton` / `cancelButton` / `additionalButton`. |
 | `footerActionsOrientation` | `horizontal \| vertical` | — | no | Ориентация кнопок футера. Применяется только при двух кнопках; игнорируется при заданном `footer`. По умолчанию 'vertical' на mobile, 'horizontal' на desktop. |
 | `heightAuto` | `boolean` | — | no | Растягивать по высоте в пределах контейнера |
@@ -152,7 +152,7 @@ pnpm add @cloud-ru/ds-modal
 | `bodyPadding` | `boolean` | `true` | no | Горизонтальные паддинги body. При `false` контент идёт во всю ширину sheet'а (edge-to-edge) — для карт, изображений, списков без отступов. Соответствует Figma-оси `padding=false`. |
 | `className` | `string` | — | no | CSS-класс контейнера body. |
 | `content` | `ReactNode` | — | no | Содержимое body (альтернатива `children`). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLElement>` | — | no | Ссылка на скроллируемый контейнер body. |
 
 ### ModalCustom
@@ -162,7 +162,7 @@ pnpm add @cloud-ru/ds-modal
 | `className` | `string` | — | no | CSS-класс окна |
 | `closeOnPopstate` | `boolean` | — | no | Закрытие при навигации по истории |
 | `container` | `ModalContainer` | — | no | Явный DOM-контейнер для `createPortal`; иначе `usePortalContext()` или `document.body`. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `heightAuto` | `boolean` | — | no | Растягивать по высоте в пределах контейнера |
 | `lockScroll` | `boolean` | `true` | no | Блокировать прокрутку вне модального окна. `false` позволяет передать управление внешнему оверлею. |
 | `mode` | `aggressive \| forced \| regular` | `MODE.Regular` | no | Режим закрытия: Regular — overlay/Esc/кнопка; Aggressive — только кнопка; Forced — без кнопки и overlay/Esc. Aggressive и Forced размывают фон под подложкой. На mobile Aggressive запрещает закрытие кликом по подложке, Forced также отключает свайп. |

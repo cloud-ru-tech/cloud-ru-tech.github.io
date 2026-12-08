@@ -25,7 +25,7 @@ pnpm add @cloud-ru/ds-link
 |------|------|---------|----------|-------------|
 | `appearance` | `blue \| green \| invertNeutral \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | `primary` | no | Семантический цвет |
 | `as` | `ComponentType \| ElementType` | `'a'` | no | Полиморфный компонент.  Оформить переданный компонент или html элемент в стиль ссылки.  Список атрибутов, которые переданный компонент должен принять: <br/> - `className` <br/> - `data-size` <br/> - `data-text-mode` <br/> - `data-appearance` <br/> - `data-inside-text` |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `any` | — | no | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `insideText` | `boolean` | `false` | no | Находится ли ссылка внутри текста (и можно ли её переносить) |
 | `label` | `string` | — | no | Текст ссылки |

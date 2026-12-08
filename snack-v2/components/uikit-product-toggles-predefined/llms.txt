@@ -29,7 +29,7 @@ pnpm add @cloud-ru/ds-uikit-product-toggles-predefined
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Основной текст под заголовком |
 | `disabled` | `boolean` | `false` | no | Заблокированное состояние: интерактив отключён |
 | `emblem` | `Emblem` | — | no | Ведущая эмблема. Передаются только параметры — сам `IconPredefined` встроен в компонент; `size` эмблемы выводится из `size` карточки. По умолчанию `background: true` и `shape: 'squared'`, как в макете. |
@@ -59,7 +59,7 @@ pnpm add @cloud-ru/ds-uikit-product-toggles-predefined
 | `breakpoint` | `number` | — | no | Минимальная ширина карточки для горизонтальной раскладки (px) |
 | `children` | `ReactNode` | — | no | Дочерние карточки `ToggleCard` |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string \| string[]` | — | no | Начальное состояние |
 | `gap` | `l \| m \| s` | — | no | Расстояние между карточками |
 | `onChange` | `((value: string) => void) \| ((value: string[]) => void) \| undefined` | — | no | Controlled обработчик измения состояния |

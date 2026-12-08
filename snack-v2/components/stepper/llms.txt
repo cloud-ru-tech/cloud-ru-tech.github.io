@@ -21,7 +21,7 @@ pnpm add @cloud-ru/ds-stepper
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no | data-test-id |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hideTailLine` | `boolean` | — | no | Скрыть хвост-линию: нужно сторям, которые показывают шаг в отрыве от ряда |
 | `step` | `StepViewData` | — | yes | Данные шага для отображения |
 
@@ -31,7 +31,7 @@ pnpm add @cloud-ru/ds-stepper
 | `allowFreeNavigation` | `boolean` | `false` | no | Позволяет свободно переключаться между разными шагами без валидации |
 | `children` | `(params: StepperApi) => ReactElement<any, string \| JSXElementConstructor<any>>` | — | yes | Render function. Принимает `stepper` — JSX-элемент степпера, а также api: `goNext`, `goPrev`, `resetValidation`, `setValidator`, `isCompleted`, `currentStepIndex`, `stepCount`. |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no | data-test-id |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultCurrentStepIndex` | `number` | `0` | no | Индекс текущего шага по-дефолту |
 | `onChangeCurrentStep` | `((newValue: number, prevValue: number) => void)` | — | no | Колбек смены текущего степа |
 | `onCompleteChange` | `((isCompleted: boolean) => void)` | — | no | Колбек изменения завершённости |
@@ -41,7 +41,7 @@ pnpm add @cloud-ru/ds-stepper
 ### MobileStep
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no | data-test-id |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `step` | `StepViewData` | — | yes | Данные шага для отображения |
 
 ### MobileStepper
@@ -50,7 +50,7 @@ pnpm add @cloud-ru/ds-stepper
 | `allowFreeNavigation` | `boolean` | `false` | no | Позволяет свободно переключаться между разными шагами без валидации |
 | `children` | `(params: StepperApi) => ReactElement<any, string \| JSXElementConstructor<any>>` | — | yes | Render function. Принимает `stepper` — JSX-элемент степпера, а также api: `goNext`, `goPrev`, `resetValidation`, `setValidator`, `isCompleted`, `currentStepIndex`, `stepCount`. |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no | data-test-id |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultCurrentStepIndex` | `number` | `0` | no | Индекс текущего шага по-дефолту |
 | `onChangeCurrentStep` | `((newValue: number, prevValue: number) => void)` | — | no | Колбек смены текущего степа |
 | `onCompleteChange` | `((isCompleted: boolean) => void)` | — | no | Колбек изменения завершённости |
@@ -70,7 +70,7 @@ pnpm add @cloud-ru/ds-stepper
 | `allowFreeNavigation` | `boolean` | — | no | Позволяет свободно переключаться между разными шагами без валидации |
 | `children` | `(params: StepperApi) => ReactElement<any, string \| JSXElementConstructor<any>>` | — | yes | Render function. Принимает `stepper` — JSX-элемент степпера, а также api: `goNext`, `goPrev`, `resetValidation`, `setValidator`, `isCompleted`, `currentStepIndex`, `stepCount`. |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no | data-test-id |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultCurrentStepIndex` | `number` | — | no | Индекс текущего шага по-дефолту |
 | `onChangeCurrentStep` | `((newValue: number, prevValue: number) => void)` | — | no | Колбек смены текущего степа |
 | `onCompleteChange` | `((isCompleted: boolean) => void)` | — | no | Колбек изменения завершённости |

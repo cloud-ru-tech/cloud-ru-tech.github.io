@@ -28,7 +28,7 @@ pnpm add @cloud-ru/ds-ai-field-notice
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<AiFieldBannerLayoutDefaults>>>` | — | no | Override mobile-дефолтов адаптива баннера для этого инстанса (deep-merge поверх `AI_FIELD_BANNER_LAYOUT_PRESETS`). |
 | `onActionClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Обработчик клика по кнопке действия. Не используется при `variant='queue'`. |
 | `queue` | `AiQueueProps` | — | yes | Пропсы `AiQueue`. Только при `variant='queue'`. |

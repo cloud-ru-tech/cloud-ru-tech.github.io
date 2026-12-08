@@ -30,7 +30,7 @@ pnpm add @cloud-ru/ds-uikit-product-switch-row
 |------|------|---------|----------|-------------|
 | `checked` | `boolean` | — | no | Состояние переключателя (controlled) |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | — | no | Начальное состояние переключателя (uncontrolled) |
 | `description` | `string` | — | no | Дополнительное описание под заголовком |
 | `disableTitleTruncate` | `boolean` | `false` | no | Отключить truncation заголовка |

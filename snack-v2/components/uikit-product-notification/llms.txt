@@ -31,7 +31,7 @@ pnpm add @cloud-ru/ds-uikit-product-notification
 | `actions` | `Action[]` | — | no | Дополнительные действия у карточки |
 | `appearance` | `default \| error \| success \| warning` | `default` | no | Тип уведомления |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `date` | `string` | — | yes | Дата уведомления |
 | `description` | `ReactNode` | — | no | Описание уведомления — вторичный текст под заголовком |
 | `groupItemRender` | `((props: GroupItemRenderProps) => ReactNode)` | — | no | Рендер-функция заголовка группы вместо дефолтной разметки `Separator`. Не задана — заголовок/разделитель рисуются как раньше. |
@@ -61,14 +61,14 @@ pnpm add @cloud-ru/ds-uikit-product-notification
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 
 ### NotificationCardStack
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `actions` | `Action[]` | — | no | Список действий в выпадающем меню |
 | `children` | `Iterable<ReactNode>` | — | yes | Карточки в стопке, видна первая карточка, остальные схлопываются под нее. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | — | no | Состояние открыт/закрыт по умолчанию |
 | `groupItemRender` | `((props: GroupItemRenderProps) => ReactNode)` | — | no | Рендер-функция заголовка группы вместо дефолтной разметки `Separator`. Не задана — заголовок/разделитель рисуются как раньше. |
 | `itemRender` | `((props: ItemRenderProps) => ReactNode)` | — | no | Рендер-функция оболочки строки вместо дефолтной разметки `BaseItem`. Не задана — строка рисуется как раньше. `itemWrapRender` по-прежнему оборачивает результат. |
@@ -88,7 +88,7 @@ pnpm add @cloud-ru/ds-uikit-product-notification
 | `closeOnPopstate` | `boolean` | — | no | Закрывать дровер при перемещении по истории браузера |
 | `container` | `string \| HTMLElement` | — | no | Контейнер в котором будет рендерится Drawer. По-умолчанию - body |
 | `content` | `ReactNode` | — | no | Контент для отрисовки (e.g NotificationCard \| NotificationPanel.Blank) |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `loading` | `boolean` | — | no | Состояние загрузки |
 | `onClose` | `() => void` | — | yes | Колбэк закрытия |
 | `open` | `boolean` | — | yes | Управление состоянием показан/не показан. |
@@ -131,7 +131,7 @@ pnpm add @cloud-ru/ds-uikit-product-notification
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Дополнительный класс |
 | `content` | `ReactNode` | — | no | Подзаголовок |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `IconPredefinedProps` | — | no | Иконка |
 | `title` | `string` | — | no | Заголовок |
 
@@ -145,7 +145,7 @@ pnpm add @cloud-ru/ds-uikit-product-notification
 |------|------|---------|----------|-------------|
 | `children` | `ReactNode` | — | yes | Содержимое группы |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `title` | `string` | — | yes | Заголовок группы |
 
 ### NotificationPanelSettings

@@ -28,7 +28,7 @@ pnpm add @cloud-ru/ds-uikit-product-load-status
 |------|------|---------|----------|-------------|
 | `appearanceByProgress` | `ProgressLimitList` | `[   { appearance: 'green', condition: PROGRESS_LIMIT_CONDITION.Lte, limit: 70 },   { appearance: 'yellow', condition: PROGRESS_LIMIT_CONDITION.Lte, limit: 90 },   { appearance: 'red', condition: PROGRESS_LIMIT_CONDITION.Lte, limit: 100 }, ] satisfies ProgressLimitList` | no | Правила смены цвета полосы в зависимости от `progress`; при `showError` игнорируются |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `hint` | `string` | — | no | Подсказка под полосой прогресса |
 | `label` | `string` | — | no | Заголовок строки загрузки |
 | `progress` | `number` | — | yes | Процент загрузки от 0 до 100 |

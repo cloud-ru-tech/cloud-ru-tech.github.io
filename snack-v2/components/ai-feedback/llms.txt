@@ -29,7 +29,7 @@ pnpm add @cloud-ru/ds-ai-feedback
 |------|------|---------|----------|-------------|
 | `checked` | `boolean` | — | no | Ответ отмечен как плохой. |
 | `comment` | `string` | — | no | Текст комментария. |
-| `data-test-id` | `string` | `ai-feedback-dislike` | no | Идентификатор для тестов. |
+| `data-test-id` | `string` | `ai-feedback-dislike` | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | `false` | no | Начальная отметка. |
 | `defaultComment` | `string` | — | no | Начальный текст комментария. |
 | `defaultOpen` | `boolean` | `false` | no | Начальное состояние формы. |
@@ -58,7 +58,7 @@ pnpm add @cloud-ru/ds-ai-feedback
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Дополнительный класс корня формы. |
 | `comment` | `string` | — | no | Текст комментария. |
-| `data-test-id` | `string` | `ai-feedback-dislike-form` | no | Идентификатор для тестов. |
+| `data-test-id` | `string` | `ai-feedback-dislike-form` | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultComment` | `string` | — | no | Начальный текст комментария. |
 | `defaultReason` | `string` | — | no | Начальный выбранный `id` из `reasons`. |
 | `onCommentChange` | `((comment: string) => void)` | — | no | Вызывается при изменении комментария. |

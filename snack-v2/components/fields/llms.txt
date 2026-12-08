@@ -22,7 +22,7 @@ pnpm add @cloud-ru/ds-fields
 | `background` | `boolean` | `true` | no | Фон поля (acrylic). |
 | `caption` | `string` | — | no | Вторичная подпись справа |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | `field-color` | no |  |
+| `data-test-id` | `string` | `field-color` | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим). |
 | `disabled` | `boolean` | `false` | no | Поле выключено Является ли поле деактивированным |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -90,7 +90,7 @@ pnpm add @cloud-ru/ds-fields
 | `background` | `boolean` | `true` | no | Фон поля (acrylic) |
 | `caption` | `string` | — | no | Вторичная подпись справа |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | no | Поле выключено Является ли поле деактивированным |
 | `elementAfter` | `FieldElementSlot` | — | no | Слот справа (кнопка / селект с опциональным выпадающим списком) |
@@ -144,9 +144,10 @@ pnpm add @cloud-ru/ds-fields
 #### Related types
 - `ButtonSize` = `l | m | s`
 - `ChildrenFunction` (alias)
+- `DroplistAdaptiveProps` (interface)
 - `DroplistListProps` (alias)
+- `DroplistMobileSlots` (interface)
 - `EmptyState` (interface)
-- `FieldElementButtonProps` (interface)
 - `FieldElementSlot` (interface)
 - `FieldLayoutPresets` (interface)
 - `FieldLength` (interface)
@@ -161,7 +162,6 @@ pnpm add @cloud-ru/ds-fields
 - `Trigger` = `click | clickAndFocusVisible | focus | focusVisible | hover | hoverAndFocus | hoverAndFocusVisible`
 - `Type` = `email | number | password | tel | text | url`
 - `ValidationState` = `default | error | success | warning`
-- `Variant` = `after | before`
 
 ### FieldDate
 | Prop | Type | Default | Required | Description |
@@ -173,7 +173,7 @@ pnpm add @cloud-ru/ds-fields
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
 | `closeOnApply` | `boolean` | — | no | Закрыть dropdown после нажатия Apply. |
 | `closeOnPopstate` | `boolean` | — | no | Закрывать ли поповер при переходе по истории браузера |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `DateValue \| DateRangeValue` | — | no | Неуправляемое значение по умолчанию |
 | `disabled` | `boolean` | — | no | Поле выключено Деактивировано |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -234,7 +234,7 @@ pnpm add @cloud-ru/ds-fields
 |------|------|---------|----------|-------------|
 | `action` | `ReactNode` | — | yes | Содержимое (иконка и т.д.) |
 | `className` | `string` | — | no | CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер) |
-| `data-test-id` | `string` | — | no | data-test-id кнопки-слота |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Деактивировано |
 | `loading` | `boolean` | `false` | no | Состояние загрузки |
 | `onClick` | `(() => void)` | — | no | Обработчик клика |
@@ -250,7 +250,7 @@ pnpm add @cloud-ru/ds-fields
 |------|------|---------|----------|-------------|
 | `action` | `ReactNode` | — | yes | Содержимое (иконка и т.д.) |
 | `className` | `string` | — | no | CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер) |
-| `data-test-id` | `string` | — | no | data-test-id кнопки-слота |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Деактивировано |
 | `droplist` | `FieldElementDroplistProps` | — | yes | Параметры встроенного выпадающего списка |
 | `loading` | `boolean` | — | no | Состояние загрузки |
@@ -270,7 +270,7 @@ pnpm add @cloud-ru/ds-fields
 | `background` | `boolean` | `true` | no | Фон поля (acrylic) |
 | `caption` | `string` | — | no | Вторичная подпись справа |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultHidden` | `boolean` | `true` | no | Начальное состояние маскирования (uncontrolled-режим). Кнопка «глаз» переключает маскирование сама; `hidden` для этого передавать не нужно. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | no | Поле выключено Является ли поле деактивированным |
@@ -337,7 +337,7 @@ pnpm add @cloud-ru/ds-fields
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
 | `closeDroplistOnItemClick` | `boolean` | `true false` | no | Закрывать дроплист после клика на айтем. |
 | `closeOnPopstate` | `boolean` | — | no | Закрывать ли поповер при переходе по истории браузера |
-| `data-test-id` | `string` | — | no | Тестовый id корня |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | no | Флаг «ошибка загрузки данных» — при `true` дроплист рендерит `errorDataState` вместо списка (для асинхронной подгрузки с провалившимся запросом). |
 | `dataFiltered` | `boolean` | — | no | Флаг «список отфильтрован» — при `true` и пустом результате дроплист рендерит `noResultsState`. По умолчанию выводится из строки поиска (`searchable` + ввод). |
 | `defaultValue` | `ItemId \| ItemId[]` | — | no | Неуправляемое значение по умолчанию. Пустая строка трактуется как «значение не выбрано». Неуправляемые значения по умолчанию |
@@ -401,7 +401,6 @@ pnpm add @cloud-ru/ds-fields
 - `BarHideStrategy` = `leave | move | never | scroll`
 - `BaseItemWithoutNonGroup` (interface)
 - `ChildrenFunction` (alias)
-- `CommonGroupItem` (interface)
 - `EmptyStateProps` (interface)
 - `FieldLayoutPresets` (interface)
 - `FieldLength` (interface)
@@ -424,7 +423,7 @@ pnpm add @cloud-ru/ds-fields
 | `background` | `boolean` | `true` | no | Acrylic-фон поля |
 | `children` | `ReactNode` | — | yes | Контент поля (input / scroll / редактор). Рендерится в fieldContainer между header и footer. |
 | `className` | `string` | — | no | CSS-класс оболочки (fieldWrapper) |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Поле выключено |
 | `focusVisible` | `boolean` | — | no | Виден ли клавиатурный фокус (управляется потребителем по `:focus-visible` контента) |
 | `footer` | `ReactNode` | — | no | Ряд элементов под контентом (действия, счётчик) |
@@ -449,7 +448,7 @@ pnpm add @cloud-ru/ds-fields
 | `background` | `boolean` | `true` | no | Фон поля (acrylic) |
 | `caption` | `string` | — | no | Вторичная подпись справа |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `SliderValue` | — | no | Начальное значение (uncontrolled-режим). По умолчанию `min` (или `[min, max]` при `range`). |
 | `disabled` | `boolean` | — | no | Поле выключено |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -510,7 +509,7 @@ pnpm add @cloud-ru/ds-fields
 | `caption` | `string` | — | no | Вторичная подпись справа |
 | `clampTooltipText` | `{ min?: ((value: number) => string); max?: ((value: number) => string); } \| undefined` | `{ min: 'Значение должно быть больше либо равно {value}', max: 'Значение должно быть меньше либо равно {value}' }` | no | Тексты тултипа клампа (показывается на 2с после blur с выходом за `min`/`max`). |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `number` | — | no | Начальное значение (uncontrolled-режим). По умолчанию выводится из `min`/`max`. |
 | `disabled` | `boolean` | — | no | Поле выключено |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -564,7 +563,7 @@ pnpm add @cloud-ru/ds-fields
 | `background` | `boolean` | `true` | no | Фон поля (acrylic) |
 | `caption` | `string` | — | no | Вторичная подпись справа |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | no | Поле выключено Является ли поле деактивированным |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -628,7 +627,7 @@ pnpm add @cloud-ru/ds-fields
 | `background` | `boolean` | `true` | no | Фон поля (acrylic) |
 | `caption` | `string` | — | no | Вторичная подпись справа |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | — | no | Поле выключено |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -685,7 +684,7 @@ pnpm add @cloud-ru/ds-fields
 | `caption` | `string` | — | no | Вторичная подпись справа |
 | `className` | `string` | — | no | CSS-класс CSS-класс корня `FieldDecorator` |
 | `closeOnApply` | `boolean` | `true` | no | Закрыть picker после Apply. |
-| `data-test-id` | `string` | `field-time` | no |  |
+| `data-test-id` | `string` | `field-time` | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `TimeValue` | — | no | Дефолтное значение для uncontrolled-режима |
 | `disabled` | `boolean` | — | no | Поле выключено Отключено |
 | `error` | `string` | — | no | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |

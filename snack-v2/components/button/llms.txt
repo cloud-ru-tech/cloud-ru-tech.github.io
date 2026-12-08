@@ -19,7 +19,7 @@ pnpm add @cloud-ru/ds-button
 | `as` | `ElementType` | — | no | Элемент или компонент для рендера: 'button' \| 'a' \| ComponentType (например Link из react-router-dom) |
 | `className` | `string` | — | no | Дополнительный класс |
 | `counter` | `Omit<CounterProps, "size">` | — | no | Пропсы для counter. `appearance` можно задать явно (по умолчанию наследуется от appearance кнопки). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Отключена |
 | `fullWidth` | `boolean` | `false` | no | На всю ширину |
 | `icon` | `ReactNode` | — | no | Иконка |
@@ -55,7 +55,7 @@ _Нет публичных пропсов._
 | `break` | `boolean` | `false` | no | Перенос на новую строку при нехватке места |
 | `centered` | `boolean` | `false` | no | Центрирование по горизонтали |
 | `className` | `string` | — | no | Дополнительный класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `filled` | `boolean` | `false` | no | Заливка контейнера |
 | `primaryAction` | `ActionProps` | — | no | Основное действие (filled) |
 | `renderAction` | `((button: ReactNode, slot: ButtonGroupActionSlot) => ReactNode)` | — | no | Обёртка каждой кнопки. Получает готовый `<Button>` и слот действия (`primary`/`secondary`/`tertiary`) и возвращает узел, который встанет на место кнопки. Позволяет обернуть кнопку в `Tooltip` на стороне потребителя (сам `@cloud-ru/ds-button` не зависит от `@cloud-ru/ds-tooltip`). Чтобы не ломать раскладку `filled`, обёртка не должна добавлять лишний DOM-узел между группой и кнопкой (`Tooltip` — с `disableSpanWrapper`). |

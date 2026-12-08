@@ -1,1 +1,0 @@
-import{r as e,t}from"./PromoTagPredefined.D-kLRm4I.js";import{t as n}from"./jsx-runtime.C6pM4YaU.js";var r=n();function i(){return(0,r.jsx)(t,{variant:e.FreeTier})}export{i as FreeTier};

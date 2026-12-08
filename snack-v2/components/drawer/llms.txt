@@ -23,7 +23,7 @@ pnpm add @cloud-ru/ds-drawer
 | `container` | `string \| HTMLElement` | — | no | Контейнер в котором будет рендерится Drawer. По-умолчанию - body |
 | `content` | `ReactNode` | — | no | Содержимое body (альтернатива `children`). |
 | `contentRef` | `Ref<HTMLElement>` | — | no | Ссылка на скроллируемый контейнер контента (например, для дозагрузки по скроллу). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disableMotions` | `boolean` | `false` | no | Отключить анимации |
 | `footer` | `(ReactElement<any, string \| JSXElementConstructor<any>> & (string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<...> \| ReactPortal \| null))` | — | no | Футер Произвольный футер. Приоритетнее `approveButton` / `cancelButton` / `additionalButton`. |
 | `footerActionsOrientation` | `horizontal \| vertical` | — | no | Ориентация кнопок футера. Применяется только при двух кнопках; игнорируется при заданном `footer`. По умолчанию 'vertical' на mobile, 'horizontal' на desktop. |
@@ -58,7 +58,7 @@ pnpm add @cloud-ru/ds-drawer
 | `bodyPadding` | `boolean` | `true` | no | Горизонтальные паддинги body. При `false` контент идёт во всю ширину sheet'а (edge-to-edge) — для карт, изображений, списков без отступов. Соответствует Figma-оси `padding=false`. |
 | `className` | `string` | — | no | CSS-класс контейнера body. |
 | `content` | `ReactNode` | — | no | Содержимое body (альтернатива `children`). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLElement>` | — | no | Ссылка на скроллируемый контейнер body. |
 
 ### DialogFooter
@@ -68,7 +68,7 @@ pnpm add @cloud-ru/ds-drawer
 | `approveButton` | `BottomSheetActionButton` | — | no | Основная кнопка. Задаёт штатную раскладку футера — вместо `children`. |
 | `cancelButton` | `BottomSheetActionButton` | — | no | Кнопка отмены. |
 | `className` | `string` | — | no | CSS-класс контейнера footer'а. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footerActionsOrientation` | `horizontal \| vertical` | — | no | Ориентация двух кнопок. По умолчанию вертикальная на mobile и горизонтальная на desktop. |
 
 ### DialogHeader
@@ -76,7 +76,7 @@ pnpm add @cloud-ru/ds-drawer
 |------|------|---------|----------|-------------|
 | `actionButton` | `ReactNode` | — | no | Slot справа от headline-строки (любой `ReactNode`, обычно `Button` с иконкой). |
 | `className` | `string` | — | no | CSS-класс контейнера header'а. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `onBackButtonClick` | `(() => void)` | — | no | Callback клика на back-кнопку (слева в шапке). Наличие callback'а авто-рендерит `Button view='function' icon={<ArrowLeftSVG />}`. |
 | `slotAfterTitle` | `ReactNode` | — | no | Slot справа от title (например, `QuestionTooltip` из `@cloud-ru/ds-tooltip`). |
 | `slotSecondTitle` | `ReactNode` | — | no | Slot под подзаголовком — типично `SearchBar`, `SegmentControl` или `Filter`. Рендерится на обеих поверхностях: `secondWrapper` в мастере `bottomSheet`, `subHeadlineWrapper` в мастере `window` (modal / drawer). |
@@ -98,7 +98,7 @@ pnpm add @cloud-ru/ds-drawer
 | `container` | `string \| HTMLElement` | — | no | Контейнер в котором будет рендерится Drawer. По-умолчанию - body |
 | `content` | `ReactNode` | — | no | Содержимое body (альтернатива `children`). |
 | `contentRef` | `Ref<HTMLElement>` | — | no | Ссылка на скроллируемый контейнер контента (например, для дозагрузки по скроллу). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disableMotions` | `boolean` | `false` | no | Отключить анимации |
 | `footer` | `(ReactElement<any, string \| JSXElementConstructor<any>> & (string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<...> \| ReactPortal \| null))` | — | no | Футер Произвольный футер. Приоритетнее `approveButton` / `cancelButton` / `additionalButton`. |
 | `footerActionsOrientation` | `horizontal \| vertical` | — | no | Ориентация кнопок футера. Применяется только при двух кнопках; игнорируется при заданном `footer`. По умолчанию 'vertical' на mobile, 'horizontal' на desktop. |
@@ -141,7 +141,7 @@ pnpm add @cloud-ru/ds-drawer
 | `bodyPadding` | `boolean` | `true` | no | Горизонтальные паддинги body. При `false` контент идёт во всю ширину sheet'а (edge-to-edge) — для карт, изображений, списков без отступов. Соответствует Figma-оси `padding=false`. |
 | `className` | `string` | — | no | CSS-класс контейнера body. |
 | `content` | `ReactNode` | — | no | Содержимое body (альтернатива `children`). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLElement>` | — | no | Ссылка на скроллируемый контейнер body. |
 
 ### DrawerCustom
@@ -151,7 +151,7 @@ pnpm add @cloud-ru/ds-drawer
 | `className` | `string` | — | no | CSS-класс для элемента с контентом |
 | `closeOnPopstate` | `boolean` | — | no | Закрывать дровер при перемещении по истории браузера |
 | `container` | `string \| HTMLElement` | — | no | Контейнер в котором будет рендерится Drawer. По-умолчанию - body |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disableMotions` | `boolean` | `false` | no | Отключить анимации |
 | `footer` | `ReactElement<any, string \| JSXElementConstructor<any>>` | — | no | Футер |
 | `heightAuto` | `boolean` | `false` | no | Высота панели по контенту (только при `position: "top" \| "bottom"`). |
@@ -189,7 +189,7 @@ pnpm add @cloud-ru/ds-drawer
 | `container` | `string \| HTMLElement` | — | no | Контейнер в котором будет рендерится Drawer. По-умолчанию - body |
 | `content` | `ReactNode` | — | no | Содержимое body (альтернатива `children`). |
 | `contentRef` | `Ref<HTMLElement>` | — | no | Ссылка на скроллируемый контейнер контента (например, для дозагрузки по скроллу). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disableMotions` | `boolean` | `false` | no | Отключить анимации |
 | `footer` | `(ReactElement<any, string \| JSXElementConstructor<any>> & (string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<...> \| ReactPortal \| null))` | — | no | Футер Произвольный футер. Приоритетнее `approveButton` / `cancelButton` / `additionalButton`. |
 | `footerActionsOrientation` | `horizontal \| vertical` | `vertical` | no | Ориентация кнопок футера. Применяется только при двух кнопках; игнорируется при заданном `footer`. По умолчанию 'vertical' на mobile, 'horizontal' на desktop. |

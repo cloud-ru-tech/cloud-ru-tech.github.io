@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";var t;function n(){return(n=e((()=>{t={noAccessInfoBlock:`no-access-info-block`,noAccessLockIcon:`no-access-lock-icon`,emptyBlockInfoBlockInfoBlock:`empty-block-info-block-info-block`,noAccessBlock:`no-access-block`,noAccess:{serviceName:`no-access__service-name`}}})))()}export{n,t};
+//# sourceMappingURL=constants-BSou-7Dd.js.map

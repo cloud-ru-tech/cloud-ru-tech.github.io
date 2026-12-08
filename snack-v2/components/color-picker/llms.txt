@@ -27,7 +27,7 @@ pnpm add @cloud-ru/ds-color-picker
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `alpha` | `boolean` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no |  |
 | `gradient` | `string` | — | yes |  |
 | `max` | `number` | `100` | no |  |
@@ -44,7 +44,7 @@ pnpm add @cloud-ru/ds-color-picker
 | `autoApply` | `boolean` | `true` | no | Применять изменения автоматически. Если `false` — появляются кнопки Cancel/Apply. По умолчанию `true` — без футера (паритет с Figma colorPicker, где Cancel/Apply нет). |
 | `availableModes` | `ColorMode[]` | `['hex', 'hsv', 'rgb']` | no | Какие цветовые модели доступны переключателю. |
 | `className` | `string` | — | no | CSS-класс корневого элемента. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `onChange` | `((rawColor: RawColor) => void)` | — | no | Колбек на изменение значения. Вызывается на каждое изменение если `autoApply`, иначе только по нажатию Apply. |
 | `size` | `l \| m \| s` | `m` | no | Размер компонента. |
 | `value` | `Color` | — | no | Текущее значение цвета. Если задано — компонент синхронизируется с ним при изменении. |
@@ -63,7 +63,7 @@ pnpm add @cloud-ru/ds-color-picker
 ### FieldAlphaColor
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `onChange` | `(color: Color) => void` | — | yes |  |
 | `rgba` | `RgbaColor` | — | yes |  |
 | `size` | `l \| m \| s` | — | no |  |
@@ -72,7 +72,7 @@ pnpm add @cloud-ru/ds-color-picker
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no |  |
 | `error` | `boolean` | — | no |  |
 | `inputType` | `number \| text` | `number` | no |  |

@@ -21,7 +21,7 @@ pnpm add @cloud-ru/ds-ai-suggestion
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Дополнительный CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultExpanded` | `boolean` | `false` | no | Uncontrolled — initial expanded |
 | `disabled` | `boolean` | `false` | no | Блокирует взаимодействие |
 | `expanded` | `boolean` | — | no | Controlled — раскрыт (Figma: Activated=On) |
@@ -65,7 +65,7 @@ pnpm add @cloud-ru/ds-ai-suggestion
 |------|------|---------|----------|-------------|
 | `appearance` | `neutral \| primary` | `neutral` | no | Внешний вид (Figma: Primary On/Off) |
 | `className` | `string` | — | no | Дополнительный CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Блокирует взаимодействие |
 | `icon` | `ReactNode` | — | no | Иконка слева от текста |
 | `label` | `string` | `Label text` | no | Текст подсказки |

@@ -39,7 +39,7 @@ pnpm add @cloud-ru/ds-toolbar
 |------|------|---------|----------|-------------|
 | `actions` | `BulkAction[]` | `[]` | no | Список массовых действий |
 | `checked` | `boolean` | — | no | Значение чекбокса |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `indeterminate` | `boolean` | — | no | Состояние частичного выбора |
 | `onCheck` | `(() => void)` | — | no | Колбек смены значения чекбокса |
 | `resizingContainerRef` | `RefObject<HTMLDivElement>` | — | no |  |
@@ -72,7 +72,7 @@ pnpm add @cloud-ru/ds-toolbar
 ### DataView
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `compact \| list` | `list` | no |  |
 | `items` | `Segment<DataViewValue>[]` | `[   { value: DATA_VIEW_VALUE.List, label: '', icon: <ViewTableSVG /> },   { value: DATA_VIEW_VALUE.Compact, label: '', icon: <ViewCardSVG /> }, ]` | no |  |
 | `onChange` | `((value: DataViewValue) => void)` | — | no |  |
@@ -81,7 +81,7 @@ pnpm add @cloud-ru/ds-toolbar
 ### FilterButton
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `numberOfFilters` | `number` | — | no | Количество активных фильтров для отображения в counter |
 | `onOpenChange` | `(open: boolean) => void` | — | yes | Колбек смены состояния открытия строки фильтров |
 | `open` | `boolean` | — | yes | Открыта ли строка фильтров |
@@ -102,13 +102,13 @@ pnpm add @cloud-ru/ds-toolbar
 ### MoreActions
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `moreActions` | `Action[]` | — | yes | Элементы выпадающего списка кнопки с действиями |
 
 ### Search
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `loading` | `boolean` | — | no |  |
 | `onChange` | `(value: string) => void` | — | yes |  |
 | `onSubmit` | `((value: string) => void)` | — | no |  |
@@ -131,7 +131,7 @@ pnpm add @cloud-ru/ds-toolbar
 | `bulkActions` | `BulkAction[]` | — | no | Список массовых действий |
 | `checked` | `boolean` | — | no | Значение чекбокса |
 | `className` | `string` | — | no | Класснейм |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dataView` | `ToolbarDataViewProps` | — | no | Переключатель вида данных — SegmentControl (showDataView в Figma) |
 | `filterRow` | `FilterRow<TState>` | — | no |  |
 | `indeterminate` | `boolean` | — | no | Состояние частичного выбора |

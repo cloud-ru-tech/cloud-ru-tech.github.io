@@ -39,7 +39,7 @@ pnpm add @cloud-ru/ds-uikit-product-upload-files
 | `accept` | `UploadFilesAcceptItem[]` | `[{ extention: '*' }]` | no | Допустимые типы файлов с иконкой для каждого расширения |
 | `attachmentClassname` | `string` | — | no | CSS-класс прикрепленного файла |
 | `className` | `string` | — | no | CSS-класс корня |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `UploadFileItem<unknown>[]` | — | no | Начальное значение |
 | `disabled` | `boolean` | `false` | no | Заблокировано |
 | `error` | `string` | — | no | Ошибка формы (например required из RHF) |

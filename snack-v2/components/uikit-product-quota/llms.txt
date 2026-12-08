@@ -67,7 +67,7 @@ pnpm add @cloud-ru/ds-uikit-product-quota
 |------|------|---------|----------|-------------|
 | `buttonProps` | `Pick<ButtonProps, "className" \| "view" \| "label" \| "disabled" \| "size" \| "appearance" \| "fullWidth">` | — | no | Свойства кнопки открытия виджета |
 | `canEditQuota` | `boolean` | — | yes | Флаг наличия прав на редактирование квот |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disableSorting` | `boolean` | — | no | Флаг отключения сортировки квот |
 | `error` | `boolean` | — | yes | Флаг ошибки при загрузке квот |
 | `loading` | `boolean` | — | yes | Флаг загрузки квот |
@@ -94,7 +94,7 @@ pnpm add @cloud-ru/ds-uikit-product-quota
 ### QuotaWidgetCard
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `loading` | `boolean` | `false` | no | Состояние загрузки (Figma: loading=true) |
 | `noData` | `boolean` | `false` | no | Состояние «не удалось загрузить данные» (Figma: noData=true) |
 | `onRefresh` | `(() => void)` | — | no | Колбек кнопки «Обновить» в состоянии noData |
@@ -114,7 +114,7 @@ pnpm add @cloud-ru/ds-uikit-product-quota
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `canEditQuota` | `boolean` | — | yes | Флаг наличия прав на редактирование квот |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disableSorting` | `boolean` | — | no | Флаг отключения сортировки квот |
 | `error` | `boolean` | — | yes | Флаг ошибки при загрузке квот |
 | `hideMobileHeader` | `boolean` | `false` | no | Не рендерить мобильную шапку (её выносят в pinned-`title` контейнера, напр. BottomSheet). На desktop не влияет. |
@@ -136,7 +136,7 @@ pnpm add @cloud-ru/ds-uikit-product-quota
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `canEditQuota` | `boolean` | — | yes | Флаг наличия прав на редактирование квот |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultExpanded` | `boolean` | — | no | Флаг раскрытия аккордиона по умолчанию |
 | `disableSorting` | `boolean` | — | no | Флаг отключения сортировки квот |
 | `error` | `boolean` | — | yes | Флаг ошибки при загрузке квот |

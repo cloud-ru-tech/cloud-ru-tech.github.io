@@ -25,7 +25,7 @@ pnpm add @cloud-ru/ds-input-private
 | `autoComplete` | `string \| boolean` | `false` | no | Включен ли автокомплит для поля |
 | `autoFocus` | `boolean` | `false` | no | Включен ли авто-фокус для поля |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Является ли поле деактивированным |
 | `id` | `string` | — | no | Значение html-атрибута id |
 | `inputMode` | `decimal \| email \| none \| numeric \| search \| tel \| text \| url` | `text` | no | Режим работы экранной клавиатуры |
@@ -47,7 +47,7 @@ pnpm add @cloud-ru/ds-input-private
 | `step` | `string \| number` | — | no | Максимальное значение поля |
 | `tabIndex` | `number` | `0` | no | Значение атрибута tab-index |
 | `type` | `email \| number \| password \| tel \| text \| url` | `text` | no | Тип инпута |
-| `value` | `string` | — | no | Значение input |
+| `value` | `string` | — | yes | Значение input |
 
 #### Related types
 - `InputMode` = `decimal | email | none | numeric | search | tel | text | url`

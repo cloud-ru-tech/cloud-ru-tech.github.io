@@ -37,7 +37,7 @@ pnpm add @cloud-ru/ds-tabs
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
 | `counter` | `{ value: number; appearance?: Appearance; roleAppearance?: RoleAppearance; } \| undefined` | — | no | Счетчик, отображающийся внутри кнопки переключения |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Деактивирована ли вкладка |
 | `label` | `string` | — | yes | Заголовок вкладки |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Колбек клика по кнопке переключения |
@@ -53,7 +53,7 @@ pnpm add @cloud-ru/ds-tabs
 | `afterContent` | `ReactNode` | — | no | Слот действия: контент после списка табов — справа при горизонтальной ориентации, снизу при вертикальной. Разделитель проходит вдоль всей панели. |
 | `children` | `ReactElement<TabProps, string \| JSXElementConstructor<any>>[]` | — | yes | Контент (элементы Tabs.Tab) |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `divider` | `boolean` | `true` | no | Показывать разделитель под/рядом с панелью табов |
 | `markerPosition` | `after \| before` | `after` | no | Позиция маркера относительно таб-бара.  Значения ориентационно-нейтральны, в Figma та же ось названа сторонами: `before` = Figma `top` (horizontal) / `left` (vertical), `after`  = Figma `bottom` (horizontal) / `right` (vertical). |
 | `variant` | `primary \| secondary` | `primary` | no | Вариант панели: primary — верхнеуровневый, secondary — на уровне контента |
@@ -70,7 +70,7 @@ pnpm add @cloud-ru/ds-tabs
 |------|------|---------|----------|-------------|
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `value` | `string` | — | yes | Значение таба |
 
 ### Tabs

@@ -16,7 +16,7 @@ pnpm add @cloud-ru/ds-uikit-product-copy
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Дополнительный класс. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Отключённое состояние: копирование не выполняется, `onClick` не вызывается. |
 | `label` | `string` | — | no | Текст рядом с иконкой. Если не задан — кнопка отображается только с иконкой. |
 | `onClick` | `MouseEventHandler<HTMLButtonElement>` | — | no | Доп. обработчик клика. |
@@ -33,7 +33,7 @@ pnpm add @cloud-ru/ds-uikit-product-copy
 | `className` | `string` | — | no | Дополнительный класс корневого элемента. |
 | `content` | `ReactNode` | — | yes | Отображаемое содержимое. Если это строка/число — автоматически truncated и используется как значение для копирования по-умолчанию. |
 | `copyButtonHideStrategy` | `hover \| never` | — | no | В режиме hover кнопка видна при наведении или клавиатурном фокусе внутри строки. В режиме never кнопка видна всегда. По умолчанию на мобильной раскладке действует never, на остальных — hover. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<CopyLineLayoutDefaults>>>` | — | no | Переопределяет режим показа кнопки для выбранной раскладки. |
 | `onClick` | `MouseEventHandler<HTMLDivElement>` | — | no | Обработчик клика по строке. |
 | `valueToCopy` | `string \| number` | — | no | Значение, которое попадёт в буфер при клике. По-умолчанию равно content, если он string/number. |

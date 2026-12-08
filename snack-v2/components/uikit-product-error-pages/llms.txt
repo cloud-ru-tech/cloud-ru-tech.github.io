@@ -29,7 +29,7 @@ pnpm add @cloud-ru/ds-uikit-product-error-pages
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Дополнительный класс. |
 | `custom` | `ErrorPageCustomConfig` | — | no | Объект с кастомными настройками, используется только для `ERROR_TYPE.Custom`. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `errorType` | `Custom \| FrontendError \| Offline \| PageNotFound \| PageUnavailable \| Redirect` | `FrontendError` | no | Тип ошибки — определяет заголовок, текст, код статуса и набор действий. |
 | `logo` | `ReactNode` | — | no | Кастомный логотип, используется только с `LOGO_VARIANT.Custom`. |
 | `logoVariant` | `Cloud \| Custom \| None` | `None` | no | Вариант логотипа над заголовком. |
@@ -44,7 +44,7 @@ pnpm add @cloud-ru/ds-uikit-product-error-pages
 ### Illustration
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 
 ## Примеры
 

@@ -23,7 +23,7 @@ pnpm add @cloud-ru/ds-search-private
 |------|------|---------|----------|-------------|
 | `afterContent` | `ReactNode` | — | no | Слот справа от строки ввода — после кнопки очистки, внутри поля.  Типовое наполнение — иконочная кнопка того же размера, что поле: `<Button size={size} view='function' appearance='neutral' icon={…} />`. |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Деактивирован ли компонент |
 | `inputMode` | `decimal \| email \| none \| numeric \| search \| tel \| text \| url` | `search` | no | Режим работы экранной клавиатуры |
 | `loading` | `boolean` | — | no | Состояние загрузки |

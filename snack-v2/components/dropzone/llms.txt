@@ -19,7 +19,7 @@ pnpm add @cloud-ru/ds-dropzone
 | `capture` | `boolean \| "user" \| "environment"` | — | no | Нативный `capture` скрытого input — источник захвата на мобильных (камера/микрофон). |
 | `children` | `ReactNode` | — | no | Контент dropzone |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Деактивирован ли компонент |
 | `form` | `string` | — | no | Нативный `form` скрытого input — привязка к форме по `id`. |
 | `id` | `string` | — | no | Нативный `id` скрытого input — для связи с `<label htmlFor>`. |
@@ -43,7 +43,7 @@ pnpm add @cloud-ru/ds-dropzone
 |------|------|---------|----------|-------------|
 | `accept` | `AcceptInput` | — | no | Разрешённые типы файлов: MIME-тип (`image/png`), шаблон (`image/*`) или расширение (`.pdf`). Строка (через запятую, как нативный `accept`) или массив. Задаёт нативный `accept` и валидацию. |
 | `children` | `ReactElement<any, string \| JSXElementConstructor<any>>` | — | yes | Триггер открытия диалога выбора файлов (кнопка / лейбл). Клонируется, к нему добавляется `onClick`. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Деактивирует триггер и input. |
 | `innerRef` | `Ref<HTMLInputElement>` | — | no | Ссылка на нативный `<input type="file">` — для интеграции с формами (react-hook-form `ref`). |
 | `maxSize` | `number` | — | no | Максимальный размер одного файла в байтах. Превысившие уходят в `onFilesReject`. |
@@ -64,7 +64,7 @@ pnpm add @cloud-ru/ds-dropzone
 | `children` | `ReactNode` | — | yes | Дочерний контент, поверх которого отображается dropzone при drag |
 | `className` | `string` | — | no | CSS-класс |
 | `content` | `ReactNode` | — | no | Контент dropzone при drag (overlay) |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Деактивирован ли компонент |
 | `form` | `string` | — | no | Нативный `form` скрытого input — привязка к форме по `id`. |
 | `id` | `string` | — | no | Нативный `id` скрытого input — для связи с `<label htmlFor>`. |
@@ -90,7 +90,7 @@ pnpm add @cloud-ru/ds-dropzone
 | `capture` | `boolean \| "user" \| "environment"` | — | no | Нативный `capture` скрытого input — источник захвата на мобильных (камера/микрофон). |
 | `children` | `ReactNode` | — | no | Контент dropzone |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Деактивирован ли компонент |
 | `form` | `string` | — | no | Нативный `form` скрытого input — привязка к форме по `id`. |
 | `id` | `string` | — | no | Нативный `id` скрытого input — для связи с `<label htmlFor>`. |

@@ -17,7 +17,7 @@ pnpm add @cloud-ru/ds-progress-bar
 |------|------|---------|----------|-------------|
 | `appearance` | `blue \| green \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | — | no | Внешний вид |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `progress` | `number` | — | yes | Процент загрузки от 0 до 100 |
 | `size` | `s \| xs` | `s` | no | Размер |
 
@@ -30,7 +30,7 @@ pnpm add @cloud-ru/ds-progress-bar
 |------|------|---------|----------|-------------|
 | `appearance` | `blue \| green \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | `primary` | no | Внешний вид |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `progress` | `number` | — | yes | Процент загрузки от 0 до 100 |
 | `size` | `s \| xs` | `s` | no | Размер |
 
@@ -44,7 +44,7 @@ pnpm add @cloud-ru/ds-progress-bar
 | `animationDuration` | `number` | `200` | no | Скорость анимации |
 | `appearance` | `blue \| green \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | — | no | Внешний вид |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `inProgress` | `boolean` | — | yes | Включен/выключен |
 | `incrementDuration` | `number` | `800` | no | Время между прогрессом |
 | `minimum` | `number` | — | no | Минимальное значение прогресс бара от 0 до 1 |
@@ -58,7 +58,7 @@ pnpm add @cloud-ru/ds-progress-bar
 | `animationDuration` | `number` | `0` | no | Скорость анимации |
 | `appearance` | `blue \| green \| neutral \| orange \| pink \| primary \| red \| violet \| yellow` | `primary` | no | Внешний вид |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `progress` | `number` | — | yes | Процент загрузки от 0 до 100 |
 | `size` | `s \| xs` | — | no | Размер |
 

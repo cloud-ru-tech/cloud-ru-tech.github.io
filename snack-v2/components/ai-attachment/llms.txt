@@ -26,7 +26,7 @@ pnpm add @cloud-ru/ds-ai-attachment
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-attachment` | no |  |
+| `data-test-id` | `string` | `ai-attachment` | yes | Идентификатор для поиска элемента в автотестах. |
 | `fileName` | `string` | — | no | Имя файла — для `type='file'`. |
 | `icon` | `ReactNode` | — | no | Иконка типа файла. Подставляется снаружи (AT-7.3). |
 | `onClick` | `(() => void)` | — | no | Нажатие на плитку. |

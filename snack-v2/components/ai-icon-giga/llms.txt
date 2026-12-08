@@ -28,7 +28,7 @@ pnpm add @cloud-ru/ds-ai-icon-giga
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-icon-giga` | no |  |
+| `data-test-id` | `string` | `ai-icon-giga` | yes | Идентификатор для поиска элемента в автотестах. |
 | `size` | `number` | `80` | no | Размер иконки в px (квадрат). По умолчанию `80`. |
 | `variant` | `logoDark \| logoLight \| neutral` | `neutral` | no | Вариант логотипа GigaChat: - `neutral` — монохром (`currentColor`, по умолчанию вторичный текстовый токен); - `logoDark` — брендовый градиент для тёмного фона; - `logoLight` — брендовый градиент для светлого фона. По умолчанию `neutral`. |
 

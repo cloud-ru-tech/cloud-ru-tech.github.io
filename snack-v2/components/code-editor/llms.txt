@@ -34,7 +34,7 @@ _Нет публичных пропсов._
 | `background` | `boolean` | — | no | Включение/отключение псевдобекграунда. |
 | `beforeMount` | `BeforeMount` | — | no | Signature: function(monaco: Monaco) => void An event is emitted before the editor is mounted It gets the monaco instance as a first argument Defaults to "noop" |
 | `className` | `string` | — | no | Class name for the editor container |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultLanguage` | `string` | — | no | Default language of the current model |
 | `defaultPath` | `string` | — | no | Default path of the current model Will be passed as the third argument to `.createModel` method `monaco.editor.createModel(..., ..., monaco.Uri.parse(defaultPath))` |
 | `defaultValue` | `string` | — | no | Default value of the current model |
@@ -69,7 +69,7 @@ _Нет публичных пропсов._
 | `background` | `boolean` | — | no | Включение/отключение псевдобекграунда. |
 | `beforeMount` | `BeforeMount` | — | no | Signature: function(monaco: Monaco) => void An event is emitted before the editor is mounted It gets the monaco instance as a first argument Defaults to "noop" |
 | `className` | `string` | — | no | Class name for the editor container |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultLanguage` | `string` | — | no | Default language of the current model |
 | `defaultPath` | `string` | — | no | Default path of the current model Will be passed as the third argument to `.createModel` method `monaco.editor.createModel(..., ..., monaco.Uri.parse(defaultPath))` |
 | `defaultValue` | `string` | — | no | Default value of the current model |

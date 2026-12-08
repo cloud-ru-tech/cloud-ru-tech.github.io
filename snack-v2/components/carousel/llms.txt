@@ -28,7 +28,7 @@ pnpm add @cloud-ru/ds-carousel
 | `children` | `ReactElement<any, string \| JSXElementConstructor<any>>[]` | — | yes | Массив айтемов |
 | `className` | `string` | — | no | CSS - класснейм |
 | `controlsVisibility` | `always \| hover` | `hover` | no | Управление видимостью стрелок: 'hover' — по ховеру, 'always' — всегда |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `gap` | `string` | `var(--dimension-2m)` | no | Расстояние между айтемами |
 | `infiniteScroll` | `boolean` | `false` | no | Цикличная прокрутка |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<CarouselLayoutDefaults>>>` | — | no | Override mobile-дефолтов адаптива для этого инстанса (deep-merge поверх `CAROUSEL_LAYOUT_PRESETS`). Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
@@ -52,7 +52,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `direction` | `next \| prev` | — | yes |  |
 | `onClick` | `(() => void)` | — | no |  |
 

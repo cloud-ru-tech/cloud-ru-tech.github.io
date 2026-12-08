@@ -25,7 +25,7 @@ pnpm add @cloud-ru/ds-site-section
 ### BackgroundLayer
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `fill` | `blueBackground \| decorTransparent \| greenBackground \| neutralBackground \| neutralBackground1Level \| orangeBackground \| pinkBackground \| primaryBackground \| redBackground \| transparent \| violetBackground \| yellowBackground` | — | yes | Подложка. |
 
 ### BenefitsCardPromoDecor
@@ -33,7 +33,7 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `background` | `string` | — | no | Адрес фонового изображения, которое появляется при наведении или фокусе. Если не задан, используется стандартный узор. |
 | `className` | `string` | — | no | CSS-класс карточки. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | yes | Текст под заголовком с поддержкой HTML и ссылок. У статичных карточек виден сразу. У карточек с действием на компьютере раскрывается при наведении или фокусе, на планшете и телефоне виден сразу. |
 | `disabled` | `boolean` | — | no | Запрещает переход по ссылкам и вызов onClick. |
 | `icon` | `IconSource` | — | yes | Иконка карточки. Принимает JSX, компонент иконки, URL или объект изображения с полями src и alt. |
@@ -50,7 +50,7 @@ pnpm add @cloud-ru/ds-site-section
 ### CardLeading
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | yes | Пояснение под заголовком карточки, например название исследования. |
 | `image` | `string` | — | yes | Адрес иллюстрации достижения. Изображение сохраняет пропорции и считается декоративным. |
 | `label` | `string` | — | yes | Подпись после значения, например «на рынке AI». |
@@ -65,7 +65,7 @@ pnpm add @cloud-ru/ds-site-section
 | `button` | `CardPredefinedButton` | — | no | Основная кнопка. Для promo залитая, для остальных вариантов — контурная. С href выводится ссылка. |
 | `children` | `ReactNode` | — | no | Содержимое после параметров, например пояснение или дополнительные поля. |
 | `className` | `string` | — | no | CSS-класс карточки. Ширина определяется родительским контейнером. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `ReactNode` | — | no | Описание продукта или нагрузки. |
 | `loading` | `boolean` | `false` | no | Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны. |
 | `oldPrice` | `string` | — | no | Цена до скидки с валютой. Отображается зачёркнутой справа от текущей цены. |
@@ -84,7 +84,7 @@ pnpm add @cloud-ru/ds-site-section
 | `backgroundImage` | `string` | — | no | Адрес декоративной фоновой картинки для promo. Без картинки выводится подложка из макета. |
 | `children` | `ReactNode` | — | no | Содержимое после параметров, например пояснение или дополнительные поля. |
 | `className` | `string` | — | no | CSS-класс карточки. Ширина определяется родительским контейнером. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | `card-tariff` | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `ReactNode` | — | no | Описание продукта или нагрузки. |
 | `footer` | `ReactNode` | — | no | Кнопки и ссылки внизу карточки. |
 | `loading` | `boolean` | `false` | no | Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны. |
@@ -103,7 +103,7 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс корневого элемента. |
 | `count` | `number` | — | no | Число в скобках после текста. Остаётся видимым, даже если длинный текст обрезается. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string` | — | no | Адрес ссылки. Без него отображается кнопка. |
 | `label` | `string` | — | yes | Текст ссылки или кнопки. |
 | `onClick` | `((event: MouseEvent<HTMLElement, MouseEvent>) => void)` | — | no | Вызывается при клике по ссылке или кнопке. |
@@ -128,7 +128,7 @@ pnpm add @cloud-ru/ds-site-section
 ### ExpertCard
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `image` | `string` | — | no | URL фотографии. Без значения или при ошибке загрузки — плитка с заглушкой. |
 | `name` | `string` | — | yes | Имя. |
 | `position` | `string` | — | yes | Должность. |
@@ -167,7 +167,7 @@ pnpm add @cloud-ru/ds-site-section
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс карточки. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание продукта. На компьютере у кликабельной карточки раскрывается при наведении или фокусе. |
 | `disabled` | `boolean` | — | no | Запрещает переход по ссылке и вызов onClick. |
 | `href` | `string` | — | no | Адрес страницы продукта. |
@@ -183,7 +183,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс карточки. |
 | `content` | `ReactNode` | — | no | Содержимое под описанием продукта: например, тарифы, форма или таблица. |
 | `contentTitle` | `ReactNode` | — | no | Подпись над content, например «Доступные тарифы». Показывается только вместе с content. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание под названием продукта на большой карточке. |
 | `href` | `string` | — | no | Адрес страницы продукта. Ссылкой становится только его название. |
 | `icon` | `SectionProductIcon` | — | no | Иконка или изображение продукта, например `<CloudSVG />`. Должна принимать className и size. |
@@ -208,7 +208,7 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `children` | `ReactNode` | — | no | Содержимое под ресурсами, например кнопка выбора тарифа или пояснение. |
 | `className` | `string` | — | no | CSS-класс карточки тарифа. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `load` | `string` | — | no | Уровень нагрузки, например «Средняя нагрузка». Показывается в нейтральном теге. |
 | `period` | `string` | — | no | Подпись после цены, например «В месяц с НДС». |
 | `price` | `ReactNode` | — | yes | Готовый текст цены или React-элемент. Например, «1 774,81 ₽»; компонент не форматирует значение. |
@@ -221,7 +221,7 @@ pnpm add @cloud-ru/ds-site-section
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс корня. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание секции под заголовком. |
 | `expandedDefault` | `string \| string[]` | — | no |  |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
@@ -241,7 +241,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | `{ type: SECTION_CONTAINER_BACKGROUND_TYPE.Bg }` | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | no | Изначально выбранная вкладка (uncontrolled). |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `filterItems` | `FieldSelectProps[]` | — | no | Поля-фильтры под вкладками. Рендерятся как `FieldSelect` размера `l`. |
@@ -286,7 +286,7 @@ pnpm add @cloud-ru/ds-site-section
 | `columns` | `1 \| 2 \| 3 \| 4` | — | no | Количество колонок на desktop и desktopSmall, по умолчанию 3. Допускаются значения от 1 до 4. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | no | Вкладка, выбранная при первом показе без tabBarValue. По умолчанию — первая доступная вкладка. |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `emptyState` | `ReactNode` | — | no | Содержимое вместо пустой сетки. По умолчанию — «Ничего не найдено» на выбранном языке. |
@@ -333,7 +333,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | no | Ширина и отступы секции. По умолчанию new. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | no | Изначально выбранная вкладка (uncontrolled). |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `filterItems` | `FieldSelectProps[]` | — | no | Поля-фильтры под вкладками. Рендерятся как `FieldSelect` размера `l`. |
@@ -380,7 +380,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `emptyState` | `ReactNode` | — | no | Содержимое вместо пустого списка. Если не задано, показывается текст «Ничего не найдено» на выбранном языке. |
 | `footer` | `SectionCatalogAction[]` | — | no | Дополнительные ссылки: под фильтром на компьютере и под списком карточек на планшете и телефоне. |
@@ -409,7 +409,7 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `appearance` | `default \| onAccent` | — | no | Оформление. |
 | `className` | `string` | — | no | CSS-класс корня. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Значение вкладки, выбранной изначально (uncontrolled). По умолчанию — первая вкладка. |
 | `items` | `TabsSegmentedItem[] \| VerticalTabsSegmentedItem[]` | — | yes | Горизонтальный ряд принимает `TabsSegmentedItem[]`, вертикальный — `VerticalTabsSegmentedItem[]`. |
 | `onChange` | `((value: string) => void)` | — | no | Колбэк выбора вкладки. |
@@ -420,7 +420,7 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `children` | `ReactNode` | — | no | Дополнительное содержимое после групп карточек. |
 | `className` | `string` | — | no | CSS-класс корневого элемента. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `emptyState` | `ReactNode` | — | no | Содержимое вместо списка, если ни в одной группе нет карточек. |
 | `list` | `CategoryElement[]` | — | yes | Группы карточек. Группы без элементов не выводятся. |
 | `onClickForClose` | `(() => void)` | — | no | Вызывается при выборе карточки или дополнительной ссылки. Например, чтобы закрыть меню. |
@@ -436,7 +436,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `media` | `SectionMediaContent` | — | yes | Изображение или видео 16:9 рядом с текстом. |
@@ -474,7 +474,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `itemTitleTag` | `h1 \| h2 \| h3 \| h4` | `h3` | no | Тег заголовков пунктов списка. По умолчанию `h3`. |
 | `items` | `SectionContentListItem[]` | — | yes | Пункты списка рядом с медиа. |
@@ -503,7 +503,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Изначально выбранная вкладка (uncontrolled). По умолчанию — первая доступная. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionContentTab[]` | — | yes | Вкладки рядом с медиа. Медиа показывает выбранную вкладку; если `value` нет среди вкладок — первую доступную. Пустой список — секция без вкладок, медиа и кнопки. |
@@ -532,7 +532,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionExpert[]` | — | yes | Карточки экспертов. |
 | `title` | `string` | — | yes | Заголовок секции. |
@@ -561,7 +561,7 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `backgroundColor` | `graphite-accent-default \| neutral-background \| neutral-background1-level` | `neutral-background1-level` | no | Фон секции. Нейтральные варианты следуют теме страницы, graphite-accent-default задаёт тёмную тему. По умолчанию neutral-background1-level. |
 | `className` | `string` | — | no | CSS-класс корня. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `footerDescription` | `string` | — | no | Сноска под карточками, например название источника исследования. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
@@ -588,7 +588,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | no | Изначально выбранная вкладка (uncontrolled). |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `filterItems` | `FieldSelectProps[]` | — | no | Поля-фильтры под вкладками. Рендерятся как `FieldSelect` размера `l`. |
@@ -634,7 +634,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionPersonalManagerItem[]` | — | no | Массив `SectionPersonalManagerItem[]` в порядке отображения. Если список пуст или не задан, карточки преимуществ не показываются. |
@@ -665,7 +665,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Категория, выбранная при первом показе, если не задан value. По умолчанию выбирается первая доступная категория. |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `emptyState` | `ReactNode` | — | no | Содержимое вместо пустого списка продуктов. Если не задано, показывается текст «Ничего не найдено» на выбранном языке. |
@@ -715,7 +715,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footnote` | `string` | — | no | Сноска под карточкой. Поддерживает HTML-разметку. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionStatsItem[]` | — | yes | Пункты статистики. |
@@ -739,7 +739,7 @@ pnpm add @cloud-ru/ds-site-section
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
 | `data` | `TData[]` | — | yes | Строки таблицы. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | no | Изначально выбранная вкладка (uncontrolled). |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `filterItems` | `FieldSelectProps[]` | — | no | Поля-фильтры под вкладками. Рендерятся как `FieldSelect` размера `l`. |
@@ -786,7 +786,7 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | `section-tariffs` | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `disclaimer` | `ReactNode` | — | no | Пояснение под тарифами, а при боковой навигации — под вкладками. |
 | `emptyState` | `ReactNode` | — | no | Содержимое вместо карусели, если cards пуст. |
@@ -825,13 +825,13 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции. |
 | `containerBackground` | `SectionContainerBackground` | — | yes | Блок по ширине `container`. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
 
 ### StatItem
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no | Стабильный идентификатор для e2e. |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | yes | Описание. |
 | `layoutType` | `desktop \| desktopSmall \| mobile \| tablet` | — | yes | Раскладка: от неё зависит размер подписи. |
 | `subtitle` | `string` | — | no | Подзаголовок пункта — единица рядом с числом, например `%`. |

@@ -27,7 +27,7 @@ pnpm add @cloud-ru/ds-uikit-product-header
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 
 ### Content
 | Prop | Type | Default | Required | Description |
@@ -164,7 +164,7 @@ pnpm add @cloud-ru/ds-uikit-product-header
 | `as` | `any` | — | no | Элемент или компонент для рендера: 'button' \| 'a' \| ComponentType (например Link из react-router-dom) |
 | `className` | `any` | — | no | Дополнительный класс |
 | `counter` | `any` | — | no | Пропсы для counter. `appearance` можно задать явно (по умолчанию наследуется от appearance кнопки). |
-| `data-test-id` | `any` | — | no |  |
+| `data-test-id` | `any` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `any` | — | no | Отключена |
 | `fullWidth` | `any` | — | no | На всю ширину |
 | `icon` | `any` | — | no | Иконка |
@@ -197,7 +197,7 @@ pnpm add @cloud-ru/ds-uikit-product-header
 |------|------|---------|----------|-------------|
 | `breadcrumbs` | `ReactNode` | — | no | Слот хлебных крошек. На mobile переносится под основную строку хедера. |
 | `className` | `string` | — | no | CSS-класс корневого элемента. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `logo` | `ReactNode` | — | no | Слот логотипа (крайний левый). |
 | `menu` | `ReactNode` | — | no | Слот главного меню (слева, после логотипа). |
 | `search` | `ReactNode` | — | no | Слот поиска. |
@@ -214,7 +214,7 @@ pnpm add @cloud-ru/ds-uikit-product-header
 | `content` | `ReactNode \| ItemContentProps` | — | no | Основной контент айтема |
 | `contentFromRender` | `boolean` | — | no | `true`, если `contentNode` собран через `contentRender` (или это неструктурный `content`). Тогда оболочка должна вставить `contentNode` как есть, а не пересобирать текст из полей `content`. |
 | `contentNode` | `ReactNode` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | no | Флаг неактивности элемента |
 | `dragHandle` | `ReactNode` | — | no |  |
 | `expandIcon` | `ReactNode` | — | no | Сырая иконка шеврона — обёртку рисует оболочка |
@@ -246,6 +246,7 @@ pnpm add @cloud-ru/ds-uikit-product-header
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `beforeContent` | `ReactNode` | — | no | Слот иконки слева от label. |
+| `data-test-id` | `string` | — | no | Идентификатор для поиска элемента в автотестах. |
 | `divider` | `boolean` | — | no | Показать разделитель над группой |
 | `groupVariant` | `subtitle \| subtitleTertiary` | `subtitleTertiary` | no | Визуальный стиль заголовка группы |
 | `label` | `string` | — | no | Заголовок группы |
@@ -262,7 +263,7 @@ pnpm add @cloud-ru/ds-uikit-product-header
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс корневого элемента. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string` | — | yes | Ссылка логотипа. |
 | `loading` | `boolean` | — | no | Флаг загрузки — логотип показывается в состоянии загрузки кнопки. |
 | `mode` | `develop \| hybrid \| prod \| stage` | — | no | Режим окружения — отображается промо-тегом рядом с дефолтной иконкой (не для `'prod'`). |
@@ -343,7 +344,7 @@ pnpm add @cloud-ru/ds-uikit-product-header
 |------|------|---------|----------|-------------|
 | `afterTitle` | `ReactNode` | — | no | Слот справа от заголовка и промо-тега |
 | `className` | `string` | — | no | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `onClose` | `MouseEventHandler<HTMLElement>` | — | no | Колбэк закрытия. При наличии отображается кнопка «Закрыть» на hover |
 | `promoTag` | `Omit<PromoTagProps, "data-test-id" \| "role" \| "size" \| "as">` | — | no | Текст промо-тега рядом с заголовком |
 | `title` | `string` | — | yes | Заголовок баннера |
@@ -453,7 +454,7 @@ pnpm add @cloud-ru/ds-uikit-product-header
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `type` | `fade-in \| fade-slide-up \| fade-slide-up-right \| slide-right` | — | no |  |
 
 ### PathBreadcrumbs
@@ -506,7 +507,7 @@ pnpm add @cloud-ru/ds-uikit-product-header
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | no | Support prop для тестов |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `expandable` | `{ value: boolean; onClick(): void; }` | — | no | Настройки кнопки раскрытия |
 | `favorite` | `FavoriteProps` | — | no | Настройки кнопки «Избранное». Keyboard: ArrowRight на карточке → promo tag → tooltip (если есть) → Favorite → expand; ArrowLeft — в обратном порядке. |
 | `icon` | `ReactElement<any, string \| JSXElementConstructor<any>>` | — | no | Иконка сервиса |
@@ -607,7 +608,6 @@ pnpm add @cloud-ru/ds-uikit-product-header
 - `BarHideStrategy` = `leave | move | never | scroll`
 - `BaseItemProps` (interface)
 - `BaseItemWithoutNonGroup` (interface)
-- `CommonGroupItem` (interface)
 - `Item` (alias)
 - `ItemContent` (interface)
 - `ItemId` (alias)

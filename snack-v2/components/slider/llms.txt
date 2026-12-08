@@ -32,7 +32,7 @@ pnpm add @cloud-ru/ds-slider
 | `autoFocus` | `boolean \| undefined` | — | no |  |
 | `className` | `string \| undefined` | — | no |  |
 | `count` | `number \| undefined` | — | no |  |
-| `data-test-id` | `string` | — | no | Стабильный идентификатор для e2e/tests |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `number \| number[] \| undefined` | — | no |  |
 | `disabled` | `boolean \| undefined` | — | no |  |
 | `dots` | `boolean \| undefined` | — | no |  |

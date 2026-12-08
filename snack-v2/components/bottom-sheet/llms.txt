@@ -31,7 +31,7 @@ pnpm add @cloud-ru/ds-bottom-sheet
 | `closeOnPopstate` | `boolean` | `true` | no | Закрывать sheet при `popstate` (browser-back на mobile). |
 | `container` | `string \| HTMLElement` | — | no | Контейнер для портала. По дефолту — `body` либо контекст-провайдер `@cloud-ru/ds-portal-context`. |
 | `content` | `ReactNode` | — | no | Основное содержимое (рендерится в `BottomSheetCustom.Body`). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultSnapIndex` | `number` | `0` | no | Индекс snap'а, на котором sheet открывается по дефолту. Игнорируется при controlled `snapIndex`. |
 | `footer` | `ReactNode` | — | no | Произвольный футер. Если задан — имеет приоритет над `approveButton` / `cancelButton` / `additionalButton`. |
 | `footerActionsOrientation` | `horizontal \| vertical` | `'horizontal'` | no | Ориентация кнопок футера, собранных из `approveButton` / `cancelButton` / `additionalButton`. Применяется **только при ровно двух** кнопках (canonical cancel/confirm):  - `'horizontal'` — кнопки в ряд через space-between: secondary слева, primary справа,   ширина по контенту. Точное соответствие Figma `bottomBar.buttonGroup`. - `'vertical'`   — кнопки в столбик, full-width (primary сверху).  Одна кнопка всегда рендерится full-width (одиночный CTA); три кнопки не помещаются в ряд на mobile-вьюпорте и всегда идут в столбик — для них значение игнорируется.  Игнорируется при заданном `footer` (произвольная разметка футера). |
@@ -73,7 +73,7 @@ pnpm add @cloud-ru/ds-bottom-sheet
 | `className` | `string` | — | no | CSS-класс самого sheet-контейнера. |
 | `closeOnPopstate` | `boolean` | `true` | no | Закрывать sheet при `popstate` (browser-back на mobile). |
 | `container` | `string \| HTMLElement` | — | no | Контейнер для портала. По дефолту — `body` либо контекст-провайдер `@cloud-ru/ds-portal-context`. |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultSnapIndex` | `number` | `0` | no | Индекс snap'а, на котором sheet открывается по дефолту. Игнорируется при controlled `snapIndex`. |
 | `disableMotions` | `boolean` | `false` | no | Отключить анимации открытия / закрытия и перехода между snap-точками. |
 | `lockScroll` | `boolean` | `true` | no | Блокировать ли скролл фона на время открытия (`react-remove-scroll`). При `false` страница под sheet'ом остаётся прокручиваемой — для non-modal сценариев (sheet поверх контента, с которым продолжают взаимодействовать). Обычно используется вместе с `showBackdrop={false}`. |

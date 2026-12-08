@@ -26,7 +26,7 @@ pnpm add @cloud-ru/ds-hot-spot
 | `appearance` | `blue \| green \| orange \| pink \| primary \| red \| violet \| yellow` | `primary` | no | Внешний вид |
 | `children` | `ReactNode` | — | no | Вложенный контент |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `dotRender` | `((dot: ReactNode) => ReactNode)` | — | no | Рендер функция для dot |
 | `duration` | `string` | `2s` | no | Время анимации пульсации |
 | `enabled` | `boolean` | `true` | no | Управление состоянием отрисовки |

@@ -1,1 +1,0 @@
-import{t as e}from"./CopyButton.8Hf1iI4H.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{valueToCopy:`hello-world`,label:`Copy`})}export{r as CopyButtonWithLabel};

@@ -27,7 +27,7 @@ pnpm add @cloud-ru/ds-info-block
 | `align` | `horizontal \| vertical` | `vertical` | no | Расположение элементов |
 | `className` | `string` | — | no | Дополнительный класс |
 | `content` | `ReactNode` | — | no | Подзаголовок |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `ReactNode` | — | no | Вложенный контент (например ButtonGroup) |
 | `icon` | `IconPredefinedProps` | — | no | Иконка |
 | `size` | `l \| m \| s` | `m` | no | Размер |

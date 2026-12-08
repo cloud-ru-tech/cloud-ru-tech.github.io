@@ -37,7 +37,7 @@ pnpm add @cloud-ru/ds-uikit-product-page-layout
 | `closeOnPopstate` | `boolean` | — | no | Закрывать ли поповер при переходе по истории браузера |
 | `commonProps` | `CommonProps` | — | yes |  |
 | `counter` | `Omit<CounterProps, "size">` | — | no | Пропсы для counter. `appearance` можно задать явно (по умолчанию наследуется от appearance кнопки). |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disableSorting` | `boolean` | — | no | Флаг отключения сортировки квот |
 | `disabled` | `boolean` | — | no | Отключена |
 | `error` | `boolean` | — | yes | Флаг ошибки при загрузке квот |
@@ -134,7 +134,7 @@ pnpm add @cloud-ru/ds-uikit-product-page-layout
 |------|------|---------|----------|-------------|
 | `buttonProps` | `Pick<ButtonProps, "className" \| "view" \| "label" \| "disabled" \| "size" \| "appearance" \| "fullWidth">` | — | no | Свойства кнопки открытия виджета |
 | `canEditQuota` | `boolean` | — | yes | Флаг наличия прав на редактирование квот |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disableSorting` | `boolean` | — | no | Флаг отключения сортировки квот |
 | `error` | `boolean` | — | yes | Флаг ошибки при загрузке квот |
 | `loading` | `boolean` | — | yes | Флаг загрузки квот |
@@ -172,7 +172,7 @@ _Нет публичных пропсов._
 ### DefaultSubtitle
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `label` | `string` | — | yes | Подпись слева |
 | `labelTooltip` | `ReactNode` | — | no | Тултип-подсказка рядом с подписью |
 | `value` | `CopyLineProps` | — | yes | Копируемое значение (пропсы CopyLine) |
@@ -196,7 +196,7 @@ _Нет публичных пропсов._
 | `actions` | `ReactNode` | — | no | Действия справа от заголовка |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | no |  |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `title` | `string` | — | yes | Заголовок страницы |
 
 ### DesktopPageForm
@@ -204,10 +204,10 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `{ buttonPrimary: ({ variant: ButtonPrimaryVariant; } \| { variant: "custom"; label: string; }) & { tooltip?: TooltipProps; } & Omit<ButtonProps, "label">; buttonSecondary?: (({ ...; } \| { ...; }) & ... 1 more ... & Omit<...>); buttonAdditional?: ({ ...; } & ... 4 more ... & { ...; }) \| undefin...` | — | no |  |
 | `priceSummary` | `{ total: ReactNode; content?: ReactNode; }` | — | no |  |
-| `sideBlock` | `{ label: string; content: ReactNode; snapPoints?: SnapPoint[]; }[]` | — | no |  |
+| `sideBlock` | `({ 'data-test-id': string; } & { label: string; content: ReactNode; snapPoints?: SnapPoint[]; })[]` | — | no |  |
 | `stepper` | `ReactNode` | — | no |  |
 | `stickyFooter` | `boolean` | — | no | Закрепляет футер внизу формы при прокрутке контента. |
 | `subtitle` | `ReactNode` | — | no | Подзаголовок под заголовком |
@@ -221,6 +221,7 @@ _Нет публичных пропсов._
 - `ButtonTruncate` (interface)
 - `ChildrenFunction` (alias)
 - `CounterProps` (interface)
+- `DataTestIdProps` (interface)
 - `IconPosition` = `after | before`
 - `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `PolymorphicRef` (alias)
@@ -237,7 +238,7 @@ _Нет публичных пропсов._
 | `autoHeight` | `boolean` | — | no |  |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `limitContentMaxWidth` | `boolean` | — | no |  |
 | `sidebar` | `PageSidebarProps` | — | no |  |
 | `slotAfterTitle` | `ReactNode` | — | no | Слот после заголовка (например, статус) |
@@ -252,13 +253,12 @@ _Нет публичных пропсов._
 - `HeaderProps` (alias)
 - `PageSidebarProps` (interface)
 - `SidebarItem` (alias)
-- `SidebarItemBase` (interface)
 
 ### Headline
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `actions` | `ReactNode` | — | no | Действия справа от заголовка |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `moreActions` | `ReactNode` | — | no | Слот действий внутри строки заголовка (mobile-рендереры кладут сюда kebab/«ещё») |
 | `slotAfterTitle` | `ReactNode` | — | no | Слот после заголовка (например, статус) |
 | `slotBeforeTitle` | `ReactNode` | — | no | Слот перед заголовком (например, кнопка «назад») |
@@ -291,7 +291,7 @@ _Нет публичных пропсов._
 | `actions` | `Action[]` | `[]` | no |  |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `maxVisibleActionsItems` | `number` | — | no |  |
 | `title` | `string` | — | yes | Заголовок страницы |
 
@@ -302,7 +302,6 @@ _Нет публичных пропсов._
 - `ButtonDroplistProps` (interface)
 - `ButtonKebabProps` (interface)
 - `ButtonProps` (interface)
-- `CommonGroupItem` (interface)
 - `CustomAction` (interface)
 - `DroplistAdaptiveProps` (interface)
 - `DroplistListProps` (alias)
@@ -312,6 +311,7 @@ _Нет публичных пропсов._
 - `Item` (alias)
 - `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `PublicListContextType` (interface)
+- `QuotaItem` (interface)
 - `QuotaWidgetPropsBase` (interface)
 - `ScrollProps` (interface)
 - `SelectionState` (interface)
@@ -322,10 +322,10 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `{ buttonPrimary: ({ variant: ButtonPrimaryVariant; } \| { variant: "custom"; label: string; }) & { tooltip?: TooltipProps; } & Omit<ButtonProps, "label">; buttonSecondary?: (({ ...; } \| { ...; }) & ... 1 more ... & Omit<...>); buttonAdditional?: ({ ...; } & ... 4 more ... & { ...; }) \| undefin...` | — | no |  |
 | `priceSummary` | `{ total: ReactNode; content?: ReactNode; }` | — | no |  |
-| `sideBlock` | `{ label: string; content: ReactNode; snapPoints?: SnapPoint[]; }[]` | — | no |  |
+| `sideBlock` | `({ 'data-test-id': string; } & { label: string; content: ReactNode; snapPoints?: SnapPoint[]; })[]` | — | no |  |
 | `stepper` | `ReactNode` | — | no |  |
 | `stickyFooter` | `boolean` | — | no | Закрепляет футер внизу формы при прокрутке контента. |
 | `subtitle` | `ReactNode` | — | no | Подзаголовок под заголовком |
@@ -339,6 +339,7 @@ _Нет публичных пропсов._
 - `ButtonTruncate` (interface)
 - `ChildrenFunction` (alias)
 - `CounterProps` (interface)
+- `DataTestIdProps` (interface)
 - `IconPosition` = `after | before`
 - `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `PolymorphicRef` (alias)
@@ -354,7 +355,7 @@ _Нет публичных пропсов._
 | `actions` | `Action[]` | `[]` | no |  |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `maxVisibleActionsItems` | `number` | — | no |  |
 | `sidebar` | `SidebarSelectProps` | — | no |  |
 | `slotAfterTitle` | `ReactNode` | — | no | Слот после заголовка (например, статус) |
@@ -371,9 +372,10 @@ _Нет публичных пропсов._
 - `ButtonKebabProps` (interface)
 - `ButtonProps` (interface)
 - `CollapseState` (interface)
-- `CommonGroupItem` (interface)
 - `CustomAction` (interface)
+- `DroplistAdaptiveProps` (interface)
 - `DroplistListProps` (alias)
+- `EmptyState` (interface)
 - `Item` (alias)
 - `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `PublicListContextType` (interface)
@@ -381,7 +383,6 @@ _Нет публичных пропсов._
 - `ScrollProps` (interface)
 - `SelectionState` (interface)
 - `SidebarItem` (alias)
-- `SidebarItemBase` (interface)
 - `SidebarSelectProps` (interface)
 - `TooltipProps` (interface)
 
@@ -391,7 +392,7 @@ _Нет публичных пропсов._
 | `actions` | `Action[]` | — | no |  |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | no |  |
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `maxVisibleActionsItems` | `number` | — | no |  |
 | `title` | `string` | — | yes | Заголовок страницы |
 
@@ -402,7 +403,6 @@ _Нет публичных пропсов._
 - `ButtonDroplistProps` (interface)
 - `ButtonKebabProps` (interface)
 - `ButtonProps` (interface)
-- `CommonGroupItem` (interface)
 - `CustomAction` (interface)
 - `DroplistAdaptiveProps` (interface)
 - `DroplistListProps` (alias)
@@ -412,6 +412,7 @@ _Нет публичных пропсов._
 - `Item` (alias)
 - `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `PublicListContextType` (interface)
+- `QuotaItem` (interface)
 - `QuotaWidgetPropsBase` (interface)
 - `ScrollProps` (interface)
 - `SelectionState` (interface)
@@ -422,10 +423,10 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `{ buttonPrimary: ({ variant: ButtonPrimaryVariant; } \| { variant: "custom"; label: string; }) & { tooltip?: TooltipProps; } & Omit<ButtonProps, "label">; buttonSecondary?: (({ ...; } \| { ...; }) & ... 1 more ... & Omit<...>); buttonAdditional?: ({ ...; } & ... 4 more ... & { ...; }) \| undefin...` | — | no |  |
 | `priceSummary` | `{ total: ReactNode; content?: ReactNode; }` | — | no |  |
-| `sideBlock` | `{ label: string; content: ReactNode; snapPoints?: SnapPoint[]; }[]` | — | no |  |
+| `sideBlock` | `({ 'data-test-id': string; } & { label: string; content: ReactNode; snapPoints?: SnapPoint[]; })[]` | — | no |  |
 | `stepper` | `ReactNode` | — | no |  |
 | `stickyFooter` | `boolean` | — | no | Закрепляет футер внизу формы при прокрутке контента. |
 | `subtitle` | `ReactNode` | — | no | Подзаголовок под заголовком |
@@ -439,6 +440,7 @@ _Нет публичных пропсов._
 - `ButtonTruncate` (interface)
 - `ChildrenFunction` (alias)
 - `CounterProps` (interface)
+- `DataTestIdProps` (interface)
 - `IconPosition` = `after | before`
 - `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `PolymorphicRef` (alias)
@@ -452,7 +454,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 
 ### PageServices
 | Prop | Type | Default | Required | Description |
@@ -461,7 +463,7 @@ _Нет публичных пропсов._
 | `autoHeight` | `boolean` | — | no |  |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | no |  |
 | `className` | `string` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `limitContentMaxWidth` | `boolean` | — | no |  |
 | `maxVisibleActionsItems` | `number` | — | no |  |
 | `sidebar` | `PageSidebarProps` | — | no |  |
@@ -479,7 +481,6 @@ _Нет публичных пропсов._
 - `ButtonKebabProps` (interface)
 - `ButtonProps` (interface)
 - `CollapseState` (interface)
-- `CommonGroupItem` (interface)
 - `CustomAction` (interface)
 - `Documentation` (interface)
 - `DroplistListProps` (alias)
@@ -487,10 +488,11 @@ _Нет публичных пропсов._
 - `Item` (alias)
 - `PageSidebarProps` (interface)
 - `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
+- `PublicListContextType` (interface)
 - `QuotaWidgetPropsBase` (interface)
 - `ScrollProps` (interface)
+- `SelectionState` (interface)
 - `SidebarItem` (alias)
-- `SidebarItemBase` (interface)
 - `TooltipProps` (interface)
 
 ### PageSidebar
@@ -498,7 +500,7 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
 | `collapse` | `CollapseState` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | — | no |  |
 | `documentation` | `Documentation` | — | no | Зарезервировано, в текущей реализации не используется. |
 | `footerItems` | `SidebarItem[]` | — | no |  |
@@ -517,9 +519,7 @@ _Нет публичных пропсов._
 - `Documentation` (interface)
 - `HeaderProps` (alias)
 - `ItemId` (alias)
-- `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `SidebarItem` (alias)
-- `SidebarItemBase` (interface)
 
 ### SearchContextProvider
 _Нет публичных пропсов._
@@ -529,7 +529,7 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
 | `collapse` | `CollapseState` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `footerItems` | `SidebarItem[]` | — | no |  |
 | `hasSearch` | `boolean` | — | no |  |
 | `items` | `SidebarItem[]` | — | yes |  |
@@ -540,9 +540,7 @@ _Нет публичных пропсов._
 - `CollapseState` (interface)
 - `CollapseToggleOn` = `expandIcon | item`
 - `ItemId` (alias)
-- `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 - `SidebarItem` (alias)
-- `SidebarItemBase` (interface)
 
 ### SidebarTitle
 | Prop | Type | Default | Required | Description |

@@ -18,7 +18,7 @@ pnpm add @cloud-ru/ds-uikit-product-info-row
 | `className` | `string` | — | no |  |
 | `columns` | `double \| single` | `single` | no |  |
 | `data` | `DataType \| undefined` | — | yes |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `formatBoolean` | `((value: boolean) => string)` | — | no | Локализация булевых значений при выводе по `accessorKey` |
 | `items` | `InfoGroupItem<T>[]` | — | yes |  |
 | `loading` | `boolean` | — | no |  |
@@ -31,7 +31,7 @@ pnpm add @cloud-ru/ds-uikit-product-info-row
 | `className` | `string` | — | no |  |
 | `column` | `1 \| 2` | `1` | no | Ось Figma `column`: одна или две колонки значений |
 | `content` | `ReactNode` | — | no | Первая колонка значений (ось Figma `column=1` или левая при `column=2`) |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `label` | `string` | — | yes | Текст метки |
 | `labelClassName` | `string` | — | no |  |
 | `labelTooltip` | `string \| Pick<QuestionTooltipProps, "open" \| "onOpenChange" \| "trigger" \| "placement" \| "tip" \| "disableMaxWidth">` | — | no | Подсказка у метки: строка или пропсы QuestionTooltip |
@@ -58,7 +58,7 @@ pnpm add @cloud-ru/ds-uikit-product-info-row
 | `className` | `string` | — | no |  |
 | `columns` | `double \| single` | — | no |  |
 | `data` | `DataType \| undefined` | — | yes |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `formatBoolean` | `((value: boolean) => string)` | — | no | Локализация булевых значений при выводе по `accessorKey` |
 | `items` | `InfoGroupItem<T>[]` | — | yes |  |
 | `loading` | `boolean` | — | no |  |
@@ -78,7 +78,7 @@ pnpm add @cloud-ru/ds-uikit-product-info-row
 | `className` | `string` | — | no |  |
 | `column` | `1 \| 2` | — | no | Ось Figma `column`: одна или две колонки значений |
 | `content` | `ReactNode` | — | no | Первая колонка значений (ось Figma `column=1` или левая при `column=2`) |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `label` | `string` | — | yes | Текст метки |
 | `labelClassName` | `string` | — | no |  |
 | `labelTooltip` | `string \| Pick<QuestionTooltipProps, "open" \| "onOpenChange" \| "trigger" \| "placement" \| "tip" \| "disableMaxWidth">` | — | no | Подсказка у метки: строка или пропсы QuestionTooltip |
@@ -128,7 +128,7 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no |  |
 | `data` | `DataType \| undefined` | — | yes |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `formatBoolean` | `((value: boolean) => string)` | — | no |  |
 | `items` | `MobileInfoGroupItem<T>[]` | — | yes |  |
 | `loading` | `boolean` | — | no |  |
@@ -139,7 +139,7 @@ _Нет публичных пропсов._
 | `bottomDivider` | `boolean` | `true` | no |  |
 | `className` | `string` | — | no |  |
 | `content` | `ReactNode` | — | no |  |
-| `data-test-id` | `string` | — | no |  |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `label` | `string` | — | yes |  |
 | `labelTooltip` | `string \| Pick<QuestionTooltipProps, "open" \| "onOpenChange" \| "trigger" \| "placement" \| "tip" \| "disableMaxWidth">` | — | no |  |
 | `labelTruncate` | `number` | — | no | Если > 0 — обрезка через `TruncateString` (в legacy мобильного пакета не было; опционально для паритета с десктопом). |

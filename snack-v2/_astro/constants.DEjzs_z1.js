@@ -1,0 +1,1 @@
+var e={noAccessInfoBlock:`no-access-info-block`,noAccessLockIcon:`no-access-lock-icon`,emptyBlockInfoBlockInfoBlock:`empty-block-info-block-info-block`,noAccessBlock:`no-access-block`,noAccess:{serviceName:`no-access__service-name`}};export{e as t};

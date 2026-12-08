@@ -1,0 +1,1 @@
+import{t as e}from"./CardFeature.DWznevg9.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(`div`,{style:{width:`100%`,maxWidth:400},children:(0,n.jsx)(e,{title:`Облачные сервисы`,description:`Сервисы для запуска и развития вашего проекта`,href:`/products`})})}export{r as CardFeatureDemo};

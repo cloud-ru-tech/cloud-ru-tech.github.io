@@ -32,7 +32,7 @@ pnpm add @cloud-ru/ds-ai-tool
 | `callLabel` | `ReactNode` | `Запрос` | no | Заголовок блока запроса. |
 | `className` | `string` | — | no | Доп. класс корня. |
 | `connector` | `boolean` | `false` | no | Линия-коннектор к следующему инструменту в таймлайне. Линия выходит на 8px ниже корня — рассчитана на вертикальный список с `gap: 8px`. |
-| `data-test-id` | `string` | `ai-tool` | no |  |
+| `data-test-id` | `string` | `ai-tool` | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | `false` | no | Начальное раскрытое состояние (uncontrolled). |
 | `duration` | `number` | — | no | Длительность выполнения в секундах. Форматируется компонентом в д/ч/м/с (ведущие нулевые единицы опускаются, секунды показываются всегда). |
 | `icon` | `act \| edit \| read \| reasoning \| search \| security \| wait \| write` | — | yes | Тип инструмента — глиф `AiToolIcon` в заголовке. |
@@ -53,7 +53,7 @@ pnpm add @cloud-ru/ds-ai-tool
 | `children` | `ReactNode` | — | no | Вложенные элементы (при раскрытии). |
 | `className` | `string` | — | no | Доп. класс корня. |
 | `count` | `number` | — | no | Количество элементов — рендерится как `[ N ]` (или `[ N unit ]`). |
-| `data-test-id` | `string` | `ai-tool-array` | no |  |
+| `data-test-id` | `string` | `ai-tool-array` | yes | Идентификатор для поиска элемента в автотестах. |
 | `error` | `boolean` | — | no | Состояние ошибки: имя и счётчик красные. По умолчанию наследуется от `AiToolDetails`. |
 | `mono` | `boolean` | — | no | Моноширинный режим имени и счётчика. По умолчанию наследуется от `AiToolDetails`. |
 | `name` | `ReactNode` | — | no | Имя узла (`Key[ArrayName]`). |
@@ -67,7 +67,7 @@ pnpm add @cloud-ru/ds-ai-tool
 | `as` | `ElementType` | — | no | Полиморфный тег корня (`'a'` для ссылки и т.д.). По умолчанию `'span'`. |
 | `badgeType` | `cloud-ru \| other` | — | no | Тип бейджа — определяет встроенную иконку (`cloud-ru` / `other`). Без него иконка не рендерится. |
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-badge` | no |  |
+| `data-test-id` | `string` | `ai-tool-badge` | yes | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `any` | — | no | Ref на корневой элемент (вместо `forwardRef`). |
 | `label` | `ReactNode` | — | no | Текст бейджа (одна строка с ellipsis). |
 
@@ -81,7 +81,7 @@ pnpm add @cloud-ru/ds-ai-tool
 | `children` | `ReactNode` | — | no | Контент блока деталей (текст, key-value, дерево). |
 | `className` | `string` | — | no | Доп. класс корня. |
 | `copyValue` | `string` | — | no | Сериализованное содержимое `ToolDetails` для копирования. |
-| `data-test-id` | `string` | `ai-tool-details` | no |  |
+| `data-test-id` | `string` | `ai-tool-details` | yes | Идентификатор для поиска элемента в автотестах. |
 | `height` | `large \| small` | `small` | no | Максимальная высота прокручиваемого контента. По умолчанию `small`. |
 | `label` | `ReactNode` | — | no | Текст заголовка-лейбла. |
 | `onCopyClick` | `((value: string) => void)` | — | no | Вызывается после копирования содержимого. |
@@ -101,7 +101,7 @@ pnpm add @cloud-ru/ds-ai-tool
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Доп. класс корня. |
 | `copyValue` | `string` | — | no | Содержимое связанного `ToolDetails` для копирования. |
-| `data-test-id` | `string` | `ai-tool-details-label` | no |  |
+| `data-test-id` | `string` | `ai-tool-details-label` | yes | Идентификатор для поиска элемента в автотестах. |
 | `label` | `ReactNode` | — | no | Текст лейбла (заголовок блока деталей). |
 | `onCopyClick` | `((value: string) => void)` | — | no | Вызывается после копирования содержимого. |
 | `onToggleSecret` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Клик по кнопке-«глаз». Не вызывается, если `showEyeButton` не задан. |
@@ -117,7 +117,7 @@ pnpm add @cloud-ru/ds-ai-tool
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-icon` | no |  |
+| `data-test-id` | `string` | `ai-tool-icon` | yes | Идентификатор для поиска элемента в автотестах. |
 | `variant` | `act \| edit \| read \| reasoning \| search \| security \| wait \| write` | — | yes | Тип инструмента — определяет глиф (reasoning / search / read / act / security / wait / edit / write). |
 
 #### Related types
@@ -127,7 +127,7 @@ pnpm add @cloud-ru/ds-ai-tool
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-key-value` | no |  |
+| `data-test-id` | `string` | `ai-tool-key-value` | yes | Идентификатор для поиска элемента в автотестах. |
 | `error` | `boolean` | — | no | Состояние ошибки: ключ и значение красные. По умолчанию наследуется от `AiToolDetails`. |
 | `label` | `ReactNode` | — | no | Ключ (левая / верхняя часть пары). |
 | `mono` | `boolean` | — | no | Моноширинный режим ключа и значения. По умолчанию наследуется от `AiToolDetails`. |
@@ -142,7 +142,7 @@ pnpm add @cloud-ru/ds-ai-tool
 |------|------|---------|----------|-------------|
 | `children` | `ReactNode` | — | no | Вложенное дерево (только для раскрытого `complex`). |
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-object` | no |  |
+| `data-test-id` | `string` | `ai-tool-object` | yes | Идентификатор для поиска элемента в автотестах. |
 | `error` | `boolean` | — | no | Состояние ошибки: имя и значение красные. По умолчанию наследуется от `AiToolDetails`. |
 | `mono` | `boolean` | — | no | Моноширинный режим имени и значения. По умолчанию наследуется от `AiToolDetails`. |
 | `name` | `ReactNode` | — | no | Имя узла (`Key[ObjectName]`). |
@@ -160,7 +160,7 @@ pnpm add @cloud-ru/ds-ai-tool
 | `children` | `ReactNode` | — | no | Контент раскрытия под описанием — например, ряд `AiToolBadge` с задействованными ресурсами. Выкладывается в строку с переносом. |
 | `className` | `string` | — | no | Доп. класс корня. |
 | `connector` | `boolean` | `false` | no | Линия-коннектор к следующему инструменту в таймлайне. Линия выходит на 8px ниже корня — рассчитана на вертикальный список с `gap: 8px`. |
-| `data-test-id` | `string` | `ai-tool-simple` | no |  |
+| `data-test-id` | `string` | `ai-tool-simple` | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | `false` | no | Начальное раскрытое состояние (uncontrolled). |
 | `description` | `ReactNode` | — | no | Текстовое описание под заголовком в раскрытом состоянии. |
 | `icon` | `act \| edit \| read \| reasoning \| search \| security \| wait \| write` | — | yes | Тип инструмента — глиф `AiToolIcon` слева от заголовка. |
@@ -177,7 +177,7 @@ pnpm add @cloud-ru/ds-ai-tool
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-status` | no |  |
+| `data-test-id` | `string` | `ai-tool-status` | yes | Идентификатор для поиска элемента в автотестах. |
 | `state` | `error \| loading \| pending \| success` | — | yes | Состояние выполнения инструмента: success / error / loading / pending. |
 
 #### Related types
@@ -188,7 +188,7 @@ pnpm add @cloud-ru/ds-ai-tool
 |------|------|---------|----------|-------------|
 | `children` | `ReactNode` | — | no | Текст блока. |
 | `className` | `string` | — | no | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-text` | no |  |
+| `data-test-id` | `string` | `ai-tool-text` | yes | Идентификатор для поиска элемента в автотестах. |
 | `error` | `boolean` | — | no | Состояние ошибки: текст красный. По умолчанию наследуется от `AiToolDetails`. |
 | `mono` | `boolean` | — | no | Моноширинный режим: шрифт mono/body вместо label. По умолчанию наследуется от `AiToolDetails`. |
 
