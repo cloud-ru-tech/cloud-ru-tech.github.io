@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{t}from"./react-BcdEFcws.js";import{t as n}from"./jsx-runtime-DKU1u6-r.js";import{l as r,u as i}from"./fixtures-DCtBaf-F.js";function a({categories:e,selectedCategory:t,onCategorySelect:n,...i}){let[a,c]=(0,o.useState)(e.find(e=>!e.disabled)?.id),l=t??e.find(e=>e.id===a);return(0,s.jsx)(r,{...i,categories:e,selectedCategory:l,onCategorySelect:e=>{c(e),n?.(e)}})}var o,s;function c(){return(c=e((()=>{i(),o=t(),s=n()})))()}export{c as n,a as t};
+//# sourceMappingURL=CatalogExample-BQWB038h.js.map

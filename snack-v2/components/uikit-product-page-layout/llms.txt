@@ -179,7 +179,9 @@ _Нет публичных пропсов._
 
 #### Related types
 - `CopyButtonHideStrategy` = `hover | never`
+- `CopyLineLayoutDefaults` (interface)
 - `CopyLineProps` (interface)
+- `LayoutPresets` (interface)
 - `Size` = `l | m | s`
 
 ### DesktopActions
