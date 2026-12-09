@@ -31,6 +31,7 @@ pnpm add @cloud-ru/ds-tooltip
 | `size` | `s \| xs` | `xs` | no | Размер |
 | `tabIndex` | `number` | `0` | no | Tab index для кнопки-триггера |
 | `tip` | `ReactNode` | — | yes | Содержимое тултипа (текст или разметка) |
+| `tipId` | `string` | — | no | HTML-идентификатор контейнера подсказки |
 | `tooltipClassname` | `string` | — | no | CSS-класс контейнера подсказки |
 | `trigger` | `click \| clickAndFocusVisible \| focus \| focusVisible \| hover \| hoverAndFocus \| hoverAndFocusVisible` | `hover` | no | Условие отображения поповера: <br/> - `click` - открывать по клику <br/> - `hover` - открывать по ховеру <br/> - `focusVisible` - открывать по focus-visible <br/> - `focus` - открывать по фокусу <br/> - `hoverAndFocusVisible` - открывать по ховеру и focus-visible <br/> - `hoverAndFocus` - открывать по ховеру и фокусу <br/> - `clickAndFocusVisible` - открывать по клику и focus-visible |
 | `triggerClassName` | `string` | — | no | CSS-класс триггера |
@@ -60,6 +61,7 @@ pnpm add @cloud-ru/ds-tooltip
 | `open` | `boolean` | — | no | Управляет состоянием показан/не показан. |
 | `placement` | `bottom \| bottom-end \| bottom-start \| left \| left-end \| left-start \| right \| right-end \| right-start \| top \| top-end \| top-start` | `top` | no | Положение поповера относительно своего триггера (children). |
 | `tip` | `ReactNode` | — | yes | Содержимое тултипа (текст или разметка) |
+| `tipId` | `string` | — | no | HTML-идентификатор контейнера подсказки |
 | `trigger` | `click \| clickAndFocusVisible \| focus \| focusVisible \| hover \| hoverAndFocus \| hoverAndFocusVisible` | `hoverAndFocusVisible` | no | Условие отображения поповера: <br/> - `click` - открывать по клику <br/> - `hover` - открывать по ховеру <br/> - `focusVisible` - открывать по focus-visible <br/> - `focus` - открывать по фокусу <br/> - `hoverAndFocusVisible` - открывать по ховеру и focus-visible <br/> - `hoverAndFocus` - открывать по ховеру и фокусу <br/> - `clickAndFocusVisible` - открывать по клику и focus-visible |
 | `triggerClassName` | `string` | — | no | CSS-класс триггера |
 | `triggerRef` | `ForwardedRef<HTMLElement \| ReferenceType \| null>` | — | no | Ref ссылка на триггер |

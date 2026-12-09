@@ -1,1 +1,0 @@
-import{t as e}from"./Dislike.l0yoHYTh.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{disclosure:!1})}export{r as MarkOnly};

@@ -1,1 +1,0 @@
-import{t as e}from"./ProgressBarCircle.DJdmHCdx.js";import{t}from"./Canvas.BtoXVpIE.js";import{t as n}from"./props.Cnkl95mO.js";import{t as r}from"./jsx-runtime.C6pM4YaU.js";var i=r();function a(){return(0,i.jsx)(t,{component:e,componentDoc:n.ProgressBarCircle,defaultProps:{progress:50},controls:{}})}export{a as ProgressBarCircleDemo};

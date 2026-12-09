@@ -1,0 +1,1 @@
+import{t as e}from"./BannerSecondary.Bh3C8WE9.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{title:`Подписка на новости`,description:`Без img блок медиа не отображается.`,buttons:[{label:`Подписаться`,onClick:()=>window.alert(`Подписка оформлена`)}]})}export{r as WithoutMedia};

@@ -1,1 +1,0 @@
-import{t as e}from"./Sun.BW6QGras.js";import{t}from"./Canvas.BtoXVpIE.js";import{t as n}from"./props.C5Hpz3zj.js";import{t as r}from"./jsx-runtime.C6pM4YaU.js";var i=r();function a(){return(0,i.jsx)(t,{component:e,componentDoc:n.Sun,defaultProps:{size:`s`}})}export{a as SunDemo};

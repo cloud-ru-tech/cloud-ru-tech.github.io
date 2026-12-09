@@ -1,1 +1,0 @@
-import{n as e,r as t,t as n}from"./PromoTagPredefined.9pMYDJ2M.js";import{t as r}from"./jsx-runtime.C6pM4YaU.js";var i=r();function a(){return(0,i.jsx)(n,{variant:t.Preview,context:e.Service})}export{a as PreviewService};
