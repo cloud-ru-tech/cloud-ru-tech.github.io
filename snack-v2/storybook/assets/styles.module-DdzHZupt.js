@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";var t,n,r,i,a,o;function s(){return(s=e((()=>{t=`_matrix_1r1of_4`,n=`_desktop_1r1of_8`,r=`_tablet_1r1of_12`,i=`_mobile_1r1of_16`,a=`_nav_1r1of_20`,o={matrix:t,desktop:n,tablet:r,mobile:i,nav:a}})))()}export{o as n,s as t};
+//# sourceMappingURL=styles.module-DdzHZupt.js.map

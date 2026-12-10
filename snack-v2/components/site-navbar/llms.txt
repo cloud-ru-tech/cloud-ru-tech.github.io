@@ -1,0 +1,70 @@
+﻿# @cloud-ru/ds-site-navbar
+
+> Якорная навигация по разделам страницы.
+
+Docs: /snack-v2/components/site-navbar/
+
+## Установка
+
+```sh
+pnpm add @cloud-ru/ds-site-navbar
+```
+
+## API
+
+### NavBar
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `activeId` | `string` | — | no | Идентификатор текущего раздела в управляемом режиме. |
+| `className` | `string` | — | no | CSS-класс панели. |
+| `data-test-id` | `string` | `nav-bar` | yes | Идентификатор для поиска элемента в автотестах. |
+| `defaultActiveId` | `string` | — | no | Начальный раздел. По умолчанию выбран первый доступный пункт. |
+| `items` | `NavBarItem[]` | — | yes | Разделы страницы в порядке отображения. |
+| `onItemClick` | `((id: string, event: MouseEvent<HTMLAnchorElement, MouseEvent>) => void)` | — | no | Обработчик выбора. Для собственной прокрутки вызови event.preventDefault(). |
+| `sticky` | `boolean` | `false` | no | Закреплять панель после прокрутки мимо её исходного положения. |
+| `topOffset` | `number` | `0` | no | Расстояние в пикселях от верхнего края окна до закреплённой панели. |
+
+#### Related types
+- `NavBarItem` (interface)
+
+### NavBarLink
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `item` | `NavBarItem` | — | yes |  |
+| `onSelect` | `(id: string, event: MouseEvent<HTMLAnchorElement, MouseEvent>) => void` | — | yes |  |
+| `selected` | `boolean` | — | yes |  |
+| `testId` | `string` | — | yes |  |
+
+## Примеры
+
+### ProductSections
+
+```tsx
+import { NavBar } from '@cloud-ru/ds-site-navbar';
+
+export const productSections = [
+  { id: 'compute-features', label: 'Возможности' },
+  { id: 'compute-prices', label: 'Стоимость' },
+  { id: 'compute-faq', label: 'Вопросы и ответы' },
+];
+
+export function ProductSections() {
+  return (
+    <>
+      <NavBar items={productSections} aria-label='Разделы Evolution Compute' />
+      <section id='compute-features'>
+        <h3>Возможности</h3>
+        <p>Создавайте виртуальные машины нужной конфигурации.</p>
+      </section>
+      <section id='compute-prices'>
+        <h3>Стоимость</h3>
+        <p>Расходы зависят от конфигурации и времени работы машины.</p>
+      </section>
+      <section id='compute-faq'>
+        <h3>Вопросы и ответы</h3>
+        <p>Параметры виртуальной машины можно изменить в личном кабинете.</p>
+      </section>
+    </>
+  );
+}
+```
