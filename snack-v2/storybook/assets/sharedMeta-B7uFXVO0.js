@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{n as t,t as n}from"./Table-BVSyvmC8.js";import{n as r,t as i}from"./withTableStorySurface-Vy_4p5It.js";var a;function o(){return(o=e((()=>{t(),i(),a={component:n,parameters:{layout:`fullscreen`},decorators:[r]}})))()}export{a as n,o as t};
-//# sourceMappingURL=sharedMeta-B7uFXVO0.js.map
