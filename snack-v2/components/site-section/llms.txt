@@ -146,6 +146,21 @@ pnpm add @cloud-ru/ds-site-section
 | `onError` | `(() => void)` | — | no | Вызывается при ошибке загрузки или воспроизведения видео. |
 | `onPlay` | `(() => void)` | — | no | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
 
+### PartnerLogos
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `interval` | `number` | — | yes |  |
+| `items` | `SectionPartnersItem[]` | — | yes |  |
+| `onSelect` | `(value: string) => void` | — | yes |  |
+| `panelId` | `string` | — | yes |  |
+| `value` | `string` | — | yes |  |
+
+### PartnerTestimonial
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `announce` | `boolean` | — | yes |  |
+| `item` | `SectionPartnersItem` | — | yes |  |
+
 ### PersonalManagerBenefit
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -626,6 +641,35 @@ pnpm add @cloud-ru/ds-site-section
 - `SelectionState` (interface)
 - `TabsSegmentedItem` (interface)
 - `VideoPlayerProps` (interface)
+
+### SectionPartners
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `allCasesLink` | `{ title: string; href: string; target?: string; }` | — | no | Акцентная ссылка на страницу со всеми кейсами. |
+| `autoPlayInterval` | `number` | `6000` | no | Интервал смены кейсов в миллисекундах. По умолчанию 6000. Значение 0 отключает автопоказ. |
+| `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | `section-partners` | yes | Идентификатор для поиска элемента в автотестах. |
+| `defaultValue` | `string` | — | no | Изначально выбранный кейс. По умолчанию показывается первый в списке. |
+| `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
+| `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionPartnersItem[]` | — | yes | Кейсы в порядке показа. При пустом списке остаются заголовок и ссылка на все кейсы. |
+| `onChange` | `((value: string) => void)` | — | no | Получает идентификатор нового кейса при ручном или автоматическом переходе. |
+| `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `h1 \| h2 \| h3 \| h4` | — | no | Тег заголовка. |
+| `value` | `string` | — | no | Выбранный кейс, если выбором управляет родитель. |
+
+#### Related types
+- `SectionBackground` (interface)
+- `SectionBackgroundFill` = `blueBackground | decorTransparent | greenBackground | neutralBackground | neutralBackground1Level | orangeBackground | pinkBackground | primaryBackground | redBackground | transparent | violetBackground | yellowBackground`
+- `SectionContainer` = `new | old`
+- `SectionContainerBackground` (alias)
+- `SectionPartnersItem` (interface)
+- `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `SiteImageProps` (interface)
+- `ThemeAppearance` (interface)
 
 ### SectionPersonalManager
 | Prop | Type | Default | Required | Description |
@@ -1179,6 +1223,30 @@ export function OldContainer() {
     <SectionBasic container='old' title='Облачные сервисы' description='Отступы и ширина страниц до редизайна.'>
       <p>Контент секции</p>
     </SectionBasic>
+  );
+}
+```
+
+### Partners
+
+```tsx
+import { SectionPartners } from '@cloud-ru/ds-site-section';
+import { useState } from 'react';
+
+import { ALL_CASES_LINK, PARTNERS } from '../../stories/SectionPartners/fixtures';
+
+export function Partners() {
+  const [partner, setPartner] = useState(PARTNERS[0].value);
+
+  return (
+    <SectionPartners
+      container='new'
+      title='Истории партнёров'
+      items={PARTNERS}
+      value={partner}
+      onChange={setPartner}
+      allCasesLink={ALL_CASES_LINK}
+    />
   );
 }
 ```

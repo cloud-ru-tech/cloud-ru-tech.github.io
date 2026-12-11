@@ -12,6 +12,12 @@ pnpm add @cloud-ru/ds-site-cta-accent-card
 
 ## API
 
+### ArrowLink
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `className` | `string` | — | no |  |
+| `size` | `24 \| 48` | — | yes |  |
+
 ### CtaAccentCard
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|

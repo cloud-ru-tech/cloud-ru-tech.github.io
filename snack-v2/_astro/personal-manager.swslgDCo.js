@@ -1,0 +1,1 @@
+var e=`/snack-v2/_astro/personal-manager.BvWa5KJl.png`;export{e as t};

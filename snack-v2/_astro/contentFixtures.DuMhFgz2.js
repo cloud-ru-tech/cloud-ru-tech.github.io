@@ -1,1 +1,0 @@
-import{t as e}from"./mediaFixtures.G2nESqbi.js";var t={type:`image`,src:e,alt:`Панель управления облачной инфраструктурой`};export{t};
