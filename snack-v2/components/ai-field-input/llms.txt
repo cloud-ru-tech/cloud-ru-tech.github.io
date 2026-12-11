@@ -134,6 +134,7 @@ pnpm add @cloud-ru/ds-ai-field-input
 | `className` | `string` | — | no | Доп. класс корня. |
 | `data-test-id` | `string` | `ai-field-input__model` | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Выключенная кнопка. Внутри выключенного поля выключается автоматически. |
+| `icon` | `ReactNode` | — | no | Только mobile: иконка Snack или логотип модели для варианта iconOnly. Без графики показывается название. |
 | `innerRef` | `Ref<HTMLButtonElement>` | — | no | Ref на кнопку. |
 | `items` | `AiFieldInputFooterMenuItem[]` | — | no | Пункты выпадающего списка: на desktop — над кнопкой, на mobile — в шторке снизу. Без пунктов кнопка только сообщает о нажатии через `onClick`. |
 | `label` | `string` | — | yes | Имя текущей модели. Длиннее 180px обрезается многоточием. |
@@ -145,6 +146,23 @@ pnpm add @cloud-ru/ds-ai-field-input
 #### Related types
 - `AiFieldInputFooterButtonTooltip` (interface)
 - `AiFieldInputFooterMenuItem` (interface)
+
+### AiFieldInputModelSheet
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `data-test-id` | `string` | `ai-field-input__model-sheet` | yes | Идентификатор для поиска элемента в автотестах. |
+| `effortId` | `string` | — | no | Идентификатор текущего уровня усилий. |
+| `efforts` | `Omit<AiFieldInputModelSheetOption, "icon">[]` | `[]` | no | Доступные усилия для текущей модели. Без вариантов строка «Усилия» недоступна. |
+| `modelId` | `string` | — | no | Идентификатор текущей модели. |
+| `models` | `AiFieldInputModelSheetOption[]` | — | yes | Доступные модели. |
+| `onClose` | `() => void` | — | yes | Запрос на закрытие шторки. |
+| `onEffortSelect` | `((id: string) => void)` | — | no | Выбор уровня усилий. |
+| `onModelSelect` | `(id: string) => void` | — | yes | Выбор модели. |
+| `open` | `boolean` | — | yes | Открыта ли мобильная шторка. |
+
+#### Related types
+- `AiFieldInputFooterMenuItem` (interface)
+- `AiFieldInputModelSheetOption` (interface)
 
 ### AiFieldInputPlusButton
 | Prop | Type | Default | Required | Description |
@@ -247,6 +265,8 @@ _Нет публичных пропсов._
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Нажатие. |
 | `onMouseDown` | `MouseEventHandler<HTMLButtonElement>` | — | no |  |
 | `onSelect` | `((id: string) => void)` | — | no | Выбор пункта выпадающего списка. |
+| `pressed` | `boolean` | — | no |  |
+| `searchable` | `boolean` | — | no |  |
 | `tooltip` | `AiFieldInputFooterButtonTooltip` | — | no | Подсказка при наведении. |
 
 ### FooterMenu
@@ -270,6 +290,7 @@ _Нет публичных пропсов._
 | `label` | `string` | — | yes |  |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Нажатие. |
 | `onSelect` | `((id: string) => void)` | — | no | Выбор пункта выпадающего списка. |
+| `pressed` | `boolean` | — | no |  |
 | `searchable` | `boolean` | — | no |  |
 | `tooltip` | `AiFieldInputFooterButtonTooltip` | — | no | Подсказка при наведении. |
 | `width` | `effort \| model` | — | yes |  |
