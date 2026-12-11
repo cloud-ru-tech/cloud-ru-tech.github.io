@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{n as t,t as n}from"./storySettings-D6ANwpq5.js";var r,i,a;function o(){return(o=e((()=>{n(),r={...t,title:`Site/Section/SectionLeading`},i={tags:[`dev`,`test`]},a=[`Playground`]})))()}o();export{i as Playground,a as __namedExportsOrder,r as default};
-//# sourceMappingURL=SectionLeading.Playground.stories-Cc6_5Qej.js.map
