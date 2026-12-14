@@ -1,0 +1,1 @@
+import{t as e}from"./AvatarDetail.aq6-NTkt.js";import{t}from"./jsx-runtime.C6pM4YaU.js";var n=t();function r(){return(0,n.jsx)(e,{name:`Иванов Иван`})}export{r as Basic};
