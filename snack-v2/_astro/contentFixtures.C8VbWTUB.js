@@ -1,0 +1,1 @@
+import{t as e}from"./mediaFixtures.BIVY7VLE.js";var t={type:`image`,src:e,alt:`Панель управления облачной инфраструктурой`};export{t};

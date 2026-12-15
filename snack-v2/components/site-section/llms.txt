@@ -752,6 +752,29 @@ pnpm add @cloud-ru/ds-site-section
 | `showTabs` | `boolean` | — | yes | Показывает вкладки. При пустом списке категорий вкладки скрыты. |
 | `value` | `string` | — | no | Значение выбранной категории. |
 
+### SectionRelationsCarousel
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | no | CSS-класс корня. |
+| `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | `section-relations-carousel` | yes | Идентификатор для поиска элемента в автотестах. |
+| `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionRelationsCarouselItem[]` | — | yes | Материалы в порядке показа. После загрузки пустой массив скрывает секцию. |
+| `loading` | `boolean` | `false` | no | Показывает скелетоны до появления первых материалов. |
+| `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `h1 \| h2 \| h3 \| h4` | `h2` | no | Тег заголовка. |
+
+#### Related types
+- `SectionBackground` (interface)
+- `SectionBackgroundFill` = `blueBackground | decorTransparent | greenBackground | neutralBackground | neutralBackground1Level | orangeBackground | pinkBackground | primaryBackground | redBackground | transparent | violetBackground | yellowBackground`
+- `SectionContainer` = `new | old`
+- `SectionContainerBackground` (alias)
+- `SectionRelationsCarouselItem` (alias)
+- `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `ThemeAppearance` (interface)
+
 ### SectionStats
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -1477,6 +1500,71 @@ export function SectionLeadingDemo() {
       footerDescription='По данным исследований рынка облачных и AI-сервисов.'
     />
   );
+}
+```
+
+### SectionRelationsCarousel
+
+```tsx
+import { SectionRelationsCarousel, SectionRelationsCarouselItem } from '@cloud-ru/ds-site-section';
+
+import ai from '../assets/leading/ai.png?url';
+import iaas from '../assets/leading/iaas.png?url';
+import paas from '../assets/leading/paas.png?url';
+
+export const RELATIONS_ITEMS: SectionRelationsCarouselItem[] = [
+  {
+    id: 'cloud-conference',
+    type: 'eventUpcoming',
+    title: 'Облачная инфраструктура для бизнеса',
+    meta: 'Конференция · Онлайн',
+    date: '20 июля',
+    dateHint: 'через 3 дня',
+    participantsCount: 95,
+    href: '/events/cloud-conference',
+    image: { src: iaas, alt: '' },
+  },
+  {
+    id: 'deploy-webinar',
+    type: 'eventPast',
+    title: 'Как развернуть приложение в облаке',
+    meta: 'Вебинар · Онлайн',
+    hasRecording: true,
+    href: '/events/deploy-webinar',
+    image: { src: paas, alt: '' },
+  },
+  {
+    id: 'ai-model',
+    type: 'blog',
+    title: 'Как выбрать модель для ИИ-помощника',
+    meta: 'Блог · 8 минут',
+    href: '/blog/ai-model',
+    target: '_blank',
+    image: { src: ai, alt: '' },
+  },
+  {
+    id: 'cloud-basics',
+    type: 'course',
+    title: 'Основы облачных вычислений',
+    meta: 'Курс · 4 часа',
+    href: '/education/cloud-basics',
+    target: '_blank',
+    image: { src: iaas, alt: '' },
+  },
+  {
+    id: 'cloud-certification',
+    type: 'course',
+    title: 'Облачный инженер',
+    meta: 'Сертификация',
+    actionLabel: 'Подробнее о сертификации',
+    href: '/education/cloud-certification',
+    target: '_blank',
+    image: { src: paas, alt: '' },
+  },
+];
+
+export function SectionRelationsCarouselDemo() {
+  return <SectionRelationsCarousel container='new' title='Материалы по теме' items={RELATIONS_ITEMS} />;
 }
 ```
 

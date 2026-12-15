@@ -1,0 +1,82 @@
+﻿# @cloud-ru/ds-site-cards
+
+> Карточка со ссылкой на мероприятие, статью или курс.
+
+Docs: /snack-v2/components/site-cards/
+
+## Установка
+
+```sh
+pnpm add @cloud-ru/ds-site-cards
+```
+
+## API
+
+### CardRelation
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `actionLabel` | `string` | — | no | Подпись ссылки. По умолчанию зависит от типа материала и языка интерфейса. |
+| `className` | `string` | — | no | Дополнительный класс карточки. |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
+| `date` | `string` | — | yes | Дата начала в формате для показа. |
+| `dateHint` | `string` | — | no | Уточнение даты, например «через 3 дня». |
+| `hasRecording` | `boolean` | — | no | Показывает отметку о доступной записи. |
+| `href` | `string` | — | yes | Адрес материала или страницы регистрации. |
+| `image` | `Pick<SiteImageProps, "src" \| "alt">` | — | yes | Обложка материала. Для декоративного изображения передайте пустой alt. |
+| `meta` | `string` | — | yes | Категория, формат и другие сведения о материале одной строкой. |
+| `onClick` | `MouseEventHandler<HTMLAnchorElement>` | — | no | Обработчик нажатия на ссылку материала. |
+| `participantsCount` | `number` | — | no | Число зарегистрированных участников. |
+| `target` | `HTMLAttributeAnchorTarget` | — | no | Где открыть материал. По умолчанию ссылка открывается в текущей вкладке. |
+| `title` | `string` | — | yes | Заголовок материала. |
+| `titleTag` | `h2 \| h3 \| h4 \| h5 \| h6` | — | no | Уровень заголовка. По умолчанию h3. |
+| `type` | `blog \| course \| eventPast \| eventUpcoming` | — | yes | Предстоящее мероприятие с датой и регистрацией. Прошедшее мероприятие. Статья или учебный курс. |
+
+#### Related types
+- `SiteImageProps` (interface)
+
+### RelationContent
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `actionLabel` | `string` | — | no | Подпись ссылки. По умолчанию зависит от типа материала и языка интерфейса. |
+| `className` | `string` | — | no | Дополнительный класс карточки. |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
+| `date` | `string` | — | yes | Дата начала в формате для показа. |
+| `dateHint` | `string` | — | no | Уточнение даты, например «через 3 дня». |
+| `hasRecording` | `boolean` | — | no | Показывает отметку о доступной записи. |
+| `href` | `string` | — | yes | Адрес материала или страницы регистрации. |
+| `image` | `Pick<SiteImageProps, "src" \| "alt">` | — | yes | Обложка материала. Для декоративного изображения передайте пустой alt. |
+| `meta` | `string` | — | yes | Категория, формат и другие сведения о материале одной строкой. |
+| `onClick` | `MouseEventHandler<HTMLAnchorElement>` | — | no | Обработчик нажатия на ссылку материала. |
+| `participantsCount` | `number` | — | no | Число зарегистрированных участников. |
+| `target` | `HTMLAttributeAnchorTarget` | — | no | Где открыть материал. По умолчанию ссылка открывается в текущей вкладке. |
+| `title` | `string` | — | yes | Заголовок материала. |
+| `titleTag` | `h2 \| h3 \| h4 \| h5 \| h6` | — | no | Уровень заголовка. По умолчанию h3. |
+| `type` | `blog \| course \| eventPast \| eventUpcoming` | — | yes | Предстоящее мероприятие с датой и регистрацией. Прошедшее мероприятие. Статья или учебный курс. |
+
+## Примеры
+
+### UpcomingEvent
+
+```tsx
+import { CardRelation } from '@cloud-ru/ds-site-cards';
+
+import cover from '../assets/cover.jpg?url';
+
+export function UpcomingEvent() {
+  return (
+    <div style={{ maxWidth: 384 }}>
+      <CardRelation
+        type='eventUpcoming'
+        title='Как масштабировать облачную инфраструктуру'
+        meta='Вебинар · Онлайн'
+        href='/events/cloud-infrastructure'
+        image={{ src: cover, alt: '' }}
+        date='20 июля'
+        dateHint='через 3 дня'
+        participantsCount={128}
+        data-test-id='cloud-infrastructure-event'
+      />
+    </div>
+  );
+}
+```
