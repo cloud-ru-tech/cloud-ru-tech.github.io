@@ -50,6 +50,7 @@ pnpm add @cloud-ru/ds-uikit-product-welcome-tour
 ### WelcomeTour
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
+| `blockTargetInteraction` | `boolean` | `true` | no | Перехватывать нажатия в подсвеченной области, пока открыт тур. |
 | `buttons` | `TourButton[]` | `[TOUR_BUTTON.Back, TOUR_BUTTON.Primary, TOUR_BUTTON.Skip]` | no | Набор кнопок подсказки. |
 | `defaultOpen` | `boolean` | `false` | no | Запущен ли тур изначально. Неуправляемый режим. |
 | `defaultStepIndex` | `number` | `0` | no | Индекс шага, с которого начинается тур. Неуправляемый режим. |
