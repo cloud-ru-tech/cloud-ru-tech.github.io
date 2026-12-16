@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{I as t,L as n}from"./iframe-4u1EobEV.js";function r(){return n()}function i(){return(i=e((()=>{t()})))()}export{r as n,i as t};
-//# sourceMappingURL=usePortalContext-DhZ1s6k4.js.map
