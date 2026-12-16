@@ -34,6 +34,7 @@ pnpm add @cloud-ru/ds-search-private
 | `onSubmit` | `((value: string) => void)` | — | no | Колбек на подтверждение поиска по строке |
 | `placeholder` | `string` | — | no | Значение плейсхолдера |
 | `showClearButton` | `boolean` | `true` | no | Отображение кнопки Очистки поля |
+| `showSearchIcon` | `boolean` | `true` | no | Отображение иконки поиска и спиннера загрузки |
 | `size` | `l \| m \| s` | `m` | no | Размер |
 | `tabIndex` | `number` | — | no |  |
 | `value` | `string` | — | no | Значение input |
