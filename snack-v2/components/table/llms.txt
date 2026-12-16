@@ -80,6 +80,7 @@ pnpm add @cloud-ru/ds-table
 | `enableSelectPinned` | `boolean` | — | no | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
 | `expanding` | `{ getSubRows: (element: T) => T[]; expandingColumnDefinition: TreeColumnDefinitionProps<T>; initialState?: ExpandedState; state?: ExpandedState \| undefined; onChange?(state: ExpandedState): void; } \| undefined` | — | no | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, `initialState`, `state`, `onChange`. |
+| `exportSettings` | `ExportSettings<T>` | — | no | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | no | Растягивать таблицу на всю ширину контейнера. При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `((data: T) => TableRowColor)` | — | no | Функция определения цвета фона строки по её данным. Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. @param data данные строки @returns цвет фона строки или `undefined` |
 | `getRowId` | `((originalRow: T, index: number, parent?: Row<T>) => string)` | — | no | Функция получения уникального идентификатора строки |
@@ -97,7 +98,7 @@ pnpm add @cloud-ru/ds-table
 | `moreActions` | `Action[]` | — | no | Элементы выпадающего списка кнопки с действиями |
 | `noDataState` | `EmptyStateProps` | — | no | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | no | Экран при отсутствии результатов поиска или фильтров |
-| `onExport` | `(() => void)` | — | no | Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок. |
+| `onExport` | `((rows: T[]) => void)` | — | no | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `undefined` | — | no |  |
 | `onPaginationOrDataChange` | `((data: T[]) => void)` | — | no |  |
 | `onQuerySuccess` | `(() => void)` | — | no |  |
@@ -169,6 +170,7 @@ pnpm add @cloud-ru/ds-table
 | `enableSelectPinned` | `boolean` | — | no | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
 | `expanding` | `{ getSubRows: (element: TData) => TData[]; expandingColumnDefinition: TreeColumnDefinitionProps<TData>; initialState?: ExpandedState; state?: ExpandedState \| undefined; onChange?(state: ExpandedState): void; } \| undefined` | — | no | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, `initialState`, `state`, `onChange`. |
+| `exportSettings` | `ExportSettings<TData>` | — | no | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | no | Растягивать таблицу на всю ширину контейнера. При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `((data: TData) => TableRowColor)` | — | no | Функция определения цвета фона строки по её данным. Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. @param data данные строки @returns цвет фона строки или `undefined` |
 | `getRowId` | `((row: TData) => string)` | — | no |  |
@@ -185,7 +187,7 @@ pnpm add @cloud-ru/ds-table
 | `moreActions` | `Action[]` | — | no | Элементы выпадающего списка кнопки с действиями |
 | `noDataState` | `EmptyStateProps` | — | no | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | no | Экран при отсутствии результатов поиска или фильтров |
-| `onExport` | `(() => void)` | — | no | Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок. |
+| `onExport` | `((rows: TData[]) => void)` | — | no | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `(() => void)` | — | no | Колбэк дозагрузки следующей порции данных. В режиме `loadMoreTrigger='scroll'` вызывается автоматически при достижении конца списка; в режиме `loadMoreTrigger='button'` — по нажатию кнопки «Показать ещё». |
 | `onRefresh` | `(() => void)` | — | no | Колбэк обновления данных |
 | `onRowClick` | `RowClickHandler<TData>` | — | no | Колбэк клика по строке |
@@ -223,6 +225,7 @@ pnpm add @cloud-ru/ds-table
 - `ColumnVirtualizer` (alias)
 - `EmptyStateProps` (interface)
 - `Except` (alias)
+- `ExportSettings` (interface)
 - `FilterRow` (interface)
 - `LayoutPresets` (interface)
 - `LoadMoreTrigger` = `button | scroll`
@@ -231,7 +234,6 @@ pnpm add @cloud-ru/ds-table
 - `RowClickHandler` (alias)
 - `RowVirtualizer` (alias)
 - `StickyControls` (interface)
-- `StickyControlsLayoutDefaults` (interface)
 - `TableLayoutDefaults` (interface)
 - `TableRowColor` = `blue | green | neutral | orange | pink | red | violet | yellow`
 - `ToolbarPersistConfig` (interface)
@@ -294,6 +296,7 @@ pnpm add @cloud-ru/ds-table
 | `enableSelectPinned` | `boolean` | — | no | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
 | `expanding` | `{ getSubRows: (element: TData) => TData[]; expandingColumnDefinition: TreeColumnDefinitionProps<TData>; initialState?: ExpandedState; state?: ExpandedState \| undefined; onChange?(state: ExpandedState): void; } \| undefined` | — | no | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, `initialState`, `state`, `onChange`. |
+| `exportSettings` | `ExportSettings<TData>` | — | no | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | no | Растягивать таблицу на всю ширину контейнера. При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `((data: TData) => TableRowColor)` | — | no | Функция определения цвета фона строки по её данным. Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. @param data данные строки @returns цвет фона строки или `undefined` |
 | `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | no | Функция получения уникального идентификатора строки |
@@ -315,7 +318,7 @@ pnpm add @cloud-ru/ds-table
 | `noResultsState` | `EmptyStateProps` | — | no | Экран при отсутствии результатов поиска или фильтров |
 | `offset` | `number` | `0` | no | Смещение |
 | `onChangePage` | `(offset: number, limit: number) => void` | — | yes |  |
-| `onExport` | `(() => void)` | — | no | Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок. |
+| `onExport` | `((rows: TData[]) => void)` | — | no | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `undefined` | — | no |  |
 | `onRefresh` | `(() => void)` | — | no | Колбэк обновления данных |
 | `onRowClick` | `RowClickHandler<TData>` | — | no | Колбэк клика по строке |
@@ -346,12 +349,12 @@ pnpm add @cloud-ru/ds-table
 
 #### Related types
 - `Action` (interface)
-- `BaseChipProps` (interface)
 - `BulkAction` (interface)
 - `ColumnDefinition` (alias)
 - `ColumnVirtualizer` (alias)
 - `EmptyStateProps` (interface)
 - `Except` (alias)
+- `ExportSettings` (interface)
 - `FilterRow` (interface)
 - `IconPredefinedProps` (interface)
 - `LayoutPresets` (interface)
@@ -421,6 +424,7 @@ pnpm add @cloud-ru/ds-table
 | `enableSelectPinned` | `boolean` | `false` | no | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
 | `expanding` | `{ getSubRows: (element: TData) => TData[]; expandingColumnDefinition: TreeColumnDefinitionProps<TData>; initialState?: ExpandedState; state?: ExpandedState \| undefined; onChange?(state: ExpandedState): void; } \| undefined` | — | no | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, `initialState`, `state`, `onChange`. |
+| `exportSettings` | `ExportSettings<TData>` | — | no | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | no | Растягивать таблицу на всю ширину контейнера. При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `((data: TData) => TableRowColor)` | — | no | Функция определения цвета фона строки по её данным. Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. @param data данные строки @returns цвет фона строки или `undefined` |
 | `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | no | Функция получения уникального идентификатора строки |
@@ -438,7 +442,7 @@ pnpm add @cloud-ru/ds-table
 | `moreActions` | `Action[]` | — | no | Элементы выпадающего списка кнопки с действиями |
 | `noDataState` | `EmptyStateProps` | — | no | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | no | Экран при отсутствии результатов поиска или фильтров |
-| `onExport` | `(() => void)` | — | no | Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок. |
+| `onExport` | `((rows: TData[]) => void)` | — | no | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `(() => void)` | — | no | Колбэк дозагрузки следующей порции данных. В режиме `loadMoreTrigger='scroll'` вызывается автоматически при достижении конца списка; в режиме `loadMoreTrigger='button'` — по нажатию кнопки «Показать ещё». |
 | `onRefresh` | `(() => void)` | — | no | Колбэк обновления данных |
 | `onRowClick` | `RowClickHandler<TData>` | — | no | Колбэк клика по строке |
@@ -472,13 +476,13 @@ pnpm add @cloud-ru/ds-table
 
 #### Related types
 - `Action` (interface)
-- `BaseChipProps` (interface)
 - `BulkAction` (interface)
 - `ColumnDefinition` (alias)
 - `ColumnVirtualizer` (alias)
-- `DroplistListProps` (alias)
 - `EmptyStateProps` (interface)
 - `Except` (alias)
+- `ExportMenuItem` (interface)
+- `ExportSettings` (interface)
 - `FilterRow` (interface)
 - `LayoutPresets` (interface)
 - `LoadMoreTrigger` = `button | scroll`
@@ -659,6 +663,7 @@ _Нет публичных пропсов._
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
 | `expandingInitialState` | `ExpandedState` | — | no |  |
 | `expandingState` | `ExpandedState` | — | no |  |
+| `exportSettings` | `ExportSettings<TData>` | — | no | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | no | Растягивать таблицу на всю ширину контейнера. При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getChildren` | `(row: TData) => TData[] \| undefined` | — | yes |  |
 | `getRowBackgroundColor` | `((data: TData) => TableRowColor)` | — | no | Функция определения цвета фона строки по её данным. Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. @param data данные строки @returns цвет фона строки или `undefined` |
@@ -677,7 +682,7 @@ _Нет публичных пропсов._
 | `noDataState` | `EmptyStateProps` | — | no | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | no | Экран при отсутствии результатов поиска или фильтров |
 | `onExpandingChange` | `((state: ExpandedState) => void)` | — | no |  |
-| `onExport` | `(() => void)` | — | no | Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок. |
+| `onExport` | `((rows: TData[]) => void)` | — | no | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `undefined` | — | no |  |
 | `onRefresh` | `(() => void)` | — | no | Колбэк обновления данных |
 | `onRowClick` | `RowClickHandler<TData>` | — | no | Колбэк клика по строке |
@@ -713,6 +718,7 @@ _Нет публичных пропсов._
 - `ColumnVirtualizer` (alias)
 - `EmptyStateProps` (interface)
 - `Except` (alias)
+- `ExportSettings` (interface)
 - `FilterRow` (interface)
 - `LayoutPresets` (interface)
 - `RowClickHandler` (alias)
@@ -726,4 +732,3 @@ _Нет публичных пропсов._
 - `ToolbarPersistConfig` (interface)
 - `TreeTablePrimaryColumn` (interface)
 - `TreeTableSelectionConfig` (interface)
-- `View` = `cards | table`
