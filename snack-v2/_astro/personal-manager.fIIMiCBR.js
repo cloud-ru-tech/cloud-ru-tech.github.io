@@ -1,0 +1,1 @@
+var e=`/snack-v2/_astro/personal-manager.DbnAzDpF.webp`;export{e as t};
