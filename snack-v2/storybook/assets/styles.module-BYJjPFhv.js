@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";var t,n,r,i,a,o;function s(){return(s=e((()=>{t=`_section_j5qne_4`,n=`_form_j5qne_12`,r=`_field_j5qne_13`,i=`_choices_j5qne_14`,a=`_formAnchor_j5qne_19`,o={section:t,form:n,field:r,choices:i,formAnchor:a}})))()}export{o as n,s as t};
+//# sourceMappingURL=styles.module-BYJjPFhv.js.map

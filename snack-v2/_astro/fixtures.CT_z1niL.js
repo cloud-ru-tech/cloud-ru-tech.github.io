@@ -1,0 +1,1 @@
+var e=`https://cdn-video.cloud.ru/backend/video/main-page/lk_evolution_compute.mp4`,t=`https://cdn.cloud.ru/backend/video/main-page/lk_evolution_compute_preview.webp`,n={src:e,poster:t,controls:!0};export{n,t};

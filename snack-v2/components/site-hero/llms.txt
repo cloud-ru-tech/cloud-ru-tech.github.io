@@ -24,6 +24,11 @@ pnpm add @cloud-ru/ds-site-hero
 | `testId` | `string` | — | yes |  |
 | `view` | `elevated \| filled \| function \| outline \| simple \| tonal \| undefined` | — | yes |  |
 
+### Countdown
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `startAt` | `string` | — | yes |  |
+
 ### Hero
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -72,10 +77,206 @@ pnpm add @cloud-ru/ds-site-hero
 | `subtitle` | `string` | — | no | Надзаголовок со строчной HTML-разметкой. |
 | `title` | `string` | — | yes | Заголовок страницы (h1). Поддерживает строчную HTML-разметку. |
 
+### HeroIntro
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `actions` | `ReactNode` | — | no | Кнопки под подзаголовком. |
+| `facts` | `HeroFact[]` | — | no | Факты под кнопками. |
+| `subtitle` | `string` | — | no | Подзаголовок под основным заголовком. |
+| `title` | `string` | — | yes | Основной заголовок. Поддерживает строчную HTML-разметку. |
+| `titleId` | `string` | — | yes |  |
+
+### HeroMain
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `actions` | `ReactNode` | — | no | Кнопки под подзаголовком. |
+| `autoSwipe` | `number` | `5` | no | Интервал автоматического перелистывания в секундах. По умолчанию 5. Значение 0 отключает автопрокрутку. |
+| `backgroundImage` | `string` | — | no | URL фонового изображения. Заполняет весь hero с сохранением пропорций. |
+| `className` | `string` | — | no | CSS-класс корневой секции. |
+| `container` | `new \| old` | `new` | no | Ширина контента и отступы, как у SectionBasic. |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
+| `facts` | `HeroFact[]` | — | no | Факты под кнопками. |
+| `id` | `string` | — | no | HTML-атрибут id секции. |
+| `promos` | `HeroPromo[]` | `[]` | no | До шести промокарточек. При ширине от 1280 px видны две карточки, ниже — одна. |
+| `showCompactBackgroundFade` | `boolean` | `false` | no | Включает нижний градиент на высоком desktop. При высоте hero до 680 px он включается автоматически. |
+| `state` | `{ page: number; onChange(page: number): void; }` | — | no | Состояние карусели для управления извне. Номер страницы начинается с нуля. |
+| `subtitle` | `string` | — | no | Подзаголовок под основным заголовком. |
+| `title` | `string` | — | yes | Основной заголовок. Поддерживает строчную HTML-разметку. |
+
+#### Related types
+- `HeroFact` (interface)
+- `HeroPromo` (interface)
+
 ### HeroNavigation
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `navBar` | `ReactNode \| NavBarProps` | — | no | Настройки NavBar со ссылками на разделы страницы или собственная панель навигации. |
+
+### HeroPagination
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `cycle` | `number` | — | yes | Счётчик перезапусков. Изменение значения запускает отсчёт заново даже при выборе той же страницы. |
+| `duration` | `number` | — | yes | Время заполнения активного сегмента в секундах. При 0 сегмент сразу заполнен, автопереход отключён. |
+| `onAdvance` | `() => void` | — | yes | Вызывается, когда активный сегмент полностью заполнился и пора перейти на следующую страницу. |
+| `onChange` | `(page: number) => void` | — | yes | Вызывается при нажатии на сегмент и получает индекс выбранной страницы, начиная с нуля. |
+| `page` | `number` | — | yes | Индекс активной страницы, начиная с нуля. |
+| `paused` | `boolean` | — | yes | Приостанавливает заполнение сегмента. После снятия паузы оно продолжается с того же места. |
+| `total` | `number` | — | yes | Количество страниц промокарусели. Каждой странице соответствует один сегмент. |
+
+### HeroPromoCard
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `description` | `string` | — | no | Краткое описание промокарточки. |
+| `disabled` | `boolean` | — | no | Отключает взаимодействие с промокарточкой. |
+| `href` | `string` | — | no | Адрес перехода. Без href карточка с onClick становится кнопкой. |
+| `id` | `string` | — | yes | Стабильный идентификатор промокарточки. |
+| `image` | `string` | — | no | URL иллюстрации. Кадрирование зависит от layoutType. |
+| `imageAlt` | `string` | — | no | Альтернативный текст иллюстрации. По умолчанию изображение декоративное. |
+| `onClick` | `((event: MouseEvent<HTMLButtonElement \| HTMLAnchorElement, MouseEvent>) => void)` | — | no | Обработчик нажатия на промокарточку. |
+| `showButton` | `boolean` | `true` | no | Показывает подпись «Подробнее» с шевроном вправо на компьютере и планшете. По умолчанию включена. |
+| `target` | `HTMLAttributeAnchorTarget` | — | no | Целевое окно ссылки. |
+| `title` | `string` | — | yes | Заголовок промокарточки. |
+
+### HeroPromoCarousel
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `autoSwipe` | `number` | — | yes | Интервал автоматического перелистывания в секундах. |
+| `promos` | `HeroPromo[]` | — | yes | Промокарточки для показа. |
+| `state` | `{ page: number; onChange(page: number): void; }` | — | no | Состояние карусели для управления извне. |
+
+### HeroPromoContent
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `description` | `string` | — | no | Краткое описание промокарточки. |
+| `image` | `string` | — | no | URL иллюстрации. Кадрирование зависит от layoutType. |
+| `imageAlt` | `string` | — | no | Альтернативный текст иллюстрации. По умолчанию изображение декоративное. |
+| `showButton` | `boolean` | `true` | no | Показывает подпись «Подробнее» с шевроном вправо на компьютере и планшете. По умолчанию включена. |
+| `title` | `string` | — | yes | Заголовок промокарточки. |
+
+### HeroPromoPages
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `navigation` | `MutableRefObject<PageChange \| undefined>` | — | yes |  |
+| `onStep` | `(direction: PageDirection) => void` | — | yes |  |
+| `page` | `number` | — | yes |  |
+| `perPage` | `number` | — | yes |  |
+| `playing` | `boolean` | — | yes |  |
+| `promos` | `HeroPromo[]` | — | yes |  |
+| `reducedMotion` | `boolean` | — | yes |  |
+| `swipe` | `boolean` | — | yes |  |
+| `total` | `number` | — | yes |  |
+
+### HeroSliderArrow
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `direction` | `next \| previous` | — | yes | Направление перелистывания. |
+| `onClick` | `() => void` | — | yes | Обработчик перелистывания. |
+
+### HeroWebinar
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `breadcrumbs` | `Item[]` | — | no | Путь к странице вебинара. |
+| `className` | `string` | — | no | CSS-класс секции. |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
+| `dateLabel` | `string` | — | no | Дата и время в формате для показа участнику. |
+| `durationLabel` | `string` | — | no | Подпись продолжительности вебинара. |
+| `formId` | `string` | — | no | ID формы на странице. Показывает ссылку на регистрацию в анонсе или на материалы завершённого вебинара. |
+| `formatLabel` | `string` | — | no | Подпись формата мероприятия. |
+| `id` | `string` | — | no | Якорь секции. |
+| `navigation` | `{ label: string; href: string; }[]` | — | no | Ссылки на разделы страницы. |
+| `onAddToCalendar` | `(() => void)` | — | no | Добавляет мероприятие в календарь участника. |
+| `onPlay` | `(() => void)` | — | no | Вызывается при первом запуске записи для текущего источника. |
+| `pageActions` | `WebinarPageActionOptions` | — | no | Настройки кнопок «Поделиться» и «Добавить в закладки». |
+| `poster` | `string` | — | no | Обложка вебинара. Для записи можно также задать video.poster. |
+| `registered` | `boolean` | — | no | Управляемое состояние регистрации участника. |
+| `registeredCount` | `number` | — | no | Число участников, зарегистрированных на вебинар. |
+| `registrationLink` | `{ href: string; label: string; }` | — | no | Основная ссылка анонса. Ведёт на страницу регистрации или к форме по якорю. |
+| `showStageGrid` | `boolean` | `true` | no | Показывать декоративный паттерн на фоне. По умолчанию true. |
+| `speakers` | `WebinarSpeaker[]` | — | no | Спикеры вебинара. |
+| `startAt` | `string` | — | no | Дата начала в ISO 8601 с часовым поясом. В анонсе включает обратный отсчёт. |
+| `startTime` | `number` | — | no | Стартовая позиция записи MP4 или HLS в секундах. |
+| `status` | `announce \| noRecord \| record` | — | yes | Анонс, опубликованная запись или завершённый вебинар без записи. |
+| `sticky` | `boolean` | `true` | no | Показывать компактную панель после прокрутки секции. По умолчанию true. |
+| `title` | `string` | — | yes | Заголовок страницы вебинара. |
+| `video` | `VideoPlayerProps` | — | no | Источник записи и настройки SiteVideo. |
+
+#### Related types
+- `Item` (interface)
+- `VideoPlayerProps` (interface)
+- `WebinarPageActionOptions` (interface)
+- `WebinarSpeaker` (interface)
+
+### Speaker
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `description` | `string` | — | no | Должность и компания. |
+| `index` | `number` | — | yes |  |
+| `name` | `string` | — | yes | Имя и фамилия спикера. |
+| `photo` | `string` | — | no | URL фотографии. При отсутствии фотографии аватар показывает инициалы. |
+
+### WebinarActions
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `href` | `string` | — | no |  |
+| `label` | `string` | — | no |  |
+| `onAddToCalendar` | `(() => void)` | — | no | Добавляет мероприятие в календарь участника. |
+| `registered` | `boolean` | — | no | Управляемое состояние регистрации участника. |
+| `registeredCount` | `number` | — | no | Число участников, зарегистрированных на вебинар. |
+| `status` | `announce \| noRecord \| record` | — | yes | Анонс, опубликованная запись или завершённый вебинар без записи. |
+
+### WebinarNav
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `activeHref` | `string` | — | no |  |
+| `items` | `{ label: string; href: string; }[]` | — | yes |  |
+
+### WebinarPageActions
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `getShareTime` | `(() => number)` | — | no |  |
+| `onOpenBookmarks` | `(() => void)` | — | no |  |
+| `onSavedChange` | `((saved: boolean) => void)` | — | no |  |
+| `saved` | `boolean` | — | no |  |
+| `shareUrl` | `string` | — | no |  |
+| `sticky` | `boolean` | `false` | no |  |
+
+### WebinarPoster
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `ended` | `boolean` | — | yes |  |
+| `poster` | `string` | — | no |  |
+| `startAt` | `string` | — | no |  |
+
+### WebinarRecording
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `mediaRef` | `RefObject<HTMLDivElement>` | — | yes |  |
+| `onPlay` | `(() => void)` | — | no |  |
+| `startTime` | `number` | — | no |  |
+| `video` | `VideoPlayerProps` | — | no |  |
+
+### WebinarShare
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `compact` | `boolean` | — | yes |  |
+| `getShareTime` | `(() => number)` | — | no |  |
+| `mobile` | `boolean` | — | yes |  |
+| `shareUrl` | `string` | — | no |  |
+| `testId` | `string` | — | yes |  |
+
+### WebinarSpeakers
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `speakers` | `WebinarSpeaker[]` | — | yes |  |
+
+### WebinarStickyBar
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `compactActions` | `ReactNode` | — | no |  |
+| `materialsHref` | `string` | — | no |  |
+| `navigation` | `ReactNode` | — | no |  |
+| `thumbnail` | `string` | — | no |  |
+| `title` | `string` | — | yes |  |
 
 ## Примеры
 
