@@ -1,0 +1,1 @@
+import{t as e}from"./Table.DRgPWY1S.js";import{t}from"./useTreeTableProps.2q5fRdu-.js";import{t as n}from"./jsx-runtime.C6pM4YaU.js";var r=n();function i(n){let i=t(n);return(0,r.jsx)(e,{...i})}export{i as t};
