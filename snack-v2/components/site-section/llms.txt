@@ -237,16 +237,18 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс корня. |
 | `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
-| `description` | `string` | — | no | Описание секции под заголовком. |
+| `description` | `string` | — | no | Описание секции. |
 | `expandedDefault` | `string \| string[]` | — | no |  |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionAccordionItem[]` | — | yes | Пункты аккордеона. |
 | `onExpandedChange` | `((value: string[]) => void) \| ((value: string) => void) \| undefined` | — | no |  |
 | `selectionMode` | `multiple \| single` | `multiple` | no |  |
 | `title` | `string` | — | yes | Заголовок секции. |
+| `titleType` | `centered \| descriptionRight \| descriptionUnderTitle \| small` | — | no | Расположение описания относительно заголовка. |
 
 #### Related types
 - `SectionAccordionItem` (interface)
+- `SectionTitleType` = `centered | descriptionRight | descriptionUnderTitle | small`
 
 ### SectionBasic
 | Prop | Type | Default | Required | Description |
@@ -576,19 +578,25 @@ pnpm add @cloud-ru/ds-site-section
 |------|------|---------|----------|-------------|
 | `backgroundColor` | `graphite-accent-default \| neutral-background \| neutral-background1-level` | `neutral-background1-level` | no | Фон секции. Нейтральные варианты следуют теме страницы, graphite-accent-default задаёт тёмную тему. По умолчанию neutral-background1-level. |
 | `className` | `string` | — | no | CSS-класс корня. |
+| `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `footerDescription` | `string` | — | no | Сноска под карточками, например название источника исследования. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `itemTitleTag` | `h3 \| h4 \| h5 \| h6` | `h3` | no | HTML-тег заголовков карточек. По умолчанию h3. |
 | `items` | `CardLeadingItem[]` | — | yes | Массив `CardLeadingItem[]` в порядке отображения. Секция показывает первые три карточки. При пустом массиве карточки скрыты. |
+| `moreButton` | `SectionMoreButton` | — | no | Кнопка «Показать еще» в футере. |
 | `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
 | `titleTag` | `h1 \| h2 \| h3 \| h4` | — | no | Тег заголовка. |
+| `titleType` | `centered \| descriptionRight \| descriptionUnderTitle \| small` | — | no | Раскладка заголовка. |
 
 #### Related types
 - `CardLeadingItem` (interface)
 - `SectionColor` = `graphite-accent-default | neutral-background | neutral-background1-level`
+- `SectionContainer` = `new | old`
+- `SectionMoreButton` (interface)
 - `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `SectionTitleType` = `centered | descriptionRight | descriptionUnderTitle | small`
 
 ### SectionLeadingContent
 | Prop | Type | Default | Required | Description |
@@ -1470,7 +1478,7 @@ export function SectionCatalog() {
 ### SectionLeading
 
 ```tsx
-import { SECTION_COLORS, SectionLeading } from '@cloud-ru/ds-site-section';
+import { CONTAINER, SECTION_COLORS, SectionLeading } from '@cloud-ru/ds-site-section';
 
 import ai from '../assets/leading/ai.png?url';
 import iaas from '../assets/leading/iaas.png?url';
@@ -1485,6 +1493,7 @@ const ITEMS = [
 export function SectionLeadingDemo() {
   return (
     <SectionLeading
+      container={CONTAINER.New}
       title='Cloud.ru — ведущий провайдер облачных и AI-технологий'
       backgroundColor={SECTION_COLORS.NeutralBackground}
       items={ITEMS}

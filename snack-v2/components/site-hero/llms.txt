@@ -48,6 +48,8 @@ pnpm add @cloud-ru/ds-site-hero
 | `subtitle` | `string` | — | no | Надзаголовок со строчной HTML-разметкой. |
 | `tags` | `ReactNode` | — | no | Теги перед заголовочным блоком, например несколько элементов PromoTag. |
 | `title` | `string` | — | yes | Заголовок страницы (h1). Поддерживает строчную HTML-разметку. |
+| `tooltipPlacement` | `bottom \| bottom-end \| bottom-start \| left \| left-end \| left-start \| right \| right-end \| right-start \| top \| top-end \| top-start` | — | no | Положение подсказки относительно значка. По умолчанию `top`. |
+| `tooltipText` | `string` | — | no | Текст подсказки в конце заголовка. Если текст пустой, значок скрыт. |
 
 #### Related types
 - `ColorScheme` = `dark | light`
@@ -57,6 +59,7 @@ pnpm add @cloud-ru/ds-site-hero
 - `Item` (interface)
 - `NavBarItem` (interface)
 - `NavBarProps` (interface)
+- `Placement` = `bottom | bottom-end | bottom-start | left | left-end | left-start | right | right-end | right-start | top | top-end | top-start`
 
 ### HeroBody
 | Prop | Type | Default | Required | Description |
@@ -69,6 +72,8 @@ pnpm add @cloud-ru/ds-site-hero
 | `subtitle` | `string` | — | no | Надзаголовок со строчной HTML-разметкой. |
 | `tags` | `ReactNode` | — | no | Теги перед заголовочным блоком, например несколько элементов PromoTag. |
 | `title` | `string` | — | yes | Заголовок страницы (h1). Поддерживает строчную HTML-разметку. |
+| `tooltipPlacement` | `bottom \| bottom-end \| bottom-start \| left \| left-end \| left-start \| right \| right-end \| right-start \| top \| top-end \| top-start` | — | no | Положение подсказки относительно значка. По умолчанию `top`. |
+| `tooltipText` | `string` | — | no | Текст подсказки в конце заголовка. Если текст пустой, значок скрыт. |
 
 ### HeroHeading
 | Prop | Type | Default | Required | Description |
@@ -76,6 +81,8 @@ pnpm add @cloud-ru/ds-site-hero
 | `description` | `string` | — | no | Описание под заголовком. Поддерживает HTML-разметку. |
 | `subtitle` | `string` | — | no | Надзаголовок со строчной HTML-разметкой. |
 | `title` | `string` | — | yes | Заголовок страницы (h1). Поддерживает строчную HTML-разметку. |
+| `tooltipPlacement` | `bottom \| bottom-end \| bottom-start \| left \| left-end \| left-start \| right \| right-end \| right-start \| top \| top-end \| top-start` | — | no | Положение подсказки относительно значка. По умолчанию `top`. |
+| `tooltipText` | `string` | — | no | Текст подсказки в конце заголовка. Если текст пустой, значок скрыт. |
 
 ### HeroIntro
 | Prop | Type | Default | Required | Description |
@@ -213,6 +220,13 @@ pnpm add @cloud-ru/ds-site-hero
 | `index` | `number` | — | yes |  |
 | `name` | `string` | — | yes | Имя и фамилия спикера. |
 | `photo` | `string` | — | no | URL фотографии. При отсутствии фотографии аватар показывает инициалы. |
+
+### TitleWithTooltip
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `title` | `string` | — | yes | Заголовок страницы (h1). Поддерживает строчную HTML-разметку. |
+| `tooltipPlacement` | `bottom \| bottom-end \| bottom-start \| left \| left-end \| left-start \| right \| right-end \| right-start \| top \| top-end \| top-start` | — | no | Положение подсказки относительно значка. По умолчанию `top`. |
+| `tooltipText` | `string` | — | no | Текст подсказки в конце заголовка. Если текст пустой, значок скрыт. |
 
 ### WebinarActions
 | Prop | Type | Default | Required | Description |

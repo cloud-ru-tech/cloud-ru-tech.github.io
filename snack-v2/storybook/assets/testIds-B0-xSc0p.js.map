@@ -1,0 +1,1 @@
+{"version":3,"file":"testIds-B0-xSc0p.js","names":["__esmMin","TEST_IDS","init_testIds"],"sources":["../../../../packages/site-section/stories/SectionLeading/testIds.ts"],"sourcesContent":["export const TEST_IDS = {\n  moreButton: 'leading-all-awards',\n  matrixTheme: 'section-leading-matrix-theme',\n} as const;\n"],"mappings":"A,uFAAa,EAAW,CACtB,WAAY,qBACZ,YAAa,8BACf,C"}
