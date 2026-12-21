@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{i as t,r as n}from"./AiButtonChevron-BAPs2Vci.js";var r;function i(){return(i=e((()=>{t(),r={root:n.root,disabled:`${n.root}-disabled`}})))()}export{i as n,r as t};
-//# sourceMappingURL=testIds-D7U2K4LR.js.map
