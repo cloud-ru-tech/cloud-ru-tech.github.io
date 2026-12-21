@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{a as t,i as n}from"./AiQueue-Cr6y8hcW.js";function r(e,t){return`${i.root}--${e}-${t}`}var i;function a(){return(a=e((()=>{t(),i={root:n.root,trigger:n.trigger,summary:n.summary,content:n.content,step:n.step}})))()}export{a as n,r,i as t};
-//# sourceMappingURL=testIds-Cj7p9C4P.js.map
