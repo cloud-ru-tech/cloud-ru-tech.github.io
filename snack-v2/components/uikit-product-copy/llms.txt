@@ -21,7 +21,7 @@ pnpm add @cloud-ru/ds-uikit-product-copy
 | `label` | `string` | — | no | Текст рядом с иконкой. Если не задан — кнопка отображается только с иконкой. |
 | `onClick` | `MouseEventHandler<HTMLButtonElement>` | — | no | Доп. обработчик клика. |
 | `size` | `l \| m \| s` | `s` | no | Размер кнопки (s / m / l). По-умолчанию s. |
-| `valueToCopy` | `string \| number` | — | yes | Значение для копирования в буфер. |
+| `valueToCopy` | `string \| number` | — | yes | Значение для копирования и подсказки. |
 
 #### Related types
 - `Size` = `l | m | s`
@@ -31,18 +31,24 @@ pnpm add @cloud-ru/ds-uikit-product-copy
 |------|------|---------|----------|-------------|
 | `buttonSize` | `l \| m \| s` | `s` | no | Размер встроенной кнопки копирования. По умолчанию s. |
 | `className` | `string` | — | no | Дополнительный класс корневого элемента. |
-| `content` | `ReactNode` | — | yes | Отображаемое содержимое. Если это строка/число — автоматически truncated и используется как значение для копирования по-умолчанию. |
+| `content` | `ReactNode` | — | yes | Содержимое строки. Длинный текст сокращается с многоточием. |
 | `copyButtonHideStrategy` | `hover \| never` | — | no | В режиме hover кнопка видна при наведении или клавиатурном фокусе внутри строки. В режиме never кнопка видна всегда. По умолчанию на мобильной раскладке действует never, на остальных — hover. |
 | `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<CopyLineLayoutDefaults>>>` | — | no | Переопределяет режим показа кнопки для выбранной раскладки. |
 | `onClick` | `MouseEventHandler<HTMLDivElement>` | — | no | Обработчик клика по строке. |
-| `valueToCopy` | `string \| number` | — | no | Значение, которое попадёт в буфер при клике. По-умолчанию равно content, если он string/number. |
+| `tooltip` | `boolean` | `true` | no | Показывает полное копируемое значение в подсказке. По умолчанию включена. |
+| `valueToCopy` | `string \| number` | — | no | Значение для копирования и подсказки. По умолчанию используется строка или число из `content`. |
 
 #### Related types
 - `CopyButtonHideStrategy` = `hover | never`
 - `CopyLineLayoutDefaults` (interface)
 - `LayoutPresets` (interface)
 - `Size` = `l | m | s`
+
+### CopyTooltip
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `value` | `string` | — | yes |  |
 
 ## Примеры
 

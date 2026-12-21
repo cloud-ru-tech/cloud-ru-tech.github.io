@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{n as t,t as n}from"./storySettings-WzId9pOQ.js";var r,i,a;function o(){return(o=e((()=>{n(),r={...t,title:`Site/Section/SectionCardsBenefitsPromo`},i={tags:[`dev`,`test`]},a=[`Playground`]})))()}o();export{i as Playground,a as __namedExportsOrder,r as default};
-//# sourceMappingURL=SectionCardsBenefitsPromo.Playground.stories-C9aat5mm.js.map
