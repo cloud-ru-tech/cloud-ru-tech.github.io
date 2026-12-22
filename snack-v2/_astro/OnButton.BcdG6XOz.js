@@ -1,0 +1,1 @@
+import{t as e}from"./Button.CpUXYhUy.js";import{t}from"./HotSpot.BmORySLG.js";import{t as n}from"./jsx-runtime.C6pM4YaU.js";var r=n();function i(){return(0,r.jsx)(t,{placement:`right-top`,children:(0,r.jsx)(e,{label:`Уведомления`,view:`outline`})})}export{i as OnButton};
