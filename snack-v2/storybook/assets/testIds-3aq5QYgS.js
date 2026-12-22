@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{a as t,o as n}from"./AiAttachment-CSOER8bV.js";var r;function i(){return(i=e((()=>{n(),r=t})))()}export{i as n,r as t};
-//# sourceMappingURL=testIds-3aq5QYgS.js.map
