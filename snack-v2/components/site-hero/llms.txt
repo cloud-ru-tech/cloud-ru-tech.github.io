@@ -24,6 +24,13 @@ pnpm add @cloud-ru/ds-site-hero
 | `testId` | `string` | — | yes |  |
 | `view` | `elevated \| filled \| function \| outline \| simple \| tonal \| undefined` | — | yes |  |
 
+### BookmarkButton
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `compact` | `boolean` | — | yes |  |
+| `pageActions` | `HeroPageActionOptions` | — | yes |  |
+| `testId` | `string` | — | yes |  |
+
 ### Countdown
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -43,6 +50,7 @@ pnpm add @cloud-ru/ds-site-hero
 | `layout` | `centered \| split` | `split` | no | Раскладка первого экрана. По умолчанию `split`. |
 | `media` | `HeroMedia` | — | no | Иллюстрация рядом с текстом на desktop и под действиями на tablet и mobile. |
 | `navBar` | `ReactNode \| NavBarProps` | — | no | Настройки NavBar со ссылками на разделы страницы или собственная панель навигации. |
+| `pageActions` | `HeroPageActionOptions` | — | no | Настройки кнопки «Добавить в закладки» в верхней строке. |
 | `primaryAction` | `HeroAction` | — | no | Основное действие. |
 | `secondaryAction` | `HeroAction` | — | no | Вторичное действие. Может использоваться отдельно. |
 | `subtitle` | `string` | — | no | Надзаголовок со строчной HTML-разметкой. |
@@ -56,6 +64,7 @@ pnpm add @cloud-ru/ds-site-hero
 - `HeroAction` (interface)
 - `HeroAspectRatio` = `16/10 | square`
 - `HeroMedia` (interface)
+- `HeroPageActionOptions` (interface)
 - `Item` (interface)
 - `NavBarItem` (interface)
 - `NavBarProps` (interface)
@@ -64,7 +73,7 @@ pnpm add @cloud-ru/ds-site-hero
 ### HeroBody
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `breadcrumbs` | `Item[]` | — | no | Путь к текущей странице. Последний пункт обозначает текущую страницу. |
+| `breadcrumbs` | `ReactNode` | — | no |  |
 | `centered` | `boolean` | — | yes |  |
 | `description` | `string` | — | no | Описание под заголовком. Поддерживает HTML-разметку. |
 | `primaryAction` | `HeroAction` | — | no | Основное действие. |
@@ -179,6 +188,12 @@ pnpm add @cloud-ru/ds-site-hero
 | `direction` | `next \| previous` | — | yes | Направление перелистывания. |
 | `onClick` | `() => void` | — | yes | Обработчик перелистывания. |
 
+### HeroTop
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `breadcrumbs` | `ReactNode` | — | no |  |
+| `className` | `string` | — | no |  |
+
 ### HeroWebinar
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -248,10 +263,7 @@ pnpm add @cloud-ru/ds-site-hero
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `getShareTime` | `(() => number)` | — | no |  |
-| `onOpenBookmarks` | `(() => void)` | — | no |  |
-| `onSavedChange` | `((saved: boolean) => void)` | — | no |  |
-| `saved` | `boolean` | — | no |  |
-| `shareUrl` | `string` | — | no |  |
+| `pageActions` | `WebinarPageActionOptions` | — | yes |  |
 | `sticky` | `boolean` | `false` | no |  |
 
 ### WebinarPoster
