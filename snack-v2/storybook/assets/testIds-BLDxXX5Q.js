@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{a as t,c as n}from"./locale-B353YnzF.js";var r;function i(){return(i=e((()=>{n(),r={...t}})))()}export{i as n,r as t};
+//# sourceMappingURL=testIds-BLDxXX5Q.js.map
