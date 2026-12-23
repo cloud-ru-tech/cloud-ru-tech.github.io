@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{c as t,l as n}from"./presets-D4EnUXUA.js";var r;function i(){return(i=e((()=>{n(),r=t})))()}export{i as n,r as t};
-//# sourceMappingURL=testIds-DpIIhifp.js.map
