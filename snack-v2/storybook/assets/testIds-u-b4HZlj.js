@@ -1,2 +1,0 @@
-import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{c as t,o as n}from"./Card-BA9_m-QF.js";var r;function i(){return(i=e((()=>{t(),r={...n,nestedCheckbox:`card-nested-checkbox`}})))()}export{i as n,r as t};
-//# sourceMappingURL=testIds-u-b4HZlj.js.map
