@@ -22,6 +22,12 @@ pnpm add @cloud-ru/ds-site-section
 
 ## API
 
+### AccordionItem
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `index` | `number` | — | yes |  |
+| `item` | `SectionAccordionItem` | — | yes |  |
+
 ### BackgroundLayer
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -67,7 +73,8 @@ pnpm add @cloud-ru/ds-site-section
 | `className` | `string` | — | no | CSS-класс карточки. Ширина определяется родительским контейнером. |
 | `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `ReactNode` | — | no | Описание продукта или нагрузки. |
-| `loading` | `boolean` | `false` | no | Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны. |
+| `keepParametersVisible` | `boolean` | — | no | Оставляет значения параметров видимыми, пока загружается цена. |
+| `loading` | `boolean` | `false` | no | Показывает индикаторы загрузки вместо цены и значений параметров. Элементы управления недоступны. |
 | `oldPrice` | `string` | — | no | Цена до скидки с валютой. Отображается зачёркнутой справа от текущей цены. |
 | `option` | `CardTariffOption` | — | no | Дополнительная опция тарифа. Состояние хранится у потребителя. |
 | `parameters` | `CardTariffParameter[]` | — | no | Массив характеристик тарифа в порядке отображения. |
@@ -87,7 +94,8 @@ pnpm add @cloud-ru/ds-site-section
 | `data-test-id` | `string` | `card-tariff` | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `ReactNode` | — | no | Описание продукта или нагрузки. |
 | `footer` | `ReactNode` | — | no | Кнопки и ссылки внизу карточки. |
-| `loading` | `boolean` | `false` | no | Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны. |
+| `keepParametersVisible` | `boolean` | `false` | no | Оставляет значения параметров видимыми, пока загружается цена. |
+| `loading` | `boolean` | `false` | no | Показывает индикаторы загрузки вместо цены и значений параметров. Элементы управления недоступны. |
 | `oldPrice` | `string` | — | no | Цена до скидки с валютой. Отображается зачёркнутой справа от текущей цены. |
 | `option` | `CardTariffOption` | — | no | Дополнительная опция тарифа. Состояние хранится у потребителя. |
 | `parameters` | `CardTariffParameter[]` | `[]` | no | Массив характеристик тарифа в порядке отображения. |
@@ -251,6 +259,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `className` | `string` | — | no | CSS-класс корня. |
+| `container` | `new \| old` | `new` | no | Ширина и отступы секции. По умолчанию `new`. |
 | `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | no | Описание секции. |
 | `expandedDefault` | `string \| string[]` | — | no |  |
@@ -263,12 +272,14 @@ _Нет публичных пропсов._
 
 #### Related types
 - `SectionAccordionItem` (interface)
+- `SectionContainer` = `new | old`
 - `SectionTitleType` = `centered | descriptionRight | descriptionUnderTitle | small`
 
 ### SectionBasic
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `buttons` | `SectionMoreButton[]` | — | no | Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах. |
 | `children` | `ReactNode` | — | no | Содержимое секции между фильтрами и футером. |
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
@@ -314,6 +325,7 @@ _Нет публичных пропсов._
 |------|------|---------|----------|-------------|
 | `appearance` | `filled \| plain` | `filled` | no | Оформление всех карточек. По умолчанию filled с тёмной подложкой. Карточки plain используют тему контейнера. |
 | `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `buttons` | `SectionMoreButton[]` | — | no | Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах. |
 | `className` | `string` | — | no | CSS-класс корня. |
 | `columns` | `1 \| 2 \| 3 \| 4` | — | no | Количество колонок на desktop и desktopSmall, по умолчанию 3. Допускаются значения от 1 до 4. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
@@ -322,6 +334,7 @@ _Нет публичных пропсов._
 | `defaultTabBarValue` | `string` | — | no | Вкладка, выбранная при первом показе без tabBarValue. По умолчанию — первая доступная вкладка. |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `emptyState` | `ReactNode` | — | no | Содержимое вместо пустой сетки. По умолчанию — «Ничего не найдено» на выбранном языке. |
+| `footnote` | `string` | — | no | Сноска под карточками перед кнопками. Поддерживает HTML. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionBenefitsItem[]` | — | yes | Массив `SectionBenefitsItem[]` в порядке отображения. Каждый элемент содержит id и содержимое CardFeature. |
 | `layoutPresets` | `SectionBenefitsLayoutPresets` | — | no | Количество колонок для отдельных раскладок. На tablet и mobile доступны 1 и 2, по умолчанию 2 и 1 соответственно. |
@@ -331,6 +344,7 @@ _Нет публичных пропсов._
 | `tabBarValue` | `string` | — | no | Выбранная вкладка. Используется вместе с onTabBarChange, если выбором управляет родительский компонент. |
 | `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
 | `titleTag` | `h1 \| h2 \| h3 \| h4` | — | no | Тег заголовка. |
+| `titleType` | `centered \| descriptionRight \| descriptionUnderTitle \| small` | — | no | Раскладка заголовка. |
 
 #### Related types
 - `Appearance` = `filled | plain`
@@ -345,6 +359,7 @@ _Нет публичных пропсов._
 - `SectionContainerBackground` (alias)
 - `SectionMoreButton` (interface)
 - `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `SectionTitleType` = `centered | descriptionRight | descriptionUnderTitle | small`
 - `TabsSegmentedItem` (interface)
 - `ThemeAppearance` (interface)
 
@@ -362,6 +377,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `buttons` | `SectionMoreButton[]` | — | no | Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах. |
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | no | Ширина и отступы секции. По умолчанию new. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
@@ -531,15 +547,20 @@ _Нет публичных пропсов._
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
 | `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
+| `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `itemTitleTag` | `h1 \| h2 \| h3 \| h4` | `h3` | no | Тег заголовков пунктов списка. По умолчанию `h3`. |
-| `items` | `SectionContentListItem[]` | — | yes | Пункты списка рядом с медиа. |
-| `media` | `SectionMediaContent` | — | yes | Изображение или видео 16:9 рядом с текстом. |
+| `items` | `SectionContentListItem[]` | — | yes | Пункты списка. |
+| `media` | `SectionMediaContent` | — | no | Изображение или видео 16:9 рядом с текстом. |
 | `mediaPosition` | `left \| right` | `left` | no | Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом. |
 | `onError` | `(() => void)` | — | no | Вызывается при ошибке загрузки или воспроизведения видео. |
 | `onPlay` | `(() => void)` | — | no | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+| `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `h1 \| h2 \| h3 \| h4` | — | no | Тег заголовка. |
+| `titleType` | `centered \| descriptionRight \| descriptionUnderTitle \| small` | — | no | Раскладка заголовка. |
 
 #### Related types
+- `DataTestIdProps` (interface)
 - `MediaPosition` = `left | right`
 - `SectionBackground` (interface)
 - `SectionBackgroundFill` = `blueBackground | decorTransparent | greenBackground | neutralBackground | neutralBackground1Level | orangeBackground | pinkBackground | primaryBackground | redBackground | transparent | violetBackground | yellowBackground`
@@ -548,6 +569,7 @@ _Нет публичных пропсов._
 - `SectionContentListItem` (interface)
 - `SectionMediaContent` (alias)
 - `SectionTitleTag` = `h1 | h2 | h3 | h4`
+- `SectionTitleType` = `centered | descriptionRight | descriptionUnderTitle | small`
 - `ThemeAppearance` (interface)
 - `VideoPlayerProps` (interface)
 
@@ -562,11 +584,12 @@ _Нет публичных пропсов._
 | `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | no | Изначально выбранная вкладка (uncontrolled). По умолчанию — первая доступная. |
 | `id` | `string` | — | no | HTML-атрибут `id` секции — якорь для навигации по странице. |
-| `items` | `SectionContentTab[]` | — | yes | Вкладки рядом с медиа. Медиа показывает выбранную вкладку; если `value` нет среди вкладок — первую доступную. Пустой список — секция без вкладок, медиа и кнопки. |
+| `items` | `SectionContentTab[]` | — | yes | Если выбранной вкладки нет или она недоступна, открывается первая доступная. При пустом списке вкладки, панель и кнопка не отображаются. |
 | `mediaPosition` | `left \| right` | `left` | no | Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом. |
 | `onChange` | `((value: string) => void)` | — | no | Колбэк выбора вкладки: значение `value` выбранного элемента `items`. |
 | `onError` | `(() => void)` | — | no | Вызывается при ошибке загрузки или воспроизведения видео. |
 | `onPlay` | `(() => void)` | — | no | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+| `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
 | `value` | `string` | — | no | Выбранная вкладка (controlled). |
 
 #### Related types
@@ -577,6 +600,7 @@ _Нет публичных пропсов._
 - `SectionContainerBackground` (alias)
 - `SectionContentButton` (interface)
 - `SectionContentTab` (interface)
+- `SectionContentTabCaption` (interface)
 - `SectionMediaContent` (alias)
 - `ThemeAppearance` (interface)
 - `VideoPlayerProps` (interface)
@@ -609,6 +633,7 @@ _Нет публичных пропсов._
 ### SectionFooter
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
+| `buttons` | `SectionMoreButton[]` | `[]` | no | Действия внизу секции. |
 | `moreButton` | `SectionMoreButton` | — | no | Кнопка «Показать еще». |
 | `pagination` | `PaginationProps` | — | no | Настройки пагинации. |
 
@@ -647,6 +672,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `buttons` | `SectionMoreButton[]` | — | no | Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах. |
 | `className` | `string` | — | no | CSS-класс корня. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
@@ -847,12 +873,13 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `background` | `SectionBackground` | — | no | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `buttons` | `SectionMoreButton[]` | — | no | Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах. |
 | `caption` | `string` | — | no | Подпись под таблицей. |
 | `className` | `string` | — | no | CSS-класс корня. |
-| `columnDefinitions` | `ColumnDefinition<TData>[]` | — | yes | Колонки `Table`: шапка и ячейки строк. |
+| `columnDefinitions` | `ColumnDefinition<TData>[]` | — | yes | Колонки таблицы с заголовками и ячейками. |
 | `container` | `new \| old` | — | yes | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | no | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data` | `TData[]` | — | yes | Строки таблицы. |
+| `data` | `TData[]` | — | yes | Секция отображает все переданные строки. |
 | `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | no | Изначально выбранная вкладка (uncontrolled). |
 | `description` | `string` | — | no | Описание. Строка может содержать HTML-разметку. |
@@ -863,6 +890,8 @@ _Нет публичных пропсов._
 | `moreButton` | `SectionMoreButton` | — | no | Кнопка «Показать еще» в футере. |
 | `onTabBarChange` | `((value: string) => void)` | — | no | Колбэк выбора вкладки: значение `value` выбранного элемента `tabBarItems`. |
 | `pagination` | `PaginationProps` | — | no | Пагинация в футере. |
+| `rowAutoHeight` | `boolean` | — | no |  |
+| `suppressHeader` | `boolean` | — | no | Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки |
 | `tabBarItems` | `TabsSegmentedItem[]` | — | no | Вкладки под заголовком. Без `tabBarValue` / `defaultTabBarValue` изначально выбрана первая доступная. |
 | `tabBarValue` | `string` | — | no | Выбранная вкладка (controlled), например из параметра URL `?tab=ai`. |
 | `title` | `string` | — | no | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
@@ -951,6 +980,15 @@ _Нет публичных пропсов._
 | `subtitle` | `string` | — | no | Подзаголовок пункта — единица рядом с числом, например `%`. |
 | `title` | `string` | — | yes | Заголовок пункта — отображаемое число. |
 
+### TabCaption
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
+| `descriptions` | `string[]` | `[]` | no | Описания в порядке отображения. Каждая HTML-строка обрабатывается отдельно через `RichText`. |
+| `id` | `string` | — | yes |  |
+| `link` | `{ label: string; href: string; }` | — | no | Ссылка после описаний. |
+| `title` | `string` | — | no | Заголовок подписи под медиа. |
+
 ### TariffParameter
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
@@ -962,7 +1000,7 @@ _Нет публичных пропсов._
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `description` | `ReactNode` | — | no | Описание продукта или нагрузки. |
-| `loading` | `boolean` | — | no | Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны. |
+| `loading` | `boolean` | — | no | Показывает индикаторы загрузки вместо цены и значений параметров. Элементы управления недоступны. |
 | `oldPrice` | `string` | — | no | Цена до скидки с валютой. Отображается зачёркнутой справа от текущей цены. |
 | `period` | `ReactNode` | — | no | Подпись под ценой, например «в месяц с НДС». |
 | `price` | `string` | — | no | Готовая цена с валютой. Форматирование и расчёты выполняются снаружи. |

@@ -34,7 +34,8 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 | `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | no | Вкладка недоступна для выбора. |
 | `icon` | `IconSource` | — | no | Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt. |
-| `label` | `string` | — | yes | Текст вкладки. |
+| `id` | `string` | — | no | Идентификатор кнопки для связи с панелью через `aria-labelledby`. |
+| `label` | `string` | — | yes | Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Колбэк клика по вкладке. |
 | `onFocusSegment` | `(value: string) => void` | — | yes | Вызывается при получении фокуса и передаёт value вкладки. |
 | `onSelect` | `(value: string) => void` | — | yes | Вызывается при выборе вкладки и передаёт её value. |
@@ -42,6 +43,12 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 | `size` | `l \| m \| s` | — | yes | Размер вкладки. |
 | `tabbable` | `boolean` | — | yes | Позволяет попасть на вкладку клавишей Tab. Остальные вкладки доступны через стрелки. |
 | `value` | `string` | — | yes | Значение вкладки. |
+
+### SegmentLabel
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `className` | `string` | — | no | CSS-класс вкладки. |
+| `label` | `string` | — | yes | Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`. |
 
 ### TabsSegmented
 | Prop | Type | Default | Required | Description |
@@ -73,7 +80,8 @@ pnpm add @cloud-ru/ds-site-tabs-segmented
 | `description` | `string` | — | no | Описание под подписью, видно у выбранной вкладки. |
 | `disabled` | `boolean` | — | no | Вкладка недоступна для выбора. |
 | `icon` | `IconSource` | — | no | Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt. |
-| `label` | `string` | — | yes | Текст вкладки. |
+| `id` | `string` | — | no | Идентификатор кнопки для связи с панелью через `aria-labelledby`. |
+| `label` | `string` | — | yes | Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`. |
 | `link` | `TabsSegmentedItemLink` | — | no | Ссылка «Подробнее» под описанием, видна у выбранной вкладки. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | no | Колбэк клика по вкладке. |
 | `onFocusSegment` | `(value: string) => void` | — | yes |  |

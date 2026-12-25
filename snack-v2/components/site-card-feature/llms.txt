@@ -31,6 +31,7 @@ pnpm add @cloud-ru/ds-site-card-feature
 | `tags` | `CardFeatureTag[]` | — | no | Теги карточки. Отображаются первые два с непустой подписью. При наличии tag список размещается под описанием. |
 | `target` | `string` | — | no | Где открыть ссылку. Например, _blank — в новой вкладке. |
 | `title` | `string` | — | yes | Заголовок карточки. |
+| `titleTag` | `h3 \| span` | `span` | no | HTML-тег заголовка карточки. По умолчанию span. |
 
 #### Related types
 - `Appearance` = `filled | plain`
