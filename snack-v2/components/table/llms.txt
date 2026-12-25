@@ -30,6 +30,7 @@ pnpm add @cloud-ru/ds-table
 | `columnOrder` | `ColumnOrder` | — | yes |  |
 | `disabledRowAppearance` | `disabled \| hide-toggler` | `disabled` | no |  |
 | `enableColumnsOrderSortByDrag` | `boolean` | — | no |  |
+| `isTopRow` | `boolean` | — | no |  |
 | `onRowClick` | `RowClickHandler<TData>` | — | no |  |
 | `row` | `Row<TData>` | — | yes |  |
 | `rowAutoHeight` | `boolean` | — | no |  |
@@ -57,8 +58,8 @@ pnpm add @cloud-ru/ds-table
 ### EntitiesTable
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `autoResetPageIndex` | `boolean` | — | no | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
-| `bulkActions` | `BulkAction[]` | — | no | Список действий для массовых операций |
+| `autoResetPageIndex` | `boolean` | `false` | no | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
+| `bulkActions` | `BulkAction[]` | — | no | Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области. |
 | `cardColumns` | `number` | — | no | Желаемое число колонок карточного вида (`view='cards'`). На широком контейнере рисуется ровно столько колонок; при сужении сетка схлопывается до меньшего числа (порог — `cardMinWidth`). Без пропа число колонок определяется только шириной контейнера и `cardMinWidth` (auto-fill). |
 | `cardMinWidth` | `number` | `320` | no | Минимальная ширина карточки в `view='cards'`, px. Порог, ниже которого колонки схлопываются. Карточка ужимается до ширины контейнера, если он уже. |
 | `className` | `string` | — | no | CSS-класс |
@@ -77,13 +78,13 @@ pnpm add @cloud-ru/ds-table
 | `enableColumnVirtualization` | `boolean` | `false` | no | Включает виртуализацию колонок (windowing по горизонтали). Рекомендуется при > 30 видимых колонок. Несовместимо с `view='cards'`. Pinned-колонки (left/right) всегда отрисовываются вне зависимости от настройки. |
 | `enableFuzzySearch` | `boolean` | — | no | Включить нечеткий поиск |
 | `enableRowVirtualization` | `boolean` | `false` | no | Включает виртуализацию строк (windowing по вертикали). Рекомендуется при > 200 строк. Несовместимо с `view='cards'` — при картах игнорируется.  🔴 Требует `size` у колонок: виртуализованные строки позиционируются абсолютно и не участвуют в расчёте внутренней ширины, поэтому колонка без `size` делит ширину контейнера поровну с остальными вместо растягивания по содержимому. |
-| `enableSelectPinned` | `boolean` | — | no | Параметр отвечает за чекбокс выбора закрепленных строк |
+| `enableSelectPinned` | `boolean` | `false` | no | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
 | `expanding` | `{ getSubRows: (element: T) => T[]; expandingColumnDefinition: TreeColumnDefinitionProps<T>; initialState?: ExpandedState; state?: ExpandedState \| undefined; onChange?(state: ExpandedState): void; } \| undefined` | — | no | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, `initialState`, `state`, `onChange`. |
 | `exportSettings` | `ExportSettings<T>` | — | no | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | no | Растягивать таблицу на всю ширину контейнера. При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `((data: T) => TableRowColor)` | — | no | Функция определения цвета фона строки по её данным. Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. @param data данные строки @returns цвет фона строки или `undefined` |
-| `getRowId` | `((originalRow: T, index: number, parent?: Row<T>) => string)` | — | no | Функция получения уникального идентификатора строки |
+| `getRowId` | `((originalRow: T, index: number, parent?: Row<T>) => string)` | — | no | Стабильный уникальный ID строки. Обязателен в режиме `allRows`. |
 | `hasMore` | `undefined` | — | no |  |
 | `headerRowBackgroundColor` | `blue \| green \| neutral \| orange \| pink \| red \| violet \| yellow` | — | no | Accent-тон фона строки заголовков колонок (`tableHeadLine`). Работает только в `view='table'`. |
 | `headlineId` | `string` | — | no | Id колонки, чей рендер используется как заголовок карточки в режиме `view='cards'`. Имеет смысл только при `view='cards'`. |
@@ -92,9 +93,9 @@ pnpm add @cloud-ru/ds-table
 | `keepPinnedRows` | `boolean` | `false` | no | Параметр отвечает за отображение закрепленных строк на всех страницах таблицы |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<TableLayoutDefaults>>>` | — | no | Override дефолтов адаптива для этого инстанса (`mergePresets` поверх `TABLE_LAYOUT_PRESETS`). `stickyControls` в пресете tier'а заменяет DS-объект целиком — указывайте все нужные поля. Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `loadMoreTrigger` | `undefined` | — | no |  |
-| `manualFiltering` | `boolean` | — | no |  |
-| `manualPagination` | `boolean` | — | no |  |
-| `manualSorting` | `boolean` | — | no |  |
+| `manualFiltering` | `boolean` | `false, в ServerTable и EntitiesTable — true` | no |  |
+| `manualPagination` | `boolean` | `false, в ServerTable и EntitiesTable — true` | no |  |
+| `manualSorting` | `boolean` | `false, в ServerTable и EntitiesTable — true` | no |  |
 | `moreActions` | `Action[]` | — | no | Элементы выпадающего списка кнопки с действиями |
 | `noDataState` | `EmptyStateProps` | — | no | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | no | Экран при отсутствии результатов поиска или фильтров |
@@ -109,8 +110,8 @@ pnpm add @cloud-ru/ds-table
 | `ref` | `Ref<EntitiesTableHandle<T>>` | — | no |  |
 | `renderCard` | `((context: RenderCardContext<T>) => ReactNode)` | — | no | Кастомный рендер карточки в `view='cards'`. Получает контекст с tanstack `row` / `table` и `defaultRender` (готовый элемент дефолтной карточки — можно обернуть). Возврат заменяет дефолтную карточку. |
 | `rowAutoHeight` | `boolean` | — | no |  |
-| `rowPinning` | `Pick<RowPinningState, "top">` | — | no | Определение, какие строки должны быть закреплены в таблице |
-| `rowSelection` | `{ initialState?: RowSelectionState; state?: RowSelectionState; enable?: boolean \| ((row: Row<T>) => boolean) \| undefined; multiRow?: boolean \| undefined; onChange?(state: RowSelectionState): void; appearance?: RowAppearance \| undefined; } \| undefined` | — | no | Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`. |
+| `rowPinning` | `Pick<RowPinningState, "top">` | `{ top: [] }` | no | Определение, какие строки должны быть закреплены в таблице |
+| `rowSelection` | `RowSelection<T> \| ServerRowSelection<T>` | — | no | В `pageRows` доступны одиночный и множественный выбор. В `allRows` сервис передаёт `state`, `onChange`, `selectedCount` и `totalCount`. |
 | `rowVirtualizerInstanceRef` | `MutableRefObject<RowVirtualizer>` | — | no | Ref на инстанс row-virtualizer'а для управления прокруткой снаружи |
 | `rowVirtualizerOptions` | `Partial<VirtualizerOptions<HTMLElement, Element>>` | — | no | Дополнительные параметры row-virtualizer'а (`@tanstack/react-virtual`). Переопределяют дефолты (overscan=10, estimateSize=40). |
 | `scrollContainerRef` | `RefObject<HTMLElement>` | — | no | Ссылка на контейнер, который скроллится |
@@ -119,11 +120,12 @@ pnpm add @cloud-ru/ds-table
 | `showDataView` | `boolean` | `false` | no | Показывать переключатель вида (таблица/карточки) в тулбаре. Управляет только видимостью тоггла; сам вид задаётся `view` / `defaultView`. По умолчанию тоггла нет — таблица показывает один вид (`defaultView` либо адаптивный дефолт). Включите `showDataView`, чтобы дать пользователю переключать table/cards. |
 | `stickyControls` | `StickyControls` | — | no | Sticky-хром при скролле страницы: при `enabled: true` тулбар и пагинация липнут к верху/низу viewport, в table-view заголовок колонок — под тулбаром; тело растёт по контенту. При `enabled: false` все блоки идут сплошным потоком без sticky.  Дефолты: desktop — `enabled: false` (offsets не применяются); mobile — `{ enabled: true, offsetTop: 0, offsetBottom: 0 }` (`TABLE_LAYOUT_PRESETS`); `backgroundPredefined` — `neutralBackground1Level` на всех раскладках.  Явный проп = desktop-значение; mobile-override — `layoutPresets.mobile`. @example `stickyControls={{ enabled: true, offsetTop: 64 }}` — sticky на desktop, app header 64px. |
 | `suppressHeader` | `boolean` | — | no | Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки |
-| `suppressPagination` | `boolean` | — | no | Отключение пагинации |
+| `suppressPagination` | `boolean` | `false` | no | Отключение пагинации |
 | `suppressRowHover` | `boolean` | — | no | Отключает подсветку строк при наведении в табличном виде. |
-| `suppressSearch` | `boolean` | — | no | Отключение поиска |
-| `suppressToolbar` | `boolean` | — | no | Отключение тулбара |
+| `suppressSearch` | `boolean` | `false` | no | Отключение поиска |
+| `suppressToolbar` | `boolean` | `false` | no | Отключение тулбара |
 | `toolbarAfter` | `ReactNode` | — | no | Дополнительный слот в `Toolbar` после строки поиска |
+| `toolbarCheckBoxMode` | `allRows \| pageRows` | `pageRows` | no | `pageRows` учитывает доступные строки текущей страницы. В `allRows` выбором на нескольких страницах управляет сервис. |
 | `view` | `cards \| table` | `'table' (на mobile — `cards`)` | no | Режим отображения таблицы (controlled). `table` — классическая сетка; `cards` — карточки (заголовок берётся из колонки `headlineId`). Переключатель вида в тулбаре включается отдельным пропом `showDataView`. |
 
 ### HeaderCell
@@ -149,7 +151,7 @@ pnpm add @cloud-ru/ds-table
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `autoResetPageIndex` | `undefined` | — | no |  |
-| `bulkActions` | `BulkAction[]` | — | no | Список действий для массовых операций |
+| `bulkActions` | `BulkAction[]` | — | no | Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области. |
 | `cardColumns` | `number` | — | no | Желаемое число колонок карточного вида (`view='cards'`). На широком контейнере рисуется ровно столько колонок; при сужении сетка схлопывается до меньшего числа (порог — `cardMinWidth`). Без пропа число колонок определяется только шириной контейнера и `cardMinWidth` (auto-fill). |
 | `cardMinWidth` | `number` | `320` | no | Минимальная ширина карточки в `view='cards'`, px. Порог, ниже которого колонки схлопываются. Карточка ужимается до ширины контейнера, если он уже. |
 | `className` | `string` | — | no | CSS-класс |
@@ -167,7 +169,7 @@ pnpm add @cloud-ru/ds-table
 | `enableColumnVirtualization` | `boolean` | `false` | no | Включает виртуализацию колонок (windowing по горизонтали). Рекомендуется при > 30 видимых колонок. Несовместимо с `view='cards'`. Pinned-колонки (left/right) всегда отрисовываются вне зависимости от настройки. |
 | `enableFuzzySearch` | `boolean` | — | no | Включить нечеткий поиск |
 | `enableRowVirtualization` | `boolean` | `false` | no | Включает виртуализацию строк (windowing по вертикали). Рекомендуется при > 200 строк. Несовместимо с `view='cards'` — при картах игнорируется.  🔴 Требует `size` у колонок: виртуализованные строки позиционируются абсолютно и не участвуют в расчёте внутренней ширины, поэтому колонка без `size` делит ширину контейнера поровну с остальными вместо растягивания по содержимому. |
-| `enableSelectPinned` | `boolean` | — | no | Параметр отвечает за чекбокс выбора закрепленных строк |
+| `enableSelectPinned` | `boolean` | `false` | no | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
 | `expanding` | `{ getSubRows: (element: TData) => TData[]; expandingColumnDefinition: TreeColumnDefinitionProps<TData>; initialState?: ExpandedState; state?: ExpandedState \| undefined; onChange?(state: ExpandedState): void; } \| undefined` | — | no | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, `initialState`, `state`, `onChange`. |
 | `exportSettings` | `ExportSettings<TData>` | — | no | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
@@ -179,17 +181,17 @@ pnpm add @cloud-ru/ds-table
 | `headlineKey` | `string` | — | no | Ключ поля строки — заголовок карточки в режиме cards (маппится в `headlineId`) |
 | `keepPinnedRows` | `boolean` | `false` | no | Параметр отвечает за отображение закрепленных строк на всех страницах таблицы |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<TableLayoutDefaults>>>` | — | no | Override дефолтов адаптива для этого инстанса (`mergePresets` поверх `TABLE_LAYOUT_PRESETS`). `stickyControls` в пресете tier'а заменяет DS-объект целиком — указывайте все нужные поля. Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
-| `loadMoreTrigger` | `button \| scroll` | — | no | Механизм подгрузки следующей порции данных. - `'scroll'` (по умолчанию) — IntersectionObserver на scroll-stub в конце списка. - `'button'` — кнопка «Показать ещё» под таблицей. |
-| `loading` | `boolean` | — | no | Состояние загрузки |
-| `manualFiltering` | `boolean` | — | no |  |
+| `loadMoreTrigger` | `button \| scroll` | `scroll` | no | Механизм подгрузки следующей порции данных. - `'scroll'` (по умолчанию) — IntersectionObserver на scroll-stub в конце списка. - `'button'` — кнопка «Показать ещё» под таблицей. |
+| `loading` | `boolean` | `false` | no | Состояние загрузки |
+| `manualFiltering` | `boolean` | `false, в ServerTable и EntitiesTable — true` | no |  |
 | `manualPagination` | `undefined` | — | no |  |
-| `manualSorting` | `boolean` | — | no |  |
+| `manualSorting` | `boolean` | `false, в ServerTable и EntitiesTable — true` | no |  |
 | `moreActions` | `Action[]` | — | no | Элементы выпадающего списка кнопки с действиями |
 | `noDataState` | `EmptyStateProps` | — | no | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | no | Экран при отсутствии результатов поиска или фильтров |
 | `onExport` | `((rows: TData[]) => void)` | — | no | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `(() => void)` | — | no | Колбэк дозагрузки следующей порции данных. В режиме `loadMoreTrigger='scroll'` вызывается автоматически при достижении конца списка; в режиме `loadMoreTrigger='button'` — по нажатию кнопки «Показать ещё». |
-| `onRefresh` | `(() => void)` | — | no | Колбэк обновления данных |
+| `onRefresh` | `(() => void)` | — | no | Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис. |
 | `onRowClick` | `RowClickHandler<TData>` | — | no | Колбэк клика по строке |
 | `onViewChange` | `(((view: View) => void) & ((view: View) => void))` | — | no | Колбэк смены режима Колбэк на смену режима отображения |
 | `outline` | `boolean` | — | no | Внешний бордер для тулбара и таблицы |
@@ -199,8 +201,8 @@ pnpm add @cloud-ru/ds-table
 | `renderCard` | `(((context: RenderCardContext<TData>) => ReactNode) & ((context: RenderCardContext<TData>) => ReactNode))` | — | no | Кастомный рендер карточки Кастомный рендер карточки в `view='cards'`. Получает контекст с tanstack `row` / `table` и `defaultRender` (готовый элемент дефолтной карточки — можно обернуть). Возврат заменяет дефолтную карточку. |
 | `rowAutoHeight` | `boolean` | — | no |  |
 | `rowCount` | `undefined` | — | no |  |
-| `rowPinning` | `Pick<RowPinningState, "top">` | — | no | Определение, какие строки должны быть закреплены в таблице |
-| `rowSelection` | `{ initialState?: RowSelectionState; state?: RowSelectionState; enable?: boolean \| ((row: Row<TData>) => boolean) \| undefined; multiRow?: boolean \| undefined; onChange?(state: RowSelectionState): void; appearance?: RowAppearance \| undefined; } \| undefined` | — | no | Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`. |
+| `rowPinning` | `Pick<RowPinningState, "top">` | `{ top: [] }` | no | Определение, какие строки должны быть закреплены в таблице |
+| `rowSelection` | `RowSelection<TData>` | — | no | Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`. |
 | `rowVirtualizerInstanceRef` | `MutableRefObject<RowVirtualizer>` | — | no | Ref на инстанс row-virtualizer'а для управления прокруткой снаружи |
 | `rowVirtualizerOptions` | `Partial<VirtualizerOptions<HTMLElement, Element>>` | — | no | Дополнительные параметры row-virtualizer'а (`@tanstack/react-virtual`). Переопределяют дефолты (overscan=10, estimateSize=40). |
 | `savedState` | `(Pick<ToolbarPersistConfig<Record<string, unknown>>, "serializer" \| "parser" \| "storages"> & { id: string; filterQueryKey?: string; resize?: boolean; columnSettings?: boolean \| undefined; }) \| undefined` | — | no | Конфиг сохранения фильтров, поиска, пагинации и сортировки в выбранных хранилищах. По умолчанию URL и localStorage; storages: [] отключает сохранение этого состояния. Для сохранения необходимы id и filterQueryKey. Изменение storages после монтирования не поддерживается. `id` должен быть уникальным для разных таблиц в рамках приложения. Значение `filterQueryKey` записывается в URL с однократным кодированием. |
@@ -212,8 +214,8 @@ pnpm add @cloud-ru/ds-table
 | `suppressHeader` | `boolean` | — | no | Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки |
 | `suppressPagination` | `undefined` | — | no |  |
 | `suppressRowHover` | `boolean` | — | no | Отключает подсветку строк при наведении в табличном виде. |
-| `suppressSearch` | `boolean` | — | no | Отключение поиска |
-| `suppressToolbar` | `boolean` | — | no | Отключение тулбара |
+| `suppressSearch` | `boolean` | `false` | no | Отключение поиска |
+| `suppressToolbar` | `boolean` | `false` | no | Отключение тулбара |
 | `toolbarAfter` | `ReactNode` | — | no | Дополнительный слот в `Toolbar` после строки поиска |
 | `toolbarCheckBoxMode` | `undefined` | — | no |  |
 | `view` | `cards \| table` | `'table' (на mobile — `cards`)` | no | Управляемый режим отображения Режим отображения таблицы (controlled). `table` — классическая сетка; `cards` — карточки (заголовок берётся из колонки `headlineId`). Переключатель вида в тулбаре включается отдельным пропом `showDataView`. |
@@ -230,8 +232,8 @@ pnpm add @cloud-ru/ds-table
 - `LayoutPresets` (interface)
 - `LoadMoreTrigger` = `button | scroll`
 - `RenderCardContext` (interface)
-- `RowAppearance` = `disabled | hide-toggler`
 - `RowClickHandler` (alias)
+- `RowSelection` (interface)
 - `RowVirtualizer` (alias)
 - `StickyControls` (interface)
 - `TableLayoutDefaults` (interface)
@@ -275,8 +277,8 @@ pnpm add @cloud-ru/ds-table
 ### ServerTable
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `autoResetPageIndex` | `boolean` | — | no | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
-| `bulkActions` | `BulkAction[]` | — | no | Список действий для массовых операций |
+| `autoResetPageIndex` | `boolean` | `false` | no | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
+| `bulkActions` | `BulkAction[]` | — | no | Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области. |
 | `cardColumns` | `number` | — | no | Желаемое число колонок карточного вида (`view='cards'`). На широком контейнере рисуется ровно столько колонок; при сужении сетка схлопывается до меньшего числа (порог — `cardMinWidth`). Без пропа число колонок определяется только шириной контейнера и `cardMinWidth` (auto-fill). |
 | `cardMinWidth` | `number` | `320` | no | Минимальная ширина карточки в `view='cards'`, px. Порог, ниже которого колонки схлопываются. Карточка ужимается до ширины контейнера, если он уже. |
 | `className` | `string` | — | no | CSS-класс |
@@ -293,13 +295,13 @@ pnpm add @cloud-ru/ds-table
 | `enableColumnVirtualization` | `boolean` | `false` | no | Включает виртуализацию колонок (windowing по горизонтали). Рекомендуется при > 30 видимых колонок. Несовместимо с `view='cards'`. Pinned-колонки (left/right) всегда отрисовываются вне зависимости от настройки. |
 | `enableFuzzySearch` | `boolean` | — | no | Включить нечеткий поиск |
 | `enableRowVirtualization` | `boolean` | `false` | no | Включает виртуализацию строк (windowing по вертикали). Рекомендуется при > 200 строк. Несовместимо с `view='cards'` — при картах игнорируется.  🔴 Требует `size` у колонок: виртуализованные строки позиционируются абсолютно и не участвуют в расчёте внутренней ширины, поэтому колонка без `size` делит ширину контейнера поровну с остальными вместо растягивания по содержимому. |
-| `enableSelectPinned` | `boolean` | — | no | Параметр отвечает за чекбокс выбора закрепленных строк |
+| `enableSelectPinned` | `boolean` | `false` | no | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
 | `expanding` | `{ getSubRows: (element: TData) => TData[]; expandingColumnDefinition: TreeColumnDefinitionProps<TData>; initialState?: ExpandedState; state?: ExpandedState \| undefined; onChange?(state: ExpandedState): void; } \| undefined` | — | no | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, `initialState`, `state`, `onChange`. |
 | `exportSettings` | `ExportSettings<TData>` | — | no | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | no | Растягивать таблицу на всю ширину контейнера. При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `((data: TData) => TableRowColor)` | — | no | Функция определения цвета фона строки по её данным. Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. @param data данные строки @returns цвет фона строки или `undefined` |
-| `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | no | Функция получения уникального идентификатора строки |
+| `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | no | Стабильный уникальный ID строки. Обязателен в режиме `allRows`. |
 | `hasMore` | `undefined` | — | no |  |
 | `headerRowBackgroundColor` | `blue \| green \| neutral \| orange \| pink \| red \| violet \| yellow` | — | no | Accent-тон фона строки заголовков колонок (`tableHeadLine`). Работает только в `view='table'`. |
 | `headlineId` | `string` | — | no | Id колонки, чей рендер используется как заголовок карточки в режиме `view='cards'`. Имеет смысл только при `view='cards'`. |
@@ -309,7 +311,7 @@ pnpm add @cloud-ru/ds-table
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<TableLayoutDefaults>>>` | — | no | Override дефолтов адаптива для этого инстанса (`mergePresets` поверх `TABLE_LAYOUT_PRESETS`). `stickyControls` в пресете tier'а заменяет DS-объект целиком — указывайте все нужные поля. Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `limit` | `number` | `10` | no | Кол-во строк на страницу |
 | `loadMoreTrigger` | `undefined` | — | no |  |
-| `loading` | `boolean` | — | no | Состояние загрузки |
+| `loading` | `boolean` | `false` | no | Состояние загрузки |
 | `manualFiltering` | `boolean` | `true` | no |  |
 | `manualPagination` | `boolean` | `true` | no |  |
 | `manualSorting` | `boolean` | `true` | no |  |
@@ -320,15 +322,15 @@ pnpm add @cloud-ru/ds-table
 | `onChangePage` | `(offset: number, limit: number) => void` | — | yes |  |
 | `onExport` | `((rows: TData[]) => void)` | — | no | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `undefined` | — | no |  |
-| `onRefresh` | `(() => void)` | — | no | Колбэк обновления данных |
+| `onRefresh` | `(() => void)` | — | no | Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис. |
 | `onRowClick` | `RowClickHandler<TData>` | — | no | Колбэк клика по строке |
 | `onViewChange` | `((view: View) => void)` | — | no | Колбэк на смену режима отображения |
 | `outline` | `boolean` | — | no | Внешний бордер для тулбара и таблицы |
 | `pagination` | `{ options?: number[]; optionsLabel?: string; } \| undefined` | — | no | Параметры пагинации: `options`, `optionsLabel` |
 | `renderCard` | `((context: RenderCardContext<TData>) => ReactNode)` | — | no | Кастомный рендер карточки в `view='cards'`. Получает контекст с tanstack `row` / `table` и `defaultRender` (готовый элемент дефолтной карточки — можно обернуть). Возврат заменяет дефолтную карточку. |
 | `rowAutoHeight` | `boolean` | — | no |  |
-| `rowPinning` | `Pick<RowPinningState, "top">` | — | no | Определение, какие строки должны быть закреплены в таблице |
-| `rowSelection` | `{ initialState?: RowSelectionState; state?: RowSelectionState; enable?: boolean \| ((row: Row<TData>) => boolean) \| undefined; multiRow?: boolean \| undefined; onChange?(state: RowSelectionState): void; appearance?: RowAppearance \| undefined; } \| undefined` | — | no | Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`. |
+| `rowPinning` | `Pick<RowPinningState, "top">` | `{ top: [] }` | no | Определение, какие строки должны быть закреплены в таблице |
+| `rowSelection` | `RowSelection<TData> \| ServerRowSelection<TData>` | — | no | В `pageRows` доступны одиночный и множественный выбор. В `allRows` сервис передаёт `state`, `onChange`, `selectedCount` и `totalCount`. |
 | `rowVirtualizerInstanceRef` | `MutableRefObject<RowVirtualizer>` | — | no | Ref на инстанс row-virtualizer'а для управления прокруткой снаружи |
 | `rowVirtualizerOptions` | `Partial<VirtualizerOptions<HTMLElement, Element>>` | — | no | Дополнительные параметры row-virtualizer'а (`@tanstack/react-virtual`). Переопределяют дефолты (overscan=10, estimateSize=40). |
 | `savedState` | `(Pick<ToolbarPersistConfig<TFilters>, "serializer" \| "parser" \| "storages"> & { id: string; filterQueryKey?: string; resize?: boolean; columnSettings?: boolean \| undefined; }) \| undefined` | — | no | Конфиг сохранения фильтров, поиска, пагинации и сортировки в выбранных хранилищах. По умолчанию URL и localStorage; storages: [] отключает сохранение этого состояния. Для сохранения необходимы id и filterQueryKey. Изменение storages после монтирования не поддерживается. `id` должен быть уникальным для разных таблиц в рамках приложения. Значение `filterQueryKey` записывается в URL с однократным кодированием. |
@@ -339,11 +341,12 @@ pnpm add @cloud-ru/ds-table
 | `sorting` | `{ initialState?: SortingState; state?: SortingState; onChange?(state: SortingState): void; } \| undefined` | — | no | Параметры отвечают за возможность сортировки: `initialState` — начальное состояние; `state` — управляемое снаружи; `onChange` — колбэк на изменение. |
 | `stickyControls` | `StickyControls` | — | no | Sticky-хром при скролле страницы: при `enabled: true` тулбар и пагинация липнут к верху/низу viewport, в table-view заголовок колонок — под тулбаром; тело растёт по контенту. При `enabled: false` все блоки идут сплошным потоком без sticky.  Дефолты: desktop — `enabled: false` (offsets не применяются); mobile — `{ enabled: true, offsetTop: 0, offsetBottom: 0 }` (`TABLE_LAYOUT_PRESETS`); `backgroundPredefined` — `neutralBackground1Level` на всех раскладках.  Явный проп = desktop-значение; mobile-override — `layoutPresets.mobile`. @example `stickyControls={{ enabled: true, offsetTop: 64 }}` — sticky на desktop, app header 64px. |
 | `suppressHeader` | `boolean` | — | no | Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки |
-| `suppressPagination` | `boolean` | — | no | Отключение пагинации |
+| `suppressPagination` | `boolean` | `false` | no | Отключение пагинации |
 | `suppressRowHover` | `boolean` | — | no | Отключает подсветку строк при наведении в табличном виде. |
-| `suppressSearch` | `boolean` | — | no | Отключение поиска |
-| `suppressToolbar` | `boolean` | — | no | Отключение тулбара |
+| `suppressSearch` | `boolean` | `false` | no | Отключение поиска |
+| `suppressToolbar` | `boolean` | `false` | no | Отключение тулбара |
 | `toolbarAfter` | `ReactNode` | — | no | Дополнительный слот в `Toolbar` после строки поиска |
+| `toolbarCheckBoxMode` | `allRows \| pageRows` | `pageRows` | no | `pageRows` учитывает доступные строки текущей страницы. В `allRows` выбором на нескольких страницах управляет сервис. |
 | `total` | `number` | `10` | no | Общее кол-во строк |
 | `view` | `cards \| table` | `'table' (на mobile — `cards`)` | no | Режим отображения таблицы (controlled). `table` — классическая сетка; `cards` — карточки (заголовок берётся из колонки `headlineId`). Переключатель вида в тулбаре включается отдельным пропом `showDataView`. |
 
@@ -356,11 +359,11 @@ pnpm add @cloud-ru/ds-table
 - `Except` (alias)
 - `ExportSettings` (interface)
 - `FilterRow` (interface)
-- `IconPredefinedProps` (interface)
 - `LayoutPresets` (interface)
-- `RowAppearance` = `disabled | hide-toggler`
 - `RowClickHandler` (alias)
+- `RowSelection` (interface)
 - `RowVirtualizer` (alias)
+- `ServerRowSelection` (interface)
 - `StickyControls` (interface)
 - `StickyControlsLayoutDefaults` (interface)
 - `TableLayoutDefaults` (interface)
@@ -381,14 +384,14 @@ pnpm add @cloud-ru/ds-table
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
 | `fullWidth` | `boolean` | `true` | no | Растягивать таблицу на всю ширину контейнера. При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowId` | `((row: TData) => string)` | — | no | Стабильный идентификатор строки |
-| `loading` | `boolean` | — | no | Состояние загрузки |
+| `loading` | `boolean` | `false` | no | Состояние загрузки |
 | `noDataState` | `EmptyStateProps` | — | no | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | no | Экран при отсутствии результатов поиска или фильтров |
-| `onRefresh` | `(() => void)` | — | no | Колбэк обновления данных |
+| `onRefresh` | `(() => void)` | — | no | Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис. |
 | `onRowClick` | `RowClickHandler<TData>` | — | no | Колбэк клика по строке |
 | `outline` | `boolean` | — | no | Внешний бордер для тулбара и таблицы |
 | `rowAutoHeight` | `boolean` | — | no |  |
-| `rowPinning` | `Pick<RowPinningState, "top">` | — | no | Определение, какие строки должны быть закреплены в таблице |
+| `rowPinning` | `Pick<RowPinningState, "top">` | `{ top: [] }` | no | Определение, какие строки должны быть закреплены в таблице |
 | `suppressHeader` | `boolean` | — | no | Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки |
 
 #### Related types
@@ -403,7 +406,7 @@ pnpm add @cloud-ru/ds-table
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `autoResetPageIndex` | `boolean` | `false` | no | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
-| `bulkActions` | `BulkAction[]` | — | no | Список действий для массовых операций |
+| `bulkActions` | `BulkAction[]` | — | no | Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области. |
 | `cardColumns` | `number` | — | no | Желаемое число колонок карточного вида (`view='cards'`). На широком контейнере рисуется ровно столько колонок; при сужении сетка схлопывается до меньшего числа (порог — `cardMinWidth`). Без пропа число колонок определяется только шириной контейнера и `cardMinWidth` (auto-fill). |
 | `cardMinWidth` | `number` | `320` | no | Минимальная ширина карточки в `view='cards'`, px. Порог, ниже которого колонки схлопываются. Карточка ужимается до ширины контейнера, если он уже. |
 | `className` | `string` | — | no | CSS-класс |
@@ -427,7 +430,7 @@ pnpm add @cloud-ru/ds-table
 | `exportSettings` | `ExportSettings<TData>` | — | no | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | no | Растягивать таблицу на всю ширину контейнера. При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `((data: TData) => TableRowColor)` | — | no | Функция определения цвета фона строки по её данным. Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. @param data данные строки @returns цвет фона строки или `undefined` |
-| `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | no | Функция получения уникального идентификатора строки |
+| `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | no | Стабильный уникальный ID строки. |
 | `hasMore` | `boolean` | — | no | Есть ли ещё данные для загрузки. Управляет видимостью кнопки / активностью observer-а. |
 | `headerRowBackgroundColor` | `blue \| green \| neutral \| orange \| pink \| red \| violet \| yellow` | — | no | Accent-тон фона строки заголовков колонок (`tableHeadLine`). Работает только в `view='table'`. |
 | `headlineId` | `string` | — | no | Id колонки, чей рендер используется как заголовок карточки в режиме `view='cards'`. Имеет смысл только при `view='cards'`. |
@@ -436,15 +439,15 @@ pnpm add @cloud-ru/ds-table
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<TableLayoutDefaults>>>` | — | no | Override дефолтов адаптива для этого инстанса (`mergePresets` поверх `TABLE_LAYOUT_PRESETS`). `stickyControls` в пресете tier'а заменяет DS-объект целиком — указывайте все нужные поля. Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `loadMoreTrigger` | `button \| scroll` | `scroll` | no | Механизм подгрузки следующей порции данных. - `'scroll'` (по умолчанию) — IntersectionObserver на scroll-stub в конце списка. - `'button'` — кнопка «Показать ещё» под таблицей. |
 | `loading` | `boolean` | `false` | no | Состояние загрузки |
-| `manualFiltering` | `boolean` | `false` | no |  |
-| `manualPagination` | `boolean` | `false` | no |  |
-| `manualSorting` | `boolean` | `false` | no |  |
+| `manualFiltering` | `boolean` | `false, в ServerTable и EntitiesTable — true` | no |  |
+| `manualPagination` | `boolean` | `false, в ServerTable и EntitiesTable — true` | no |  |
+| `manualSorting` | `boolean` | `false, в ServerTable и EntitiesTable — true` | no |  |
 | `moreActions` | `Action[]` | — | no | Элементы выпадающего списка кнопки с действиями |
 | `noDataState` | `EmptyStateProps` | — | no | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | no | Экран при отсутствии результатов поиска или фильтров |
 | `onExport` | `((rows: TData[]) => void)` | — | no | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `(() => void)` | — | no | Колбэк дозагрузки следующей порции данных. В режиме `loadMoreTrigger='scroll'` вызывается автоматически при достижении конца списка; в режиме `loadMoreTrigger='button'` — по нажатию кнопки «Показать ещё». |
-| `onRefresh` | `(() => void)` | — | no | Колбэк обновления данных |
+| `onRefresh` | `(() => void)` | — | no | Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис. |
 | `onRowClick` | `RowClickHandler<TData>` | — | no | Колбэк клика по строке |
 | `onViewChange` | `((view: View) => void)` | — | no | Колбэк на смену режима отображения |
 | `outline` | `boolean` | `false` | no | Внешний бордер для тулбара и таблицы |
@@ -454,8 +457,8 @@ pnpm add @cloud-ru/ds-table
 | `renderCard` | `((context: RenderCardContext<TData>) => ReactNode)` | — | no | Кастомный рендер карточки в `view='cards'`. Получает контекст с tanstack `row` / `table` и `defaultRender` (готовый элемент дефолтной карточки — можно обернуть). Возврат заменяет дефолтную карточку. |
 | `rowAutoHeight` | `boolean` | — | no |  |
 | `rowCount` | `number` | — | no | Общее количество строк при внешнем управлении пагинацией. |
-| `rowPinning` | `Pick<RowPinningState, "top">` | `{     top: [],   }` | no | Определение, какие строки должны быть закреплены в таблице |
-| `rowSelection` | `{ initialState?: RowSelectionState; state?: RowSelectionState; enable?: boolean \| ((row: Row<TData>) => boolean) \| undefined; multiRow?: boolean \| undefined; onChange?(state: RowSelectionState): void; appearance?: RowAppearance \| undefined; } \| undefined` | — | no | Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`. |
+| `rowPinning` | `Pick<RowPinningState, "top">` | `{ top: [] }` | no | Определение, какие строки должны быть закреплены в таблице |
+| `rowSelection` | `RowSelection<TData>` | — | no | Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`. |
 | `rowVirtualizerInstanceRef` | `MutableRefObject<RowVirtualizer>` | — | no | Ref на инстанс row-virtualizer'а для управления прокруткой снаружи |
 | `rowVirtualizerOptions` | `Partial<VirtualizerOptions<HTMLElement, Element>>` | — | no | Дополнительные параметры row-virtualizer'а (`@tanstack/react-virtual`). Переопределяют дефолты (overscan=10, estimateSize=40). |
 | `savedState` | `(Pick<ToolbarPersistConfig<TFilters>, "serializer" \| "parser" \| "storages"> & { id: string; filterQueryKey?: string; resize?: boolean; columnSettings?: boolean \| undefined; }) \| undefined` | — | no | Конфиг сохранения фильтров, поиска, пагинации и сортировки в выбранных хранилищах. По умолчанию URL и localStorage; storages: [] отключает сохранение этого состояния. Для сохранения необходимы id и filterQueryKey. Изменение storages после монтирования не поддерживается. `id` должен быть уникальным для разных таблиц в рамках приложения. Значение `filterQueryKey` записывается в URL с однократным кодированием. |
@@ -471,7 +474,7 @@ pnpm add @cloud-ru/ds-table
 | `suppressSearch` | `boolean` | `false` | no | Отключение поиска |
 | `suppressToolbar` | `boolean` | `false` | no | Отключение тулбара |
 | `toolbarAfter` | `ReactNode` | — | no | Дополнительный слот в `Toolbar` после строки поиска |
-| `toolbarCheckBoxMode` | `allRows \| pageRows` | — | no | Охват мастер-чекбокса выбора: текущая страница или все строки `data` (только клиентская таблица) |
+| `toolbarCheckBoxMode` | `allRows \| pageRows` | `pageRows` | no | Область выбора и массовых действий. `pageRows` — текущая страница, `allRows` — весь отфильтрованный набор. |
 | `view` | `cards \| table` | `'table' (на mobile — `cards`)` | no | Режим отображения таблицы (controlled). `table` — классическая сетка; `cards` — карточки (заголовок берётся из колонки `headlineId`). Переключатель вида в тулбаре включается отдельным пропом `showDataView`. |
 
 #### Related types
@@ -481,13 +484,13 @@ pnpm add @cloud-ru/ds-table
 - `ColumnVirtualizer` (alias)
 - `EmptyStateProps` (interface)
 - `Except` (alias)
-- `ExportMenuItem` (interface)
 - `ExportSettings` (interface)
 - `FilterRow` (interface)
 - `LayoutPresets` (interface)
 - `LoadMoreTrigger` = `button | scroll`
 - `RowAppearance` = `disabled | hide-toggler`
 - `RowClickHandler` (alias)
+- `RowSelection` (interface)
 - `RowVirtualizer` (alias)
 - `StickyControls` (interface)
 - `TableLayoutDefaults` (interface)
@@ -546,6 +549,82 @@ _Нет публичных пропсов._
 | `dataFiltered` | `boolean` | — | no |  |
 | `emptyStates` | `{ noDataState: EmptyStateProps; noResultsState: EmptyStateProps; errorDataState: EmptyStateProps; }` | — | yes |  |
 | `tableRowsLength` | `number` | — | yes |  |
+
+### TableInternal
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `autoResetPageIndex` | `boolean` | `false` | no | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
+| `bulkActions` | `BulkAction[]` | — | no | Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области. |
+| `cardColumns` | `number` | — | no | Желаемое число колонок карточного вида (`view='cards'`). На широком контейнере рисуется ровно столько колонок; при сужении сетка схлопывается до меньшего числа (порог — `cardMinWidth`). Без пропа число колонок определяется только шириной контейнера и `cardMinWidth` (auto-fill). |
+| `cardMinWidth` | `number` | `320` | no | Минимальная ширина карточки в `view='cards'`, px. Порог, ниже которого колонки схлопываются. Карточка ужимается до ширины контейнера, если он уже. |
+| `className` | `string` | — | no | CSS-класс |
+| `columnDefinitions` | `ColumnDefinition<TData>[]` | — | yes | Определение внешнего вида и функционала колонок |
+| `columnFilters` | `(Omit<ChipChoiceRowProps<TFilters>, "data-test-id" \| "size"> & { open?: boolean; initialOpen?: boolean; onOpenChange?(isOpen: boolean): void; } & { ...; }) \| undefined` | — | no | Фильтры |
+| `columnVirtualizerInstanceRef` | `MutableRefObject<ColumnVirtualizer>` | — | no | Ref на инстанс column-virtualizer'а для управления прокруткой снаружи |
+| `columnVirtualizerOptions` | `Partial<VirtualizerOptions<HTMLElement, Element>>` | — | no | Дополнительные параметры column-virtualizer'а (`@tanstack/react-virtual`). Переопределяют дефолты (overscan=3). |
+| `columnsSettings` | `{ enableDrag?: boolean; enableSettingsMenu?: boolean; } \| undefined` | — | no | Настройки колонок: `enableDrag` — переупорядочивание (заголовки таблицы и строки в меню настроек); `enableSettingsMenu` — меню показа колонок. |
+| `copyPinnedRows` | `boolean` | `false` | no | Параметр отвечает за сохранение закрепленных строк в теле таблицы |
+| `data` | `TData[]` | — | yes | Данные для отрисовки |
+| `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
+| `dataError` | `boolean` | — | no | Флаг, показывающий что произошла ошибка запроса при пустых данных |
+| `dataFiltered` | `boolean` | — | no | Флаг, показывающий что данные были отфильтрованы при пустых данных |
+| `defaultView` | `cards \| table` | `'table' (на mobile — `cards`)` | no | Начальный режим отображения (uncontrolled). Если не задан — дефолт по раскладке: `table` на desktop, `cards` на mobile (`TABLE_LAYOUT_PRESETS`). |
+| `enableColumnVirtualization` | `boolean` | `false` | no | Включает виртуализацию колонок (windowing по горизонтали). Рекомендуется при > 30 видимых колонок. Несовместимо с `view='cards'`. Pinned-колонки (left/right) всегда отрисовываются вне зависимости от настройки. |
+| `enableFuzzySearch` | `boolean` | — | no | Включить нечеткий поиск |
+| `enableRowVirtualization` | `boolean` | `false` | no | Включает виртуализацию строк (windowing по вертикали). Рекомендуется при > 200 строк. Несовместимо с `view='cards'` — при картах игнорируется.  🔴 Требует `size` у колонок: виртуализованные строки позиционируются абсолютно и не участвуют в расчёте внутренней ширины, поэтому колонка без `size` делит ширину контейнера поровну с остальными вместо растягивания по содержимому. |
+| `enableSelectPinned` | `boolean` | `false` | no | Параметр отвечает за чекбокс выбора закрепленных строк |
+| `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
+| `expanding` | `{ getSubRows: (element: TData) => TData[]; expandingColumnDefinition: TreeColumnDefinitionProps<TData>; initialState?: ExpandedState; state?: ExpandedState \| undefined; onChange?(state: ExpandedState): void; } \| undefined` | — | no | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, `initialState`, `state`, `onChange`. |
+| `exportSettings` | `ExportSettings<TData>` | — | no | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
+| `externalSelection` | `ServerRowSelection<TData>` | — | no |  |
+| `fullWidth` | `boolean` | `true` | no | Растягивать таблицу на всю ширину контейнера. При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
+| `getRowBackgroundColor` | `((data: TData) => TableRowColor)` | — | no | Функция определения цвета фона строки по её данным. Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. @param data данные строки @returns цвет фона строки или `undefined` |
+| `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | no | Стабильный уникальный ID строки. |
+| `hasMore` | `boolean` | — | no | Есть ли ещё данные для загрузки. Управляет видимостью кнопки / активностью observer-а. |
+| `headerRowBackgroundColor` | `blue \| green \| neutral \| orange \| pink \| red \| violet \| yellow` | — | no | Accent-тон фона строки заголовков колонок (`tableHeadLine`). Работает только в `view='table'`. |
+| `headlineId` | `string` | — | no | Id колонки, чей рендер используется как заголовок карточки в режиме `view='cards'`. Имеет смысл только при `view='cards'`. |
+| `infiniteLoading` | `boolean` | `false` | no | Режим работы "бесконечной" загрузки |
+| `keepPinnedRows` | `boolean` | `false` | no | Параметр отвечает за отображение закрепленных строк на всех страницах таблицы |
+| `layoutPresets` | `Partial<Record<LayoutType, Partial<TableLayoutDefaults>>>` | — | no | Override дефолтов адаптива для этого инстанса (`mergePresets` поверх `TABLE_LAYOUT_PRESETS`). `stickyControls` в пресете tier'а заменяет DS-объект целиком — указывайте все нужные поля. Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
+| `loadMoreTrigger` | `button \| scroll` | `scroll` | no | Механизм подгрузки следующей порции данных. - `'scroll'` (по умолчанию) — IntersectionObserver на scroll-stub в конце списка. - `'button'` — кнопка «Показать ещё» под таблицей. |
+| `loading` | `boolean` | `false` | no | Состояние загрузки |
+| `manualFiltering` | `boolean` | `false` | no |  |
+| `manualPagination` | `boolean` | `false` | no |  |
+| `manualSorting` | `boolean` | `false` | no |  |
+| `moreActions` | `Action[]` | — | no | Элементы выпадающего списка кнопки с действиями |
+| `noDataState` | `EmptyStateProps` | — | no | Экран при отсутствии данных |
+| `noResultsState` | `EmptyStateProps` | — | no | Экран при отсутствии результатов поиска или фильтров |
+| `onExport` | `((rows: TData[]) => void)` | — | no | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
+| `onLoadMore` | `(() => void)` | — | no | Колбэк дозагрузки следующей порции данных. В режиме `loadMoreTrigger='scroll'` вызывается автоматически при достижении конца списка; в режиме `loadMoreTrigger='button'` — по нажатию кнопки «Показать ещё». |
+| `onRefresh` | `(() => void)` | — | no | Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис. |
+| `onRowClick` | `RowClickHandler<TData>` | — | no | Колбэк клика по строке |
+| `onViewChange` | `((view: View) => void)` | — | no | Колбэк на смену режима отображения |
+| `outline` | `boolean` | `false` | no | Внешний бордер для тулбара и таблицы |
+| `pageCount` | `number` | — | no | Кол-во страниц (для внешнего управления) |
+| `pageSize` | `number` | `10` | no | Максимальное кол-во строк на страницу |
+| `pagination` | `{ state?: PaginationState; options?: number[]; optionsLabel?: string \| undefined; onChange?(state: PaginationState): void; optionsRender?(value: string \| number, idx: number): string \| number; } \| undefined` | — | no | Параметры пагинации: `state`, `options`, `optionsLabel`, `onChange`, `optionsRender`. |
+| `renderCard` | `((context: RenderCardContext<TData>) => ReactNode)` | — | no | Кастомный рендер карточки в `view='cards'`. Получает контекст с tanstack `row` / `table` и `defaultRender` (готовый элемент дефолтной карточки — можно обернуть). Возврат заменяет дефолтную карточку. |
+| `rowAutoHeight` | `boolean` | — | no |  |
+| `rowCount` | `number` | — | no | Общее количество строк при внешнем управлении пагинацией. |
+| `rowPinning` | `Pick<RowPinningState, "top">` | `{ top: [] }` | no | Определение, какие строки должны быть закреплены в таблице |
+| `rowSelection` | `RowSelection<TData>` | — | no | Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`. |
+| `rowVirtualizerInstanceRef` | `MutableRefObject<RowVirtualizer>` | — | no | Ref на инстанс row-virtualizer'а для управления прокруткой снаружи |
+| `rowVirtualizerOptions` | `Partial<VirtualizerOptions<HTMLElement, Element>>` | — | no | Дополнительные параметры row-virtualizer'а (`@tanstack/react-virtual`). Переопределяют дефолты (overscan=10, estimateSize=40). |
+| `savedState` | `(Pick<ToolbarPersistConfig<TFilters>, "serializer" \| "parser" \| "storages"> & { id: string; filterQueryKey?: string; resize?: boolean; columnSettings?: boolean \| undefined; }) \| undefined` | — | no | Конфиг сохранения фильтров, поиска, пагинации и сортировки в выбранных хранилищах. По умолчанию URL и localStorage; storages: [] отключает сохранение этого состояния. Для сохранения необходимы id и filterQueryKey. Изменение storages после монтирования не поддерживается. `id` должен быть уникальным для разных таблиц в рамках приложения. Значение `filterQueryKey` записывается в URL с однократным кодированием. |
+| `scrollContainerRef` | `RefObject<HTMLElement>` | — | no | Ссылка на контейнер, который скроллится |
+| `scrollRef` | `Ref<HTMLElement>` | — | no | Ссылка на элемент, обозначающий самый конец прокручиваемого списка |
+| `search` | `{ initialState?: string; state?: string; placeholder?: string \| undefined; loading?: boolean \| undefined; onChange?(value: string): void; } \| undefined` | — | no | Параметры глобального поиска: `initialState`, `state`, `placeholder`, `loading`, `onChange`. |
+| `showDataView` | `boolean` | `false` | no | Показывать переключатель вида (таблица/карточки) в тулбаре. Управляет только видимостью тоггла; сам вид задаётся `view` / `defaultView`. По умолчанию тоггла нет — таблица показывает один вид (`defaultView` либо адаптивный дефолт). Включите `showDataView`, чтобы дать пользователю переключать table/cards. |
+| `sorting` | `{ initialState?: SortingState; state?: SortingState; onChange?(state: SortingState): void; } \| undefined` | — | no | Параметры отвечают за возможность сортировки: `initialState` — начальное состояние; `state` — управляемое снаружи; `onChange` — колбэк на изменение. |
+| `stickyControls` | `StickyControls` | — | no | Sticky-хром при скролле страницы: при `enabled: true` тулбар и пагинация липнут к верху/низу viewport, в table-view заголовок колонок — под тулбаром; тело растёт по контенту. При `enabled: false` все блоки идут сплошным потоком без sticky.  Дефолты: desktop — `enabled: false` (offsets не применяются); mobile — `{ enabled: true, offsetTop: 0, offsetBottom: 0 }` (`TABLE_LAYOUT_PRESETS`); `backgroundPredefined` — `neutralBackground1Level` на всех раскладках.  Явный проп = desktop-значение; mobile-override — `layoutPresets.mobile`. @example `stickyControls={{ enabled: true, offsetTop: 64 }}` — sticky на desktop, app header 64px. |
+| `suppressHeader` | `boolean` | `false` | no | Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки |
+| `suppressPagination` | `boolean` | `false` | no | Отключение пагинации |
+| `suppressRowHover` | `boolean` | — | no | Отключает подсветку строк при наведении в табличном виде. |
+| `suppressSearch` | `boolean` | `false` | no | Отключение поиска |
+| `suppressToolbar` | `boolean` | `false` | no | Отключение тулбара |
+| `toolbarAfter` | `ReactNode` | — | no | Дополнительный слот в `Toolbar` после строки поиска |
+| `toolbarCheckBoxMode` | `allRows \| pageRows` | `pageRows` | no | Область выбора и массовых действий. `pageRows` — текущая страница, `allRows` — весь отфильтрованный набор. |
+| `view` | `cards \| table` | `'table' (на mobile — `cards`)` | no | Режим отображения таблицы (controlled). `table` — классическая сетка; `cards` — карточки (заголовок берётся из колонки `headlineId`). Переключатель вида в тулбаре включается отдельным пропом `showDataView`. |
 
 ### TablePagination
 | Prop | Type | Default | Required | Description |
@@ -621,9 +700,9 @@ _Нет публичных пропсов._
 | `persist` | `ToolbarPersistConfig<TFilters>` | — | no |  |
 | `pinnedAfter` | `ReactNode` | — | no |  |
 | `search` | `{ value: string; onChange: (value: string) => void; loading?: boolean; placeholder?: string; } \| undefined` | — | no |  |
-| `selectedCount` | `number` | — | no | Количество выбранных элементов (для подписи Selected: N) |
+| `selectedCount` | `number` | — | no | Число выбранных элементов. При положительном значении панель показывает действия независимо от чекбокса. Без счётчика панель учитывает `checked` и `indeterminate`. |
 | `showBulkCheckbox` | `boolean` | `true` | no | Показывать чекбокс слева (Figma: showBulkCheckbox) |
-| `totalCount` | `number` | — | no | Общее количество элементов (для подписи Selected: N of M) |
+| `totalCount` | `number` | — | no | Общее число элементов. Если оно меньше `selectedCount`, панель показывает только число выбранных. |
 
 ### TreeChevronButton
 | Prop | Type | Default | Required | Description |
@@ -644,8 +723,8 @@ _Нет публичных пропсов._
 ### TreeTable
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
-| `autoResetPageIndex` | `boolean` | — | no | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
-| `bulkActions` | `BulkAction[]` | — | no | Список действий для массовых операций |
+| `autoResetPageIndex` | `boolean` | `false` | no | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
+| `bulkActions` | `BulkAction[]` | — | no | Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области. |
 | `className` | `string` | — | no | CSS-класс |
 | `columnFilters` | `(Omit<ChipChoiceRowProps<Record<string, unknown>>, "data-test-id" \| "size"> & { open?: boolean; initialOpen?: boolean; onOpenChange?(isOpen: boolean): void; } & { ...; }) \| undefined` | — | no | Фильтры |
 | `columnVirtualizerInstanceRef` | `MutableRefObject<ColumnVirtualizer>` | — | no | Ref на инстанс column-virtualizer'а для управления прокруткой снаружи |
@@ -659,7 +738,7 @@ _Нет публичных пропсов._
 | `enableColumnVirtualization` | `boolean` | `false` | no | Включает виртуализацию колонок (windowing по горизонтали). Рекомендуется при > 30 видимых колонок. Несовместимо с `view='cards'`. Pinned-колонки (left/right) всегда отрисовываются вне зависимости от настройки. |
 | `enableFuzzySearch` | `boolean` | — | no | Включить нечеткий поиск |
 | `enableRowVirtualization` | `boolean` | `false` | no | Включает виртуализацию строк (windowing по вертикали). Рекомендуется при > 200 строк. Несовместимо с `view='cards'` — при картах игнорируется.  🔴 Требует `size` у колонок: виртуализованные строки позиционируются абсолютно и не участвуют в расчёте внутренней ширины, поэтому колонка без `size` делит ширину контейнера поровну с остальными вместо растягивания по содержимому. |
-| `enableSelectPinned` | `boolean` | — | no | Параметр отвечает за чекбокс выбора закрепленных строк |
+| `enableSelectPinned` | `boolean` | `false` | no | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | no | Экран при ошибке запроса |
 | `expandingInitialState` | `ExpandedState` | — | no |  |
 | `expandingState` | `ExpandedState` | — | no |  |
@@ -674,17 +753,17 @@ _Нет публичных пропсов._
 | `keepPinnedRows` | `boolean` | `false` | no | Параметр отвечает за отображение закрепленных строк на всех страницах таблицы |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<TableLayoutDefaults>>>` | — | no | Override дефолтов адаптива для этого инстанса (`mergePresets` поверх `TABLE_LAYOUT_PRESETS`). `stickyControls` в пресете tier'а заменяет DS-объект целиком — указывайте все нужные поля. Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `loadMoreTrigger` | `undefined` | — | no |  |
-| `loading` | `boolean` | — | no | Состояние загрузки |
-| `manualFiltering` | `boolean` | — | no |  |
-| `manualPagination` | `boolean` | — | no |  |
-| `manualSorting` | `boolean` | — | no |  |
+| `loading` | `boolean` | `false` | no | Состояние загрузки |
+| `manualFiltering` | `boolean` | `false, в ServerTable и EntitiesTable — true` | no |  |
+| `manualPagination` | `boolean` | `false, в ServerTable и EntitiesTable — true` | no |  |
+| `manualSorting` | `boolean` | `false, в ServerTable и EntitiesTable — true` | no |  |
 | `moreActions` | `Action[]` | — | no | Элементы выпадающего списка кнопки с действиями |
 | `noDataState` | `EmptyStateProps` | — | no | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | no | Экран при отсутствии результатов поиска или фильтров |
 | `onExpandingChange` | `((state: ExpandedState) => void)` | — | no |  |
 | `onExport` | `((rows: TData[]) => void)` | — | no | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `undefined` | — | no |  |
-| `onRefresh` | `(() => void)` | — | no | Колбэк обновления данных |
+| `onRefresh` | `(() => void)` | — | no | Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис. |
 | `onRowClick` | `RowClickHandler<TData>` | — | no | Колбэк клика по строке |
 | `outline` | `boolean` | — | no | Внешний бордер для тулбара и таблицы |
 | `pageCount` | `number` | — | no | Кол-во страниц (для внешнего управления) |
@@ -704,12 +783,12 @@ _Нет публичных пропсов._
 | `sorting` | `{ initialState?: SortingState; state?: SortingState; onChange?(state: SortingState): void; } \| undefined` | — | no | Параметры отвечают за возможность сортировки: `initialState` — начальное состояние; `state` — управляемое снаружи; `onChange` — колбэк на изменение. |
 | `stickyControls` | `StickyControls` | — | no | Sticky-хром при скролле страницы: при `enabled: true` тулбар и пагинация липнут к верху/низу viewport, в table-view заголовок колонок — под тулбаром; тело растёт по контенту. При `enabled: false` все блоки идут сплошным потоком без sticky.  Дефолты: desktop — `enabled: false` (offsets не применяются); mobile — `{ enabled: true, offsetTop: 0, offsetBottom: 0 }` (`TABLE_LAYOUT_PRESETS`); `backgroundPredefined` — `neutralBackground1Level` на всех раскладках.  Явный проп = desktop-значение; mobile-override — `layoutPresets.mobile`. @example `stickyControls={{ enabled: true, offsetTop: 64 }}` — sticky на desktop, app header 64px. |
 | `suppressHeader` | `boolean` | — | no | Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки |
-| `suppressPagination` | `boolean` | — | no | Отключение пагинации |
+| `suppressPagination` | `boolean` | `false` | no | Отключение пагинации |
 | `suppressRowHover` | `boolean` | — | no | Отключает подсветку строк при наведении в табличном виде. |
-| `suppressSearch` | `boolean` | — | no | Отключение поиска |
-| `suppressToolbar` | `boolean` | — | no | Отключение тулбара |
+| `suppressSearch` | `boolean` | `false` | no | Отключение поиска |
+| `suppressToolbar` | `boolean` | `false` | no | Отключение тулбара |
 | `toolbarAfter` | `ReactNode` | — | no | Дополнительный слот в `Toolbar` после строки поиска |
-| `toolbarCheckBoxMode` | `allRows \| pageRows` | — | no | Охват мастер-чекбокса выбора: текущая страница или все строки `data` (только клиентская таблица) |
+| `toolbarCheckBoxMode` | `allRows \| pageRows` | `pageRows` | no | Область выбора и массовых действий. `pageRows` — текущая страница, `allRows` — весь отфильтрованный набор. |
 
 #### Related types
 - `Action` (interface)
