@@ -1,0 +1,1 @@
+import{t as e}from"./Spinner.Dt7IVwUj.js";import{t}from"./Canvas.DbH2JWpx.js";import{t as n}from"./props.C5Hpz3zj.js";import{t as r}from"./jsx-runtime.C6pM4YaU.js";var i=r();function a(){return(0,i.jsx)(t,{component:e,componentDoc:n.Spinner,defaultProps:{size:`s`}})}export{a as SpinnerDemo};
