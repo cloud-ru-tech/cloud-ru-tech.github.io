@@ -107,14 +107,14 @@ pnpm add @cloud-ru/ds-site-hero
 |------|------|---------|----------|-------------|
 | `actions` | `ReactNode` | — | no | Кнопки под подзаголовком. |
 | `autoSwipe` | `number` | `5` | no | Интервал автоматического перелистывания в секундах. По умолчанию 5. Значение 0 отключает автопрокрутку. |
-| `backgroundImage` | `string` | — | no | URL фонового изображения. Заполняет весь hero с сохранением пропорций. |
+| `backgroundImage` | `string` | — | no | Фоновое изображение. Компонент масштабирует и смещает его по текущей раскладке. |
 | `className` | `string` | — | no | CSS-класс корневой секции. |
 | `container` | `new \| old` | `new` | no | Ширина контента и отступы, как у SectionBasic. |
 | `data-test-id` | `string` | — | yes | Идентификатор для поиска элемента в автотестах. |
 | `facts` | `HeroFact[]` | — | no | Факты под кнопками. |
 | `id` | `string` | — | no | HTML-атрибут id секции. |
-| `promos` | `HeroPromo[]` | `[]` | no | До шести промокарточек. При ширине от 1280 px видны две карточки, ниже — одна. |
-| `showCompactBackgroundFade` | `boolean` | `false` | no | Включает нижний градиент на высоком desktop. При высоте hero до 680 px он включается автоматически. |
+| `promos` | `HeroPromo[]` | `[]` | no | До шести промокарточек. При ширине от 1280 px и `container="new"` видны две карточки, иначе — одна. |
+| `showCompactBackgroundFade` | `boolean` | `false` | no | Включает нижний градиент на всю ширину высокого desktop. При ширине меньше 1440 px и высоте hero до 680 px градиент включается автоматически. |
 | `state` | `{ page: number; onChange(page: number): void; }` | — | no | Состояние карусели для управления извне. Номер страницы начинается с нуля. |
 | `subtitle` | `string` | — | no | Подзаголовок под основным заголовком. |
 | `title` | `string` | — | yes | Основной заголовок. Поддерживает строчную HTML-разметку. |
@@ -151,12 +151,13 @@ pnpm add @cloud-ru/ds-site-hero
 | `onClick` | `((event: MouseEvent<HTMLButtonElement \| HTMLAnchorElement, MouseEvent>) => void)` | — | no | Обработчик нажатия на промокарточку. |
 | `showButton` | `boolean` | `true` | no | Показывает подпись «Подробнее» с шевроном вправо на компьютере и планшете. По умолчанию включена. |
 | `target` | `HTMLAttributeAnchorTarget` | — | no | Целевое окно ссылки. |
-| `title` | `string` | — | yes | Заголовок промокарточки. |
+| `title` | `string` | — | yes | Заголовок промокарточки. Поддерживает строчную HTML-разметку. |
 
 ### HeroPromoCarousel
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `autoSwipe` | `number` | — | yes | Интервал автоматического перелистывания в секундах. |
+| `container` | `new \| old` | — | yes | Ширина контейнера. На desktop при `old` видна одна карточка. |
 | `promos` | `HeroPromo[]` | — | yes | Промокарточки для показа. |
 | `state` | `{ page: number; onChange(page: number): void; }` | — | no | Состояние карусели для управления извне. |
 
@@ -167,7 +168,7 @@ pnpm add @cloud-ru/ds-site-hero
 | `image` | `string` | — | no | URL иллюстрации. Кадрирование зависит от layoutType. |
 | `imageAlt` | `string` | — | no | Альтернативный текст иллюстрации. По умолчанию изображение декоративное. |
 | `showButton` | `boolean` | `true` | no | Показывает подпись «Подробнее» с шевроном вправо на компьютере и планшете. По умолчанию включена. |
-| `title` | `string` | — | yes | Заголовок промокарточки. |
+| `title` | `string` | — | yes | Заголовок промокарточки. Поддерживает строчную HTML-разметку. |
 
 ### HeroPromoPages
 | Prop | Type | Default | Required | Description |

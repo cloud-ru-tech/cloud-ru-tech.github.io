@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{i as t,r as n}from"./ConfigSelector-CA6nAzNt.js";var r;function i(){return(i=e((()=>{t(),r={...n,disabledRoot:`config-selector-disabled`,availableRoot:`config-selector-available`,availableTip:`config-selector-available__tip`}})))()}export{i as n,r as t};
+//# sourceMappingURL=testIds-skU1I1n0.js.map
